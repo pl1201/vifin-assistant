@@ -1,0 +1,28 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw data, model weights and local caches
+/data/
+/models/
+/.spike/
+/.hf_cache/
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.safetensors
+*.gguf
+*.pt
+*.ckpt
+*.log
+
+# Local state and user artifacts
+*.sqlite*
+/uploads/
+/backups/
+/results/**/raw/
