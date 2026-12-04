@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ('vllm/vllm-openai:v0.34.0', 'vllm/vllm-openai:v0.33.0')
 SEED = 156
 CONTEXT = 8192
+CONTEXT_PROMPT = (' blue' * 8060) + '\nChỉ trả lời OK.'
 SERVED = 'vifin-spike'
 HOST_PORT = 18000
 MODELS = {
@@ -124,25 +125,29 @@ def check_tool():
 
 def check_context():
     # Budget confirmation uses the token count returned by the API, not a word count.
-    prompt = (' blue' * 8060) + '\nChỉ trả lời OK.'
-    message, usage, ms = chat([{'role': 'user', 'content': prompt}], max_tokens=16)
+    message, usage, ms = chat([{'role': 'user', 'content': CONTEXT_PROMPT}], max_tokens=16)
     tokens = usage.get('prompt_tokens', 0)
     return {'pass': 8000 <= tokens <= CONTEXT - 16 and bool(message.get('content')),
             'duration_ms': ms, 'usage': usage, 'configured_max_context_tokens': CONTEXT}
 
 
-def check_concurrency():
+def check_concurrency(near_8k=False):
     barrier = threading.Barrier(4, timeout=10)
 
     def worker(index):
         barrier.wait()
-        msg, usage, ms = chat([{'role': 'user', 'content': f'Ghi một câu ngắn về hóa đơn mẫu số {index}.'}], max_tokens=48)
-        return {'pass': bool(msg.get('content')), 'duration_ms': ms, 'usage': usage}
+        if near_8k:
+            prompt, output_budget = f'Request {index}.\n{CONTEXT_PROMPT}', 16
+        else:
+            prompt, output_budget = f'Ghi một câu ngắn về hóa đơn mẫu số {index}.', 48
+        msg, usage, ms = chat([{'role': 'user', 'content': prompt}], max_tokens=output_budget)
+        context_ok = not near_8k or 8000 <= usage.get('prompt_tokens', 0) <= CONTEXT - output_budget
+        return {'pass': context_ok and bool(msg.get('content')), 'duration_ms': ms, 'usage': usage}
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         requests = list(pool.map(worker, range(1, 5)))
     return {'pass': all(row['pass'] for row in requests), 'parallel_requests': 4,
-            'profile': 'short_text_requests', 'requests': requests}
+            'profile': 'near_8k_text_requests' if near_8k else 'short_text_requests', 'requests': requests}
 
 
 def try_case(check):
@@ -163,6 +168,7 @@ def main():
     parser.add_argument('--memory-utilization', type=float, default=0.58)
     parser.add_argument('--profile-image-max-edge', type=int, choices=(640,))
     parser.add_argument('--kv-cache-dtype', choices=('auto', 'fp8_e4m3'), default='auto')
+    parser.add_argument('--concurrency-at-8k', action='store_true')
     args = parser.parse_args()
     if not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,60}', args.experiment_id):
         parser.error('Provide a new simple experiment ID using letters, digits, dashes or underscores.')
@@ -190,7 +196,7 @@ def main():
               'model_revision': model_revision, 'weight_sha256': weight_sha256,
               'seed': SEED, 'max_model_len': CONTEXT, 'max_num_seqs': 4, 'gpu_memory_utilization': args.memory_utilization,
               'tool_call_parser': 'hermes', 'limit_mm_per_prompt': mm_limit, 'mm_processor_kwargs': mm_processor,
-              'kv_cache_dtype': args.kv_cache_dtype,
+              'kv_cache_dtype': args.kv_cache_dtype, 'concurrency_at_8k': args.concurrency_at_8k,
               'enforce_eager': True, 'prefix_caching': False, 'port': HOST_PORT}
     commit = run('git', '-c', f'safe.directory={ROOT.as_posix()}', 'rev-parse', 'HEAD').stdout.strip()
     result = {'experiment_id': args.experiment_id, 'at_utc': datetime.now(timezone.utc).isoformat(),
@@ -231,8 +237,11 @@ def main():
                        check=False)
         if packages.returncode == 0:
             result['runtime_packages'] = json.loads(packages.stdout)
-        for name, check in (('receipt', check_receipt), ('tool_call', check_tool),
-                            ('context_near_8k', check_context), ('concurrency_4', check_concurrency)):
+        cases = [('receipt', check_receipt), ('tool_call', check_tool),
+                 ('context_near_8k', check_context), ('concurrency_4', check_concurrency)]
+        if args.concurrency_at_8k:
+            cases.append(('concurrency_4_near_8k', lambda: check_concurrency(near_8k=True)))
+        for name, check in cases:
             result['checks'][name] = try_case(check)
             print(name, result['checks'][name]['pass'], flush=True)
         result['status'] = 'measured'
@@ -250,7 +259,8 @@ def main():
             log_text = logs.stdout + logs.stderr
             (log_dir / 'server.log').write_text(log_text, encoding='utf-8')
             memory_lines = [line for line in log_text.splitlines() if any(key in line.lower() for key in
-                            ('gpu kv cache size', 'maximum concurrency', 'out of memory', 'free memory on device'))]
+                            ('gpu kv cache size', 'kv cache memory', 'maximum concurrency',
+                             'out of memory', 'free memory on device'))]
             if memory_lines:
                 result['memory_diagnostics'] = [re.sub(r'\x1b\[[0-9;]*m', '', line) for line in memory_lines][-8:]
             run('docker', 'rm', '-f', container, check=False)
