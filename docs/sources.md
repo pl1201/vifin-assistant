@@ -60,3 +60,15 @@ Giai đoạn 0 chưa chép code bên thứ ba. Nếu đưa code vào giai đoạ
 | Hóa đơn và chứng từ trước 01/07/2026 | [123/2020/NĐ-CP, Công báo](https://congbao.chinhphu.vn/tai-ve-van-ban-so-123-2020-nd-cp-32290-32999), [70/2025/NĐ-CP, Cổng Chính phủ](https://vanban.chinhphu.vn/?classid=1&docid=213179&pageid=27160&typegroupid=4), [25/VBHN-BTC, Công báo](https://congbao.chinhphu.vn/tai-ve-van-ban-so-25-vbhn-btc-38133-42238?format=pdf). | Điều 43 của 254/2026 chấm dứt hiệu lực 123/2020, Điều 1 của 41/2022 và 70/2025 từ 01/07/2026. Giữ phiên bản có ngày kết thúc cho truy vấn lịch sử. Bản hợp nhất 25/VBHN-BTC có trước 70/2025. |
 
 Mốc 01/07/2026 và quy định chuyển tiếp về biên lai giấy tại Điều 44 của 254/2026 là hai trường hợp kiểm thử riêng. Một quy định chuyển tiếp có thể còn áp dụng cho một nhóm chứng từ trong thời hạn cụ thể dù văn bản cũ đã hết hiệu lực. [Bản ký 254/2026, trang 46–47](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/254-ndcp.signed.pdf#page=46).
+
+## Phiên bản chạy Giai đoạn 1
+
+Đối chiếu metadata gói cài ngày 04/12/2026. Python và các phụ thuộc của ứng dụng được tái lập từ pyproject.toml và uv.lock. Gradio 6.33.0 gắn vào FastAPI 0.165.1 qua mount_gradio_app, dùng auth_dependency để kiểm session trước khi tải workspace. [Gradio mount_gradio_app](https://www.gradio.app/docs/gradio/mount_gradio_app)
+
+| Gói | Phiên bản | License trong metadata | Vai trò |
+| --- | --- | --- | --- |
+| [SQLAlchemy](https://pypi.org/project/SQLAlchemy/2.0.58/) | 2.0.58 | MIT | Câu lệnh có tham số và pool kết nối |
+| [Alembic](https://pypi.org/project/alembic/1.20.1/) | 1.20.1 | MIT | Migration trước khi API nhận request |
+| [Psycopg](https://pypi.org/project/psycopg/3.3.9/) | 3.3.9 | LGPL-3.0-only | Driver PostgreSQL |
+| [argon2-cffi](https://pypi.org/project/argon2-cffi/25.1.0/) | 25.1.0 | MIT | Băm và xác minh mật khẩu thử nghiệm |
+| [Prometheus Python Client](https://pypi.org/project/prometheus-client/0.26.0/) | 0.26.0 | Apache-2.0 AND BSD-2-Clause | Bộ đếm HTTP và histogram độ trễ |

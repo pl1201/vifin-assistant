@@ -4,7 +4,7 @@ Repository slug: `vifin-assistant`. GitHub owner supplied by the user: `pl1201`.
 
 ## Current phase
 
-Phase 0 delivers design documents, source verification, an isolated local VRAM spike, and ADR-001. Start phase 1 only after the owner reviews those deliverables. Do not implement production modules in the spike. Models, receipts, credentials and runtime caches are outside version control. Never publish or push anything based solely on a suggested repository name.
+Phase 1 implements the local spending flow described in [docs/phase1.md](docs/phase1.md). Phase 0 measurements remain under spike and results. Models, receipts, credentials, backups and runtime caches are outside version control. Use synthetic profiles and keep the preview bound to localhost.
 
 ## Where to start
 
@@ -12,7 +12,7 @@ Phase 0 delivers design documents, source verification, an isolated local VRAM s
 2. [docs/architecture.md](docs/architecture.md), [docs/flows.md](docs/flows.md), [docs/data.md](docs/data.md) and [docs/sources.md](docs/sources.md).
 3. [docs/spike-vram.md](docs/spike-vram.md) and [ADR-001](docs/decisions/ADR-001-model-serving.md) for how to repeat and interpret the spike.
 
-For phase 0, inspect `git status --short` and `git diff --check`. The spike commands are in the runbook. `make test`, `make eval`, and the Docker Compose application are phase 1+ targets and are not available yet.
+For Phase 1 use `uv run --locked pytest -q` for the unit suite, `python ops/smoke.py` for the end-to-end spending flow, and `python ops/manage.py restore-check` to test a backup in an isolated database. The README has the Compose commands. The GPU profile uses the Phase 0 text candidate and the spending flow also runs with it stopped.
 
 ## Owner-written work
 

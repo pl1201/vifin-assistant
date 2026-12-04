@@ -1,6 +1,6 @@
 # ADR-001. Chọn model và runtime phục vụ
 
-**Trạng thái** — Đề xuất sau spike. Chờ chủ repo duyệt.
+**Trạng thái** — 2B AWQ được dùng làm baseline text trong profile GPU Giai đoạn 1. Chất lượng đọc hóa đơn và tải hỗn hợp vẫn cần đánh giá trước khi chọn model phục vụ các luồng tiếp theo.
 
 Một GPU RTX 5060 Laptop báo 8.151 MiB VRAM, dùng chung với Windows và Docker Desktop. ViFin cần đọc hóa đơn và chọn tool bằng tiếng Việt, phục vụ context 8.192 token và bốn người dùng. BGE-M3 dùng cho index offline và truy vấn CPU trước. Reranker top-20 cũng chạy CPU trong thiết kế đầu.
 

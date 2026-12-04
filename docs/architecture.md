@@ -2,6 +2,8 @@
 
 Thiết kế để duyệt. Phạm vi gồm trích xuất hóa đơn tổng hợp, hỏi chi tiêu giả, đọc quy định công khai có dẫn nguồn và câu hỏi kết hợp. Môi trường chạy mục tiêu là Windows + Docker Linux trên WSL2 với một GPU danh nghĩa 8 GB. Không có tài khoản hay giao dịch ngân hàng thật trong mô hình dữ liệu.
 
+**Giai đoạn 1 đã chạy luồng F2.** Nginx đưa trình duyệt vào Gradio gắn trong FastAPI. Cả Gradio và API xác định hồ sơ từ phiên đăng nhập, giải kỳ bằng backend và truy vấn PostgreSQL qua cùng lớp dịch vụ. Compose có profile riêng cho giám sát, truy hồi và GPU. [Runbook Giai đoạn 1](phase1.md)
+
 ## Sơ đồ thành phần
 
 ```mermaid
