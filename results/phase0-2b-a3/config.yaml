@@ -1,0 +1,30 @@
+{
+  "image": "vllm/vllm-openai:v0.33.0",
+  "image_digest": "vllm/vllm-openai@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+  "model": "cyankiwi/Qwen3-VL-2B-Instruct-AWQ-4bit",
+  "model_revision": "185a892e36df22e886683eb9c3f215086a8818ca",
+  "weight_sha256": "d93e72c830fddcfc872bbeb37b60c99815b6e3add8af4bf6dd6b75a41724e646",
+  "seed": 156,
+  "max_model_len": 8192,
+  "max_num_seqs": 4,
+  "gpu_memory_utilization": 0.58,
+  "tool_call_parser": "hermes",
+  "limit_mm_per_prompt": {
+    "image": {
+      "count": 1,
+      "width": 640,
+      "height": 640
+    },
+    "video": 0
+  },
+  "mm_processor_kwargs": {
+    "size": {
+      "shortest_edge": 65536,
+      "longest_edge": 409600
+    }
+  },
+  "kv_cache_dtype": "auto",
+  "enforce_eager": true,
+  "prefix_caching": false,
+  "port": 18000
+}

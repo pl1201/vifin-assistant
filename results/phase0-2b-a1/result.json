@@ -1,0 +1,35 @@
+{
+  "experiment_id": "phase0-2b-a1",
+  "at_utc": "2026-12-04T08:30:52.644602+00:00",
+  "status": "failed",
+  "commit": null,
+  "harness_sha256": "87e50ea771e9eea52a7b4daf4954f5b9ba4b6d5070eae814f9df18f35da8f710",
+  "config": {
+    "image": "vllm/vllm-openai:v0.33.0",
+    "image_digest": "vllm/vllm-openai@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+    "model": "cyankiwi/Qwen3-VL-2B-Instruct-AWQ-4bit",
+    "model_revision": "185a892e36df22e886683eb9c3f215086a8818ca",
+    "weight_sha256": "d93e72c830fddcfc872bbeb37b60c99815b6e3add8af4bf6dd6b75a41724e646",
+    "seed": 156,
+    "max_model_len": 8192,
+    "max_num_seqs": 4,
+    "gpu_memory_utilization": 0.58,
+    "tool_call_parser": "hermes",
+    "max_image_per_prompt": 1,
+    "max_video_per_prompt": 0,
+    "enforce_eager": true,
+    "prefix_caching": false,
+    "port": 18000
+  },
+  "hardware_baseline": {
+    "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "total_mib": 8151,
+    "used_mib": 2823,
+    "free_mib": 5077,
+    "driver": "610.88"
+  },
+  "checks": {},
+  "failure": "Remote end closed connection without response",
+  "vram_peak_mib": 2848,
+  "vram_samples": 7
+}

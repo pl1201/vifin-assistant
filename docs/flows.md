@@ -34,7 +34,7 @@ flowchart LR
   G --> A[Trả kết quả]
 ```
 
-1. Router làm rõ câu mơ hồ, đổi mốc như “tháng này” thành khoảng thời gian theo múi giờ ứng dụng, bao gồm start và loại trừ end. `agent/`.
+1. Router yêu cầu làm rõ khi kỳ hoặc danh mục còn mơ hồ. Backend chuyển kỳ đã xác định như “tháng này” thành khoảng thời gian theo múi giờ ứng dụng, bao gồm start và loại trừ end. `agent/`, `mcp_server/`.
 2. Server lấy `user_id` từ session, chạy query tham số hóa, chỉ dùng phép gộp hỗ trợ. Phép tính bổ sung đi qua `calculate`. `mcp_server/`, `api/`.
 3. Câu trả lời giữ danh mục, kỳ và số tiền theo tool; kiểm guard trước khi trả. `guard/numeric.py` do chủ repo viết.
 

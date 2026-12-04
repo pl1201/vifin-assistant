@@ -1,0 +1,35 @@
+{
+  "experiment_id": "phase0-2b-a2",
+  "at_utc": "2026-12-04T08:31:59.902536+00:00",
+  "status": "failed",
+  "commit": "5fbbef827a60bd4616c2a4a73177111474329d6a",
+  "harness_sha256": "f7953e5251a337af5b209eb5a7de9a228648baca5a679609637d5a3417bc29f7",
+  "config": {
+    "image": "vllm/vllm-openai:v0.33.0",
+    "image_digest": "vllm/vllm-openai@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+    "model": "cyankiwi/Qwen3-VL-2B-Instruct-AWQ-4bit",
+    "model_revision": "185a892e36df22e886683eb9c3f215086a8818ca",
+    "weight_sha256": "d93e72c830fddcfc872bbeb37b60c99815b6e3add8af4bf6dd6b75a41724e646",
+    "seed": 156,
+    "max_model_len": 8192,
+    "max_num_seqs": 4,
+    "gpu_memory_utilization": 0.58,
+    "tool_call_parser": "hermes",
+    "max_image_per_prompt": 1,
+    "max_video_per_prompt": 0,
+    "enforce_eager": true,
+    "prefix_caching": false,
+    "port": 18000
+  },
+  "hardware_baseline": {
+    "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "total_mib": 8151,
+    "used_mib": 2867,
+    "free_mib": 5033,
+    "driver": "610.88"
+  },
+  "checks": {},
+  "failure": "Container exited before the API became ready. See server.log.",
+  "vram_peak_mib": 7711,
+  "vram_samples": 1017
+}

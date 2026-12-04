@@ -18,6 +18,8 @@ Con số 1.155 ảnh train xuất hiện trong tài liệu của một dự án 
 
 Chỉ lấy từ nguồn nhà nước. [Danh mục nguồn khởi đầu](sources.md#văn-bản-pháp-luật) là danh sách cần xác thực lại trước khi lập chỉ mục, chưa phải corpus đang phục vụ. Lưu bản gốc để đối chiếu và bản parse cho truy hồi. Cùng một Điều có lịch sử sửa đổi phải được liên kết giữa các revision thay vì chồng các bản trong index hiện hành.
 
+Khi xây bộ câu hỏi RAG, tạo một cặp câu hỏi cùng nội dung với mốc 30/06/2026 và 01/07/2026 để kiểm tra lựa chọn giữa 123/2020 đã sửa đổi và 254/2026. Thêm một câu riêng về trường hợp chuyển tiếp có bằng chứng tại Điều 44 của 254/2026. Các câu và nhãn Điều/Khoản vẫn cần chủ repo duyệt. [254/2026/NĐ-CP, Điều 43–44](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/254-ndcp.signed.pdf#page=46)
+
 | Trường | Mục đích |
 | --- | --- |
 | `document_number`, `revision_id`, `source_url`, `retrieved_at`, `sha256`, `parser_revision` | Xác minh từng nguồn và tái tạo lại corpus. |

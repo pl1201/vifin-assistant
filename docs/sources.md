@@ -21,7 +21,7 @@ Hai checkpoint lượng tử hóa do cộng đồng phát hành. Đọc cấu h�
 
 | Thành phần | Phiên bản quan sát | License | Tài liệu chính |
 | --- | --- | --- | --- |
-| vLLM | 0.34.0 | Apache-2.0 | [Release](https://github.com/vllm-project/vllm/releases/tag/v0.34.0), [Qwen3-VL](https://docs.vllm.ai/projects/recipes/en/stable/Qwen/Qwen3-VL.html), [tool calling](https://docs.vllm.ai/en/latest/features/tool_calling/), [structured outputs](https://docs.vllm.ai/en/latest/features/structured_outputs/) |
+| vLLM | 0.34.0 upstream, 0.33.0 đã chạy spike | Apache-2.0 | [Release 0.34.0](https://github.com/vllm-project/vllm/releases/tag/v0.34.0), [ngân sách bộ nhớ 0.33.0](https://docs.vllm.ai/en/v0.33.0/configuration/conserving_memory/), [Qwen3-VL](https://docs.vllm.ai/projects/recipes/en/stable/Qwen/Qwen3-VL.html), [tool calling](https://docs.vllm.ai/en/latest/features/tool_calling/), [structured outputs](https://docs.vllm.ai/en/latest/features/structured_outputs/) |
 | LangGraph | 1.2.25 | MIT | [Interrupt và resume](https://docs.langchain.com/oss/python/langgraph/interrupts) |
 | MCP Python SDK | 2.3.0 | MIT | [SDK](https://github.com/modelcontextprotocol/python-sdk) |
 | langchain-mcp-adapters | 0.3.2 | MIT | [PyPI](https://pypi.org/project/langchain-mcp-adapters/0.3.2/) |
