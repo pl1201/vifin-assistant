@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = 'vllm/vllm-openai:v0.34.0'
+IMAGES = ('vllm/vllm-openai:v0.34.0', 'vllm/vllm-openai:v0.33.0')
 SEED = 156
 CONTEXT = 8192
 SERVED = 'vifin-spike'
@@ -159,6 +159,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model', choices=MODELS)
     parser.add_argument('experiment_id')
+    parser.add_argument('--image', choices=IMAGES, default=IMAGES[0])
     parser.add_argument('--memory-utilization', type=float, default=0.58)
     args = parser.parse_args()
     if not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,60}', args.experiment_id):
@@ -173,9 +174,12 @@ def main():
     log_dir = ROOT / '.spike' / args.experiment_id
     log_dir.mkdir(parents=True, exist_ok=True)
     container = f'vifin-{args.experiment_id}'
-    image_digest = json.loads(run('docker', 'image', 'inspect', IMAGE, '--format', '{{json .RepoDigests}}').stdout)[0]
+    image_digest = json.loads(run('docker', 'image', 'inspect', args.image, '--format', '{{json .RepoDigests}}').stdout)[0]
     repo_id, model_revision = MODELS[args.model]
-    config = {'image': IMAGE, 'image_digest': image_digest, 'model': repo_id, 'model_revision': model_revision,
+    with (model_path / 'model.safetensors').open('rb') as weights:
+        weight_sha256 = hashlib.file_digest(weights, 'sha256').hexdigest()
+    config = {'image': args.image, 'image_digest': image_digest, 'model': repo_id,
+              'model_revision': model_revision, 'weight_sha256': weight_sha256,
               'seed': SEED, 'max_model_len': CONTEXT, 'max_num_seqs': 4, 'gpu_memory_utilization': args.memory_utilization,
               'tool_call_parser': 'hermes', 'max_image_per_prompt': 1, 'max_video_per_prompt': 0,
               'enforce_eager': True, 'prefix_caching': False, 'port': HOST_PORT}
@@ -203,7 +207,7 @@ def main():
             '-p', f'127.0.0.1:{HOST_PORT}:8000', '--shm-size', '1g',
             '--mount', f'type=bind,src={model_path},dst=/model,readonly',
             '-e', 'HF_HUB_OFFLINE=1', '-e', 'HF_HUB_DISABLE_TELEMETRY=1', '-e', 'VLLM_NO_USAGE_STATS=1',
-            image_digest, '--model', '/model', '--served-model-name', SERVED,
+            image_digest, '/model', '--served-model-name', SERVED,
             '--max-model-len', str(CONTEXT), '--max-num-seqs', '4',
             '--gpu-memory-utilization', str(args.memory_utilization), '--enforce-eager',
             '--limit-mm-per-prompt', '{"image":1,"video":0}', '--no-enable-prefix-caching',
@@ -241,7 +245,7 @@ def main():
             run('docker', 'rm', '-f', container, check=False)
         (result_path / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(result_path / 'result.json')
-    return int(result['status'] != 'measured')
+    return int(result['status'] != 'measured' or not all(check['pass'] for check in result['checks'].values()))
 
 
 if __name__ == '__main__':

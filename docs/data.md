@@ -16,7 +16,7 @@ Con số 1.155 ảnh train xuất hiện trong tài liệu của một dự án 
 
 ## Văn bản quy định công khai
 
-Chỉ lấy từ nguồn nhà nước. [Danh mục nguồn khởi đầu](sources.md#văn-bản-quy-định) là danh sách cần xác thực lại trước khi lập chỉ mục, chưa phải corpus đang phục vụ. Lưu bản gốc để đối chiếu và bản parse cho truy hồi. Cùng một Điều có lịch sử sửa đổi phải được liên kết giữa các revision thay vì chồng các bản trong index hiện hành.
+Chỉ lấy từ nguồn nhà nước. [Danh mục nguồn khởi đầu](sources.md#văn-bản-pháp-luật) là danh sách cần xác thực lại trước khi lập chỉ mục, chưa phải corpus đang phục vụ. Lưu bản gốc để đối chiếu và bản parse cho truy hồi. Cùng một Điều có lịch sử sửa đổi phải được liên kết giữa các revision thay vì chồng các bản trong index hiện hành.
 
 | Trường | Mục đích |
 | --- | --- |
