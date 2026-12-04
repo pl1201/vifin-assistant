@@ -72,7 +72,7 @@ def ready(container):
             raise RuntimeError('Container exited before the API became ready. See server.log.')
         try:
             return request('/v1/models', timeout=2)
-        except (URLError, TimeoutError):
+        except OSError:
             time.sleep(1)
     raise TimeoutError('Model API did not become ready within 270 seconds.')
 
@@ -151,7 +151,7 @@ def try_case(check):
     except HTTPError as error:
         return {'pass': False, 'error': f'HTTP {error.code}',
                 'details': error.read(1200).decode('utf-8', errors='replace')}
-    except (TimeoutError, RuntimeError, URLError, ValueError, KeyError) as error:
+    except (OSError, RuntimeError, ValueError, KeyError) as error:
         return {'pass': False, 'error': type(error).__name__, 'details': str(error)}
 
 
@@ -183,8 +183,9 @@ def main():
               'seed': SEED, 'max_model_len': CONTEXT, 'max_num_seqs': 4, 'gpu_memory_utilization': args.memory_utilization,
               'tool_call_parser': 'hermes', 'max_image_per_prompt': 1, 'max_video_per_prompt': 0,
               'enforce_eager': True, 'prefix_caching': False, 'port': HOST_PORT}
+    commit = run('git', '-c', f'safe.directory={ROOT.as_posix()}', 'rev-parse', 'HEAD').stdout.strip()
     result = {'experiment_id': args.experiment_id, 'at_utc': datetime.now(timezone.utc).isoformat(),
-              'status': 'failed', 'commit': run('git', 'rev-parse', 'HEAD', check=False).stdout.strip() or None,
+              'status': 'failed', 'commit': commit,
               'harness_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'config': config,
               'hardware_baseline': gpu_snapshot(), 'checks': {}}
     # JSON is a valid YAML 1.2 subset. Write the exact runtime configuration.
