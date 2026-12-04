@@ -12,7 +12,7 @@ import re
 import subprocess
 import threading
 import time
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from PIL import Image, ImageDraw, ImageFont
@@ -161,6 +161,8 @@ def main():
     parser.add_argument('experiment_id')
     parser.add_argument('--image', choices=IMAGES, default=IMAGES[0])
     parser.add_argument('--memory-utilization', type=float, default=0.58)
+    parser.add_argument('--profile-image-max-edge', type=int, choices=(640,))
+    parser.add_argument('--kv-cache-dtype', choices=('auto', 'fp8_e4m3'), default='auto')
     args = parser.parse_args()
     if not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,60}', args.experiment_id):
         parser.error('Provide a new simple experiment ID using letters, digits, dashes or underscores.')
@@ -178,10 +180,17 @@ def main():
     repo_id, model_revision = MODELS[args.model]
     with (model_path / 'model.safetensors').open('rb') as weights:
         weight_sha256 = hashlib.file_digest(weights, 'sha256').hexdigest()
+    mm_limit = {'image': 1, 'video': 0}
+    mm_processor = {}
+    if args.profile_image_max_edge:
+        edge = args.profile_image_max_edge
+        mm_limit['image'] = {'count': 1, 'width': edge, 'height': edge}
+        mm_processor = {'size': {'shortest_edge': 65536, 'longest_edge': edge * edge}}
     config = {'image': args.image, 'image_digest': image_digest, 'model': repo_id,
               'model_revision': model_revision, 'weight_sha256': weight_sha256,
               'seed': SEED, 'max_model_len': CONTEXT, 'max_num_seqs': 4, 'gpu_memory_utilization': args.memory_utilization,
-              'tool_call_parser': 'hermes', 'max_image_per_prompt': 1, 'max_video_per_prompt': 0,
+              'tool_call_parser': 'hermes', 'limit_mm_per_prompt': mm_limit, 'mm_processor_kwargs': mm_processor,
+              'kv_cache_dtype': args.kv_cache_dtype,
               'enforce_eager': True, 'prefix_caching': False, 'port': HOST_PORT}
     commit = run('git', '-c', f'safe.directory={ROOT.as_posix()}', 'rev-parse', 'HEAD').stdout.strip()
     result = {'experiment_id': args.experiment_id, 'at_utc': datetime.now(timezone.utc).isoformat(),
@@ -211,7 +220,8 @@ def main():
             image_digest, '/model', '--served-model-name', SERVED,
             '--max-model-len', str(CONTEXT), '--max-num-seqs', '4',
             '--gpu-memory-utilization', str(args.memory_utilization), '--enforce-eager',
-            '--limit-mm-per-prompt', '{"image":1,"video":0}', '--no-enable-prefix-caching',
+            '--limit-mm-per-prompt', json.dumps(mm_limit), '--mm-processor-kwargs', json.dumps(mm_processor),
+            '--kv-cache-dtype', args.kv_cache_dtype, '--no-enable-prefix-caching',
             '--enable-auto-tool-choice', '--tool-call-parser', 'hermes', '--seed', str(SEED))
         started = True
         ready(container)
@@ -226,7 +236,7 @@ def main():
             result['checks'][name] = try_case(check)
             print(name, result['checks'][name]['pass'], flush=True)
         result['status'] = 'measured'
-    except (OSError, RuntimeError, TimeoutError, URLError, subprocess.SubprocessError) as error:
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
         result['failure'] = str(error)
         if isinstance(error, subprocess.CalledProcessError):
             result['failure_detail'] = (error.stderr or '').strip()[:1000]
