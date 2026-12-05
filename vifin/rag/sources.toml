@@ -1,0 +1,76 @@
+# Regulation corpus "hoa-don": invoices and vouchers.
+# Every file comes from Cong bao (congbao.chinhphu.vn), the official gazette, and was checked on 2026-12-05.
+# Dates are the effective dates printed in the documents themselves (see the article named in `effective_basis`).
+# `body_*` markers cut the normative body out of the gazette pages; appendices with forms are not indexed.
+
+corpus = "hoa-don"
+title = "Hóa đơn, chứng từ"
+checked_on = 2026-12-05
+
+[[documents]]
+key = "123/2020/NĐ-CP"
+title = "Nghị định 123/2020/NĐ-CP quy định về hóa đơn, chứng từ"
+role = "base"
+issued_on = 2020-10-19
+effective_from = 2022-07-01
+effective_basis = "Khoản 1 Điều 59"
+effective_to = 2026-07-01
+ended_by = "Điểm a khoản 2 Điều 43 Nghị định 254/2026/NĐ-CP"
+page_url = "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-123-2020-nd-cp-32290.htm"
+url = "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/10/32290/32999-1-20201011-1012123-2020-nd-cp.pdf"
+file = "123-2020-nd-cp.pdf"
+sha256 = "62fb1da8b50cc6c581f50a2f9b74a02ff3416b6e15261bfc64c22e657491ad36"
+body_start = "Chương I"
+body_end = "TM. CHÍNH PHỦ"
+expected_articles = 61
+
+[[documents]]
+key = "41/2022/NĐ-CP"
+title = "Nghị định 41/2022/NĐ-CP sửa đổi Nghị định 123/2020/NĐ-CP và 15/2022/NĐ-CP"
+role = "amendment"
+issued_on = 2022-06-20
+effective_from = 2022-06-20
+effective_basis = "Điều 3"
+effective_to = 2026-07-01
+ended_by = "Điểm b khoản 2 Điều 43 Nghị định 254/2026/NĐ-CP"
+page_url = "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-41-2022-nd-cp-37387.htm"
+url = "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37387/40913-1-2022487-48841-2022-nd-cp.pdf"
+file = "41-2022-nd-cp.pdf"
+sha256 = "e9fcaa414b941702ea8a879b1dfdca7f39f6b1a4a9f5c63242c561f73665c6cb"
+indexed = false
+note = "Điều 1 chỉ sửa Mẫu số 01/TB-SSĐT tại Phụ lục IB, không sửa Điều nào trong phần thân 123/2020. Kho không lập chỉ mục phụ lục nên chỉ ghi nhận văn bản này trong manifest."
+
+[[documents]]
+key = "70/2025/NĐ-CP"
+title = "Nghị định 70/2025/NĐ-CP sửa đổi, bổ sung một số điều của Nghị định 123/2020/NĐ-CP"
+role = "amendment"
+amends = "123/2020/NĐ-CP"
+issued_on = 2025-03-20
+effective_from = 2025-06-01
+effective_basis = "Khoản 1 Điều 3"
+effective_to = 2026-07-01
+ended_by = "Điểm c khoản 2 Điều 43 Nghị định 254/2026/NĐ-CP"
+page_url = "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-70-2025-nd-cp-44623.htm"
+url = "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/3/44623/55799-1-2025613-61470-2025-nd-cp.pdf"
+file = "70-2025-nd-cp.pdf"
+sha256 = "f8df7fefe76f0a842c034c97065128c230c4eeba2ec573951c4fbc22e7ed0f52"
+body_start = "Điều 1."
+body_end = "TM. CHÍNH PHỦ"
+expected_articles = 3
+expected_amendment_items = 40
+
+[[documents]]
+key = "254/2026/NĐ-CP"
+title = "Nghị định 254/2026/NĐ-CP về hóa đơn điện tử, chứng từ điện tử"
+role = "replacement"
+replaces = "123/2020/NĐ-CP"
+issued_on = 2026-06-30
+effective_from = 2026-07-01
+effective_basis = "Khoản 1 Điều 43"
+page_url = "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-254-2026-nd-cp-469957/66826.htm"
+url = "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469957-1784171406_v1_1784174327_signed.pdf"
+file = "254-2026-nd-cp.pdf"
+sha256 = "9aa30852472c869f55f13e02aff177fcfd4b5bc4c8163f9103635e9c1caf4ba7"
+body_start = "Chương I"
+body_end = "TM. CHÍNH PHỦ"
+expected_articles = 45

@@ -1,6 +1,7 @@
 import logging
 import os
 from contextlib import asynccontextmanager
+from datetime import date
 from pathlib import Path
 from time import perf_counter
 from typing import Annotated
@@ -20,13 +21,21 @@ from vifin.periods import (
     TransactionDraft,
     label_period,
     parse_question,
+    today_vietnam,
 )
+from vifin.rag.search import CorpusUnavailable, RegulationService
 from vifin.settings import Settings
 from vifin.store import SESSION_LIFETIME, Profile, RequestConflict, Store
 
 COOKIE = "vifin_session"
 LOGGER = logging.getLogger("uvicorn.error")
 LOGIN_PAGE = Path(__file__).with_name("login.html").read_text(encoding="utf-8")
+
+
+class RegulationQuery(BaseModel):
+    query: str = Field(min_length=2, max_length=300)
+    as_of: date | None = None
+    k: int = Field(default=5, ge=1, le=8)
 
 
 class Login(BaseModel):
@@ -40,6 +49,13 @@ def create_app(settings: Settings | None = None, *, mount_ui: bool = True) -> Fa
     metrics = CollectorRegistry()
     requests = Counter("vifin_http_requests", "API requests", ["route", "status"], registry=metrics)
     duration = Histogram("vifin_http_duration_seconds", "API latency", ["route"], registry=metrics)
+    searches = Counter(
+        "vifin_regulation_searches", "Regulation searches by outcome", ["status", "reason"], registry=metrics
+    )
+    guard_failures = Counter(
+        "vifin_citation_guard_failures", "Answers whose citations were not all retrieved", registry=metrics
+    )
+    regulations = RegulationService(store.engine)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -173,6 +189,27 @@ def create_app(settings: Settings | None = None, *, mount_ui: bool = True) -> Fa
             raise HTTPException(status_code=409, detail=str(error)) from error
         response.status_code = 201 if created else 200
         return row
+
+    @app.get("/api/regulations/release")
+    def regulation_release(profile: Profile = Depends(require_profile)):
+        try:
+            return regulations.describe()
+        except CorpusUnavailable as error:
+            raise HTTPException(status_code=503, detail=str(error)) from error
+
+    @app.post("/api/regulations/search")
+    def regulation_search(payload: RegulationQuery, profile: Profile = Depends(require_profile)):
+        try:
+            result = regulations.search(payload.query, payload.as_of or today_vietnam(), payload.k)
+        except CorpusUnavailable as error:
+            searches.labels("unavailable", "no_release").inc()
+            raise HTTPException(status_code=503, detail=str(error)) from error
+        searches.labels(result["status"], result["reason"] or "none").inc()
+        if result.get("citation_check") and not result["citation_check"]["ok"]:
+            guard_failures.inc()
+        for hit in result["hits"]:
+            hit.pop("text", None)
+        return result
 
     if not mount_ui:
         return app

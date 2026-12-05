@@ -72,3 +72,18 @@ Mốc 01/07/2026 và quy định chuyển tiếp về biên lai giấy tại Đi
 | [Psycopg](https://pypi.org/project/psycopg/3.3.9/) | 3.3.9 | LGPL-3.0-only | Driver PostgreSQL |
 | [argon2-cffi](https://pypi.org/project/argon2-cffi/25.1.0/) | 25.1.0 | MIT | Băm và xác minh mật khẩu thử nghiệm |
 | [Prometheus Python Client](https://pypi.org/project/prometheus-client/0.26.0/) | 0.26.0 | Apache-2.0 AND BSD-2-Clause | Bộ đếm HTTP và histogram độ trễ |
+
+## Văn bản đã nạp vào kho quy định (05/12/2026)
+
+Bản chữ từ Công báo. SHA-256 và mốc hiệu lực nằm trong [vifin/rag/sources.toml](../vifin/rag/sources.toml), quy tắc áp dụng nằm trong [rag-releases.md](rag-releases.md).
+
+| Văn bản | File Công báo | SHA-256 | Ghi chú |
+| --- | --- | --- | --- |
+| 123/2020/NĐ-CP | [Số 1011 + 1012](https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/10/32290/32999-1-20201011-1012123-2020-nd-cp.pdf) | `62fb1da8…ad36` | Phần thân, 61 Điều. Phụ lục ở số 1013 + 1014 chưa nạp |
+| 41/2022/NĐ-CP | [Số 487 + 488](https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37387/40913-1-2022487-48841-2022-nd-cp.pdf) | `e9fcaa41…c6cb` | Điều 1 chỉ sửa Mẫu 01/TB-SSĐT Phụ lục IB; ghi nhận, không lập chỉ mục |
+| 70/2025/NĐ-CP | [Số 613 + 614](https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/3/44623/55799-1-2025613-61470-2025-nd-cp.pdf) | `f8df7fef…0f52` | 3 Điều, 40 khoản sửa đổi tại Điều 1 |
+| 254/2026/NĐ-CP | [Số 402](https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469957-1784171406_v1_1784174327_signed.pdf) | `9aa30852…4ba7` | Bản ký số trên datafiles.chinhphu.vn là ảnh quét, nên dùng bản Công báo |
+
+| Gói | Phiên bản | License | Vai trò |
+| --- | --- | --- | --- |
+| [pypdfium2](https://pypi.org/project/pypdfium2/5.15.2/) | 5.15.2 | Apache-2.0 hoặc BSD-3-Clause; PDFium BSD-3-Clause | Trích lớp chữ của PDF Công báo |

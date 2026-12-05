@@ -134,6 +134,20 @@ print(store.spending(profile, period)["amount_vnd"])
     print(json.dumps(report, ensure_ascii=False))
 
 
+def corpus(*args: str) -> None:
+    """Run a corpus command in the one-off `corpus` container (owner DB role, sources mounted)."""
+    commit = subprocess.run(
+        ["git", "-c", f"safe.directory={ROOT.as_posix()}", "describe", "--always", "--dirty", "--abbrev=40"],
+        cwd=ROOT, capture_output=True, text=True,
+    ).stdout.strip()
+    (ROOT / "data" / "raw" / "legal").mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["docker", "compose", "--profile", "corpus", "run", "--rm", "-e", f"VIFIN_GIT_COMMIT={commit}",
+         "corpus", "python", "-m", "vifin.rag", *args],
+        cwd=ROOT, check=True,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -142,6 +156,11 @@ def main() -> None:
     commands.add_parser("backup")
     verify = commands.add_parser("restore-check")
     verify.add_argument("archive", nargs="?", type=Path)
+    commands.add_parser("corpus-fetch", help="Download and verify the legal sources")
+    commands.add_parser("corpus-release", help="Write, audit and publish a regulation corpus release")
+    commands.add_parser("corpus-status")
+    commands.add_parser("corpus-rollback")
+    commands.add_parser("corpus-drill", help="Prove a faulty release is blocked and rollback works")
     args = parser.parse_args()
     if args.command == "init":
         init()
@@ -151,6 +170,16 @@ def main() -> None:
         print("binh-demo:", env["VIFIN_DEMO_BINH_PASSWORD"])
     elif args.command == "backup":
         backup()
+    elif args.command == "corpus-fetch":
+        corpus("fetch")
+    elif args.command == "corpus-release":
+        corpus("release", "--publish")
+    elif args.command == "corpus-status":
+        corpus("status")
+    elif args.command == "corpus-rollback":
+        corpus("rollback")
+    elif args.command == "corpus-drill":
+        corpus("drill", "--output", "results/phase2-corpus-drill/result.json")
     else:
         restore_check(args.archive or backup())
 

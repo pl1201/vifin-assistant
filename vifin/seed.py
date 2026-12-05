@@ -82,6 +82,10 @@ def main() -> None:
         conn.execute(text("GRANT SELECT ON profiles, sessions, transactions TO vifin_app"))
         conn.execute(text("GRANT INSERT, DELETE ON sessions TO vifin_app"))
         conn.execute(text("GRANT INSERT ON transactions TO vifin_app"))
+        conn.execute(text(
+            "GRANT SELECT ON corpus_releases, corpus_documents, corpus_provisions, corpus_amendments, "
+            "corpus_chunks, corpus_pointer TO vifin_app"
+        ))
         for index, (username, display_name, _) in enumerate(PROFILES):
             profile_id = uuid5(NAMESPACE_URL, f"vifin:synthetic:{username}")
             conn.execute(

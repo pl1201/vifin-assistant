@@ -67,6 +67,22 @@ services:
     restart: unless-stopped
     logging: *local-logs
 
+  corpus:
+    <<: *app
+    profiles: [corpus]
+    environment:
+      <<: *db-env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python ops/manage.py init}
+      VIFIN_GIT_COMMIT: ${VIFIN_GIT_COMMIT:-}
+    volumes:
+      - ./data/raw/legal:/app/data/raw/legal
+      - ./results:/app/results
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "vifin.rag", "release", "--publish"]
+    logging: *local-logs
+
   edge:
     image: nginx:alpine
     ports:

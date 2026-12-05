@@ -18,6 +18,7 @@ from vifin.periods import (
     today_vietnam,
     vnd,
 )
+from vifin.rag.search import CorpusUnavailable, RegulationService
 from vifin.store import Profile, Store
 
 DEFAULT_MONTH = "2026-11"
@@ -26,6 +27,12 @@ CATEGORY_CHOICES = [(name, category.value) for category, name in CATEGORY_LABELS
 FILTER_CHOICES = [("Tất cả danh mục", "all"), *CATEGORY_CHOICES]
 HEADERS = ["Ngày", "Nơi chi", "Danh mục", "Số tiền"]
 PAGE = 10
+REGULATION_QUESTION = "Thời điểm lập hóa đơn đối với cung cấp dịch vụ"
+REGULATION_DATES = (("01/03/2024", "2024-03-01"), ("01/09/2025", "2025-09-01"), ("01/08/2026", "2026-08-01"))
+REASONS = {
+    "no_coverage": "Kho chưa có văn bản có hiệu lực ở ngày này.",
+    "low_support": "Không có đoạn văn bản đủ khớp với câu hỏi.",
+}
 
 CSS = """
 body, .gradio-container { background: #f1f6f4 !important; }
@@ -74,6 +81,28 @@ button.primary { background:#17634f !important; color:white !important; }
 .vifin-ledger th:last-child { width:24%; }
 .vifin-ledger td:last-child, .vifin-ledger th:last-child { text-align:right; }
 .vifin-ledger td:last-child { font-variant-numeric:tabular-nums; font-weight:650; color:#214c3f; }
+
+.reg-release { font-size:12px; color:#3d6057; background:#f2f8f5; border-radius:10px; padding:10px 12px; }
+.reg-release b { color:#173b32; }
+.reg-docs { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; }
+.reg-doc { font-size:12px; border:1px solid #cfe1d9; border-radius:999px; padding:3px 10px; background:#fff; }
+.reg-doc.off { color:#7a8f89; border-style:dashed; }
+.reg-answer { background:#eff7f3; border-radius:12px; padding:14px 16px; margin:10px 0; font-size:14px;
+  line-height:1.55; color:#173b32; }
+.reg-answer.refused { background:#fff6e8; color:#6b4a12; }
+.reg-badge { display:inline-block; font-size:11px; font-weight:700; border-radius:6px; padding:2px 7px;
+  margin-right:6px; background:#17634f; color:#fff; }
+.reg-badge.warn { background:#b7791f; }
+.reg-hit { border:1px solid #dce7e2; border-radius:12px; padding:12px 14px; margin:8px 0; background:#fff; }
+.reg-hit header { display:flex; justify-content:space-between; gap:8px; font-size:13px; }
+.reg-hit header b { color:#173b32; }
+.reg-hit header span { color:#5b7069; font-size:12px; white-space:nowrap; }
+.reg-hit blockquote { margin:8px 0 4px; padding:2px 0 2px 10px; border-left:3px solid #438873;
+  color:#2c4a42; font-size:13px; }
+.reg-note { font-size:12px; color:#7a4e0e; background:#fff6e8; border-radius:8px; padding:6px 9px; margin-top:6px; }
+.reg-meta { font-size:11px; color:#5b7069; margin-top:4px; }
+.reg-meta a { color:#17634f; }
+.reg-disclaimer { font-size:11px; color:#5b7069; margin-top:8px; }
 @media(max-width:640px) {
   .gradio-container { padding:8px !important; }
   .vifin-nav > *, .vifin-panel { min-width:0 !important; }
@@ -150,7 +179,60 @@ def dashboard_html(data: dict, period: SpendingPeriod) -> tuple[str, str]:
     return cards, "".join(bars) or '<p class="muted">Chưa có giao dịch trong kỳ này.</p>'
 
 
+def release_html(info: dict | None, error: str | None = None) -> str:
+    if info is None:
+        return f'<div class="reg-release">{escape(error or "Kho quy định chưa sẵn sàng.")}</div>'
+    docs = "".join(
+        f'<span class="reg-doc">{escape(d["key"])} · {d["valid_from"]} → {d["valid_to"] or "nay"}</span>'
+        for d in info["documents"]
+    )
+    return (
+        f'<div class="reg-release">Phiên bản kho <b>{escape(info["release_id"])}</b> · đã kiểm tra · '
+        f'{info["counts"]["chunks"]} đoạn, chunker {escape(info["chunker"]["name"])}'
+        f'<div class="reg-docs">{docs}</div></div>'
+    )
+
+
+def regulation_html(result: dict) -> str:
+    in_force = {d["key"] for d in result["in_force"]}
+    status = (
+        '<span class="reg-badge">Có căn cứ</span>' if result["status"] == "answered"
+        else '<span class="reg-badge warn">Từ chối</span>'
+    )
+    reason = REASONS.get(result["reason"], "")
+    suggestions = ""
+    if result.get("suggestions"):
+        suggestions = " Văn bản nên đọc: " + ", ".join(escape(s) for s in result["suggestions"]) + "."
+    answer_class = "reg-answer" if result["status"] == "answered" else "reg-answer refused"
+    parts = [
+        f'<div class="{answer_class}" role="status">{status}<b>Ngày áp dụng {result["as_of_label"]}</b> · '
+        f'văn bản có hiệu lực: {escape(", ".join(sorted(in_force)) or "không có")}<br>'
+        f'{escape(result["answer"])} {escape(reason)}{suggestions}</div>'
+    ]
+    for hit in result["hits"]:
+        labels = " ".join(escape(c["label"]) for c in hit["citations"])
+        notes = "".join(f'<div class="reg-note">{escape(n["text"])}</div>' for n in hit["notes"])
+        amends = "".join(f'<div class="reg-note">{escape(a)}</div>' for a in hit["amends"])
+        kind = "Kèm sửa đổi" if hit["companion"] else f'Điểm {hit["score"]:.1f} · khớp {hit["support"]:.0%}'
+        parts.append(
+            f'<article class="reg-hit"><header><b>{labels}</b><span>{kind}</span></header>'
+            f'<blockquote>{escape(hit["quote"])}</blockquote>{amends}{notes}'
+            f'<div class="reg-meta">{escape(hit["doc_title"])} · hiệu lực {hit["valid_from"]} → '
+            f'{hit["valid_to"] or "nay"} · <a href="{escape(hit["page_url"])}" target="_blank" '
+            f'rel="noopener">Công báo</a></div></article>'
+        )
+    check = result.get("citation_check")
+    if check:
+        verdict = "mọi trích dẫn nằm trong tập đã truy xuất" if check["ok"] else "có trích dẫn ngoài tập truy xuất"
+        parts.append(f'<p class="reg-disclaimer">Kiểm tra trích dẫn: {verdict}.</p>')
+    parts.append(f'<p class="reg-disclaimer">{escape(result["disclaimer"])} Phiên bản kho '
+                 f'{escape(result["release_id"])}.</p>')
+    return "".join(parts)
+
+
 def mount(app: FastAPI, store: Store, cookie: str) -> FastAPI:
+    regulations = RegulationService(store.engine)
+
     def identify(request: Request) -> str | None:
         profile = store.session_profile(request.cookies.get(cookie))
         return profile.username if profile else None
@@ -189,6 +271,27 @@ def mount(app: FastAPI, store: Store, cookie: str) -> FastAPI:
             f'<p>{data["count"]} giao dịch · {label.range_text}</p></div>'
         )
         return result, ledger_html(data["recent"])
+
+    def release_info(request: gr.Request):
+        ui_profile(request)
+        try:
+            return release_html(regulations.describe())
+        except CorpusUnavailable as error:
+            return release_html(None, str(error))
+
+    def search_regulations(query: str, as_of: str, request: gr.Request):
+        ui_profile(request)
+        try:
+            if not query or not 2 <= len(query.strip()) <= 300:
+                raise ValueError("Nhập câu hỏi dài từ 2 đến 300 ký tự.")
+            on = date.fromisoformat(as_of.strip()) if as_of and as_of.strip() else today_vietnam()
+        except ValueError as error:
+            message = str(error) if str(error).startswith("Nhập") else "Ngày áp dụng cần có dạng YYYY-MM-DD."
+            return f'<div class="reg-answer refused" role="status">{escape(message)}</div>'
+        try:
+            return regulation_html(regulations.search(query.strip(), on))
+        except CorpusUnavailable as error:
+            return f'<div class="reg-answer refused" role="status">{escape(str(error))}</div>'
 
     def transaction_page(month: str, category: str, page: int, direction: int, request: gr.Request):
         profile = ui_profile(request)
@@ -271,6 +374,26 @@ def mount(app: FastAPI, store: Store, cookie: str) -> FastAPI:
                         previous = gr.Button("Trang trước", interactive=False)
                         page_text = gr.Markdown()
                         next_page = gr.Button("Trang sau", interactive=False)
+            with gr.Tab("Tra quy định"):
+                with gr.Column(elem_classes="vifin-panel"):
+                    gr.HTML("<h2>Tra quy định hóa đơn, chứng từ theo ngày áp dụng</h2>")
+                    release_box = gr.HTML(elem_id="regulation-release")
+                    with gr.Row():
+                        reg_query = gr.Textbox(
+                            label="Câu hỏi", value=REGULATION_QUESTION, lines=2, scale=3, elem_id="regulation-query"
+                        )
+                        reg_date = gr.Textbox(
+                            label="Ngày áp dụng", value="2026-08-01", placeholder="YYYY-MM-DD", scale=1,
+                            elem_id="regulation-date",
+                        )
+                    with gr.Row():
+                        reg_send = gr.Button("Tra cứu", variant="primary", elem_id="regulation-search")
+                        date_buttons = [gr.Button(f"Ngày {label}", size="sm") for label, _ in REGULATION_DATES]
+                    reg_result = gr.HTML(
+                        '<div class="reg-answer">Chọn ngày áp dụng để xem văn bản nào còn hiệu lực. '
+                        'Kết quả dẫn đến Điều, Khoản và phiên bản kho.</div>',
+                        elem_id="regulation-result",
+                    )
             with gr.Tab("Nhập tay"):
                 with gr.Column(elem_classes="vifin-panel"):
                     gr.HTML("<h2>Thêm giao dịch mẫu</h2>")
@@ -309,6 +432,13 @@ def mount(app: FastAPI, store: Store, cookie: str) -> FastAPI:
         saved_event.success(overview, overview_month, overview_outputs, queue=False, api_visibility="private")
         saved_event.success(transaction_page, [tx_month, tx_category, zero, zero], page_outputs,
                             queue=False, api_visibility="private")
+        demo.load(release_info, None, release_box, queue=False, api_visibility="private")
+        gr.on([reg_send.click, reg_query.submit], search_regulations, [reg_query, reg_date], reg_result,
+              queue=False, api_visibility="private")
+        for button, (_, value) in zip(date_buttons, REGULATION_DATES):
+            button.click(lambda v=value: v, None, reg_date, queue=False, api_visibility="private").then(
+                search_regulations, [reg_query, reg_date], reg_result, queue=False, api_visibility="private"
+            )
         sign_out.click(
             js="async () => { const r = await fetch('/auth/logout',{method:'POST'});"
                " if (r.ok) window.location.assign('/'); }",

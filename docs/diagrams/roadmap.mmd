@@ -1,0 +1,6 @@
+flowchart LR
+    P1["Giai đoạn 1 ✔<br/>Sổ chi tiêu F2, SQL,<br/>backup/restore, Grafana"] --> P2["Mốc này ✔<br/>Kho quy định có phiên bản,<br/>WAP, tra theo ngày, trích dẫn"]
+    P2 --> N1["Tiếp theo<br/>Chunker Điều/Khoản (chủ repo),<br/>bộ 150 câu, dense + RRF + rerank"]
+    N1 --> N2["Hóa đơn → giao dịch<br/>worker, draft, xác nhận"]
+    N2 --> N3["Trợ lý kết hợp<br/>LangGraph + MCP + guard số liệu"]
+    N3 --> N4["Cổng phát hành + tải<br/>eval có CI, rollback app"]

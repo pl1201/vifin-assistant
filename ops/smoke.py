@@ -47,9 +47,33 @@ def sql_totals(env: dict) -> dict[str, int]:
     return {name: int(amount) for name, amount in (line.split("|") for line in report.stdout.splitlines())}
 
 
+REGULATION_QUESTION = "Thời điểm lập hóa đơn đối với cung cấp dịch vụ"
+REGULATION_EXPECTED = {
+    "2024-03-01": "[Điều 9, Khoản 2, 123/2020/NĐ-CP]",
+    "2025-09-01": "[Điều 1, Khoản 6, 70/2025/NĐ-CP]",
+    "2026-08-01": "[Điều 9, Khoản 2, 254/2026/NĐ-CP]",
+}
+
+
+def regulation_checks(client: BrowserSession) -> dict:
+    """The same question must cite the provision in force on each date; out-of-range dates are refused."""
+    release = client.request("/api/regulations/release")
+    cited = {}
+    for as_of, citation in REGULATION_EXPECTED.items():
+        result = client.request("/api/regulations/search", payload={"query": REGULATION_QUESTION, "as_of": as_of})
+        assert result["status"] == "answered" and result["release_id"] == release["release_id"], result["reason"]
+        assert result["answer"].startswith(f"Theo {citation}"), (as_of, result["answer"][:80])
+        assert result["citation_check"]["ok"]
+        cited[as_of] = citation
+    early = client.request("/api/regulations/search", payload={"query": REGULATION_QUESTION, "as_of": "2021-05-01"})
+    assert (early["status"], early["reason"]) == ("refused", "no_coverage")
+    return {"release_id": release["release_id"], "cited": cited, "refused_before_2022_07_01": True}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--writes", action="store_true", help="Insert one synthetic December expense to check replay.")
+    parser.add_argument("--regulations", action="store_true", help="Check date-aware regulation search.")
     args = parser.parse_args()
     env = settings()
     an, binh = (BrowserSession(env["VIFIN_PUBLIC_ORIGIN"]) for _ in range(2))
@@ -72,6 +96,7 @@ def main() -> None:
     )["items"][0]
     an.request(f"/api/transactions/{sample['id']}")
     binh.request(f"/api/transactions/{sample['id']}", status=404)
+    regulations = regulation_checks(an) if args.regulations else None
     an.request("/auth/logout", payload={}, status=403, headers={"Origin": "https://other.example"})
     if args.writes:
         payload = {
@@ -85,7 +110,8 @@ def main() -> None:
         an.request(f"/api/transactions/{created['id']}", status=404)
     an.request("/auth/logout", payload={})
     an.request("/api/me", status=401)
-    print(json.dumps({"sql_totals_vnd": oracle, "profile_isolation": True, "idempotency_checked": args.writes}))
+    print(json.dumps({"sql_totals_vnd": oracle, "profile_isolation": True, "idempotency_checked": args.writes,
+                      "regulations": regulations}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

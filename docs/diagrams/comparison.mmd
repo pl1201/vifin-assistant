@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph REF["Repo tham chiếu (chỉ đọc)"]
+        direction LR
+        R1["Nguồn: 5 tài liệu markdown nội bộ"] --> R2["Airflow rag_ingest<br/>chunk theo điều khoản"]
+        R2 --> R3["Feast + pgvector<br/>bản mới nhất"]
+        R3 --> R4["validate_rag: 7 kiểm"]
+        R4 --> R5["MCP policy-rag<br/>Card Support Agents"]
+        R6["lakeFS Write-Audit-Publish<br/>cho export giao dịch"]
+        R7["Eval gate Langfuse<br/>rollback khi accuracy < 0,6"]
+    end
+    subgraph VF["ViFin – mốc này"]
+        direction LR
+        V1["Công báo: 123/2020, 41/2022,<br/>70/2025, 254/2026 + SHA-256"] --> V2["Parser Điều/Khoản/Điểm<br/>bỏ qua phần trích dẫn"]
+        V2 --> V3["Bản đồ sửa đổi + hiệu lực<br/>theo từng Điều"]
+        V3 --> V4["Release staged trong PostgreSQL"]
+        V4 --> V5{"Audit: checksum, cấu trúc,<br/>độ phủ, hiệu lực, 7 tình huống"}
+        V5 -- "đạt" --> V6["Con trỏ active<br/>publish / rollback"]
+        V5 -- "trượt" --> V7["Chặn, giữ bản cũ,<br/>ghi corpus_events"]
+        V6 --> V8["API + tab Tra quy định<br/>theo ngày áp dụng"]
+    end
+    R2 -. "ý tưởng: chunk có ID điều khoản" .-> V2
+    R6 -. "ý tưởng: ghi, kiểm rồi mới công bố" .-> V4
+    R4 -. "ý tưởng: kiểm trước khi phục vụ" .-> V5
+    R7 -. "ý tưởng: cổng chất lượng + rollback" .-> V6

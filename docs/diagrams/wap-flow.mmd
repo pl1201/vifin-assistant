@@ -1,0 +1,12 @@
+flowchart LR
+    F["fetch<br/>tải và đối chiếu SHA-256"] --> P["parse<br/>Chương/Điều/Khoản/Điểm"]
+    P --> A["amendment map<br/>57 bản ghi từ 70/2025"]
+    A --> S["segment theo hiệu lực<br/>rồi chunk"]
+    S --> W[("WRITE<br/>corpus_releases: staged")]
+    W --> AU{"AUDIT<br/>đọc lại từ DB như API"}
+    AU -- "mọi kiểm đạt" --> PS["status = passed"]
+    AU -- "một kiểm trượt" --> FL["status = failed<br/>publish_blocked"]
+    PS --> PUB[("PUBLISH<br/>corpus_pointer.release_id")]
+    PUB --> API["API đọc con trỏ<br/>một lần mỗi request"]
+    PUB -. "rollback: previous_release_id" .-> PUB
+    FL -. "con trỏ giữ nguyên" .-> API
