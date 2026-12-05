@@ -108,3 +108,11 @@ def test_citation_guard_accepts_retrieved_and_flags_unknown():
     assert not report.ok
     assert [c.article for c in report.unsupported] == ["99"]
     assert check_citations("Không có trích dẫn.", set()).ok is False
+
+
+def test_citation_guard_requires_the_cited_clause_itself():
+    retrieved = {("254/2026/NĐ-CP", "9", None), ("254/2026/NĐ-CP", "9", "1")}
+    assert check_citations("Theo [Điều 9, 254/2026/NĐ-CP].", retrieved).ok
+    assert check_citations("Theo [Điều 9, Khoản 1, 254/2026/NĐ-CP].", retrieved).ok
+    report = check_citations("Theo [Điều 9, Khoản 5, 254/2026/NĐ-CP].", retrieved)
+    assert [c.label() for c in report.unsupported] == ["[Điều 9, Khoản 5, 254/2026/NĐ-CP]"]

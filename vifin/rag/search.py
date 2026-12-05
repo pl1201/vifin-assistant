@@ -68,9 +68,16 @@ QUOTE_WORDS = 90
 SENTENCE = re.compile(r"[^\n]+?(?:[.;:](?=\s)|”|$)", re.MULTILINE)
 
 
-def best_passage(query: str, text: str) -> tuple[int, int]:
-    """Span of the paragraph that best matches the query; long paragraphs are narrowed to sentences."""
+def best_passage(query: str, text: str, allowed: list[tuple[int, int]] | None = None) -> tuple[int, int]:
+    """Span of the paragraph that best matches the query; long paragraphs are narrowed to sentences.
+
+    `allowed` holds spans (relative to `text`) of the provisions inside the chunk. A paragraph that starts
+    outside all of them, such as a chapter heading carried between two articles, is never quoted, because
+    no provision could be cited for it.
+    """
     paragraphs = list(re.finditer(r"[^\n]+", text))
+    if allowed:
+        paragraphs = [m for m in paragraphs if any(s <= m.start() < e for s, e in allowed)] or paragraphs
     best = max(paragraphs, key=lambda m: (bigram_support(query, m.group()), -m.start()))
     if len(best.group().split()) <= QUOTE_WORDS:
         return best.span()
@@ -161,6 +168,11 @@ class RegulationIndex:
             self.provisions[(doc_key, pid)] for pid in candidates
             if self.provisions[(doc_key, pid)]["start_char"] <= position < self.provisions[(doc_key, pid)]["end_char"]
         ]
+        if not inside:  # text between provisions: cite the nearest provision that starts before it
+            before = [self.provisions[(doc_key, pid)] for pid in candidates
+                      if self.provisions[(doc_key, pid)]["start_char"] <= position]
+            inside = [max(before, key=lambda p: p["start_char"])] if before else [
+                self.provisions[(doc_key, candidates[0])]]
         return max(inside, key=lambda p: p["provision_id"].count("."))
 
     # ----- amendments ------------------------------------------------------------------------------------
@@ -206,7 +218,12 @@ class RegulationIndex:
     def hit(self, position: int, score: float, query: str, on: date, companion: bool = False) -> dict:
         chunk = self.chunks[position]
         doc = self.documents[chunk["doc_key"]]
-        best = best_passage(query, chunk["text"])
+        allowed = [
+            (self.provisions[(chunk["doc_key"], pid)]["start_char"] - chunk["start_char"],
+             self.provisions[(chunk["doc_key"], pid)]["end_char"] - chunk["start_char"])
+            for pid in chunk["provision_ids"]
+        ]
+        best = best_passage(query, chunk["text"], allowed)
         anchor = self.deepest(chunk["doc_key"], chunk["start_char"] + best[0], chunk["provision_ids"])
         clause_level = anchor if anchor["point"] is None else self.provisions[
             (chunk["doc_key"], anchor["provision_id"].rsplit(".", 1)[0])
@@ -227,6 +244,26 @@ class RegulationIndex:
             "notes": notes, "companion": companion, "text": chunk["text"],
         }
 
+    def rank(self, query: str, on: date, k: int, scores: dict[int, float] | None = None) -> list[tuple[float, int]]:
+        """Top-k (score, chunk position) among chunks in force on `on`. No refusal logic: evaluation uses this."""
+        scores = self.bm25.scores(query) if scores is None else scores
+        return sorted(
+            (
+                (score, position) for position, score in scores.items()
+                if in_force(self.chunks[position]["valid_from"], self.chunks[position]["valid_to"], on)
+            ),
+            key=lambda item: (-item[0], item[1]),
+        )[:k]
+
+    def retrieved(self, hits: list[dict]) -> set[tuple[str, str, str | None]]:
+        """(doc_key, article, clause) for every provision inside the returned chunks: what a citation may name."""
+        result = set()
+        for h in hits:
+            for pid in self.chunks[h["chunk_no"]]["provision_ids"]:
+                p = self.provisions[(h["doc_key"], pid)]
+                result.add((h["doc_key"], p["article"], str(p["clause"]) if p["clause"] else None))
+        return result
+
     def search(self, query: str, on: date, k: int = 5) -> dict:
         documents = self.in_force_documents(on)
         base = {
@@ -239,13 +276,7 @@ class RegulationIndex:
                     "answer": f"Kho chưa có văn bản về hóa đơn, chứng từ có hiệu lực ngày {vn_date(on)}. "
                               "Không trả lời ngoài phạm vi văn bản đã xác minh."}
         scores = self.bm25.scores(query)
-        ranked = sorted(
-            (
-                (score, position) for position, score in scores.items()
-                if in_force(self.chunks[position]["valid_from"], self.chunks[position]["valid_to"], on)
-            ),
-            key=lambda item: (-item[0], item[1]),
-        )[:k]
+        ranked = self.rank(query, on, k, scores)
         hits = [self.hit(position, score, query, on) for score, position in ranked]
         top_support = hits[0]["support"] if hits else 0.0
         if top_support < MIN_SUPPORT:
@@ -282,12 +313,7 @@ class RegulationIndex:
             answer = f"Theo {lead['quote_citation']} (có hiệu lực tại ngày {vn_date(on)}): “{lead['quote']}”"
             if lead["notes"]:
                 answer += " Lưu ý: " + " ".join(n["text"] for n in lead["notes"])
-        retrieved = set()
-        for h in hits:
-            for pid in self.chunks[h["chunk_no"]]["provision_ids"]:
-                p = self.provisions[(h["doc_key"], pid)]
-                retrieved.add((h["doc_key"], p["article"], str(p["clause"]) if p["clause"] else None))
-        guard = check_citations(answer, retrieved)
+        guard = check_citations(answer, self.retrieved(hits))
         return {**base, "status": "answered", "reason": None, "hits": hits, "top_support": top_support,
                 "answer": answer, "citation_check": {
                     "ok": guard.ok, "cited": [c.label() for c in guard.citations],
@@ -320,6 +346,12 @@ class RegulationService:
 
     def search(self, query: str, on: date, k: int = 5) -> dict:
         return self.index().search(query, on, k)
+
+    def answer(self, query: str, on: date, k: int = 5, answerer=None) -> dict:
+        """`search`, then an optional grounded rewrite (`vifin.rag.answer.GroundedAnswerer`) on one index."""
+        index = self.index()
+        result = index.search(query, on, k)
+        return answerer(result, index) if answerer else result
 
     def describe(self) -> dict:
         index = self.index()

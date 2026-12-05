@@ -36,10 +36,12 @@ def extract_citations(answer: str) -> list[Citation]:
 
 
 def check_citations(answer: str, retrieved: set[tuple[str, str, str | None]]) -> CitationReport:
-    """`retrieved` holds (doc_key, article, clause) tuples; clause None means the whole article was returned."""
+    """`retrieved` holds (doc_key, article, clause) tuples for every provision inside the returned chunks;
+    clause None stands for the article itself, present when any part of it was returned.
+
+    A citation of an article passes when some part of that article was retrieved. A citation of a clause
+    passes only when that clause was retrieved: a model that saw Khoản 1 of Điều 9 may not cite Khoản 5.
+    """
     citations = extract_citations(answer)
-    unsupported = tuple(
-        c for c in citations
-        if (c.doc_key, c.article, c.clause) not in retrieved and (c.doc_key, c.article, None) not in retrieved
-    )
+    unsupported = tuple(c for c in citations if (c.doc_key, c.article, c.clause) not in retrieved)
     return CitationReport(tuple(citations), unsupported)

@@ -22,6 +22,10 @@ Mỗi phiên bản kho chỉ được phục vụ sau khi qua bộ kiểm tra, v
 
 Solid boxes run in this repo and list the files that prove it; dashed boxes are planned and name their SPEC phase. The map is data in [overview.toml](docs/diagrams/architecture/overview.toml), and a test fails if a solid box cites a missing file or the committed SVG drifts from the data. How to read and update it: [docs/architecture-map.md](docs/architecture-map.md).
 
+## Grounded answers and evaluation
+
+With `VIFIN_LLM_URL` set (the vLLM service of the `gpu` profile), the regulation tab lets the model rephrase the retrieved passages into a short answer. Retrieval still decides whether to answer and what may be cited; the citation guard rejects any draft without a citation or with a provision that was not retrieved, and the user then gets the verbatim quote instead. Refusals never reach the model. `python -m vifin.eval` scores retrieval (Recall@k, MRR, nDCG, an ablation over chunkers and BM25 bigrams), refusals and generation against a 154-question set with a held-out test split. The questions are still unreviewed drafts, so no evaluation number is reported yet. Method and status: [docs/eval.md](docs/eval.md).
+
 ## Ops lab: Kubernetes and a signed image
 
 The same image also runs on a local kind cluster through two Helm charts: PostgreSQL as its own release, and the app with a pre-upgrade migration hook, two API replicas gated on database readiness, the Compose nginx config, a nightly corpus CronJob and default-deny NetworkPolicies. `python ops/k8s.py up`, `smoke` and `drill` bring it up on `127.0.0.1:7870`, check it end to end, ship a broken release that Helm rolls back while the old pods keep serving, and probe the network rules. CI builds the image once, blocks fixable HIGH/CRITICAL findings with Trivy, attaches a CycloneDX SBOM, pushes to GHCR and signs it with cosign. Details and measured results: [docs/ops-kubernetes.md](docs/ops-kubernetes.md).
@@ -66,6 +70,7 @@ The regulations flag of the smoke command asks one question for three dates thro
 | --- | --- |
 | [Phase 1 runbook](docs/phase1.md) | Startup, credentials, operational checks and stage limits |
 | [Versioned regulation corpus](docs/rag-releases.md) | Sources, validity model, Write-Audit-Publish, release checks, drill evidence, limits |
+| [Evaluation](docs/eval.md) | Grounded answers, question set and review, metrics, held-out split, current status |
 | [Comparison with the reference platform](docs/comparison.md) | What was adopted, what differs, what remains |
 | [Product blueprint](docs/product-blueprint.md) | Target screens, flows, release criteria and order of work |
 | [Category MLOps lab](docs/ml-ops-lab.md) | CPU training, model release checks, replay and rollback on synthetic examples |

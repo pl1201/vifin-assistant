@@ -51,6 +51,9 @@ services:
     environment:
       <<: *db-env
       VIFIN_PUBLIC_ORIGIN: ${VIFIN_PUBLIC_ORIGIN:-http://127.0.0.1:7860}
+      # Empty: extractive answers only. With the gpu profile: http://vllm:8000/v1 (see docs/eval.md).
+      VIFIN_LLM_URL: ${VIFIN_LLM_URL:-}
+      VIFIN_LLM_MODEL: ${VIFIN_LLM_MODEL:-vifin-text}
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -108,6 +111,8 @@ services:
     profiles: [gpu]
     gpus: all
     shm_size: 1gb
+    ports:
+      - "127.0.0.1:${VIFIN_LLM_PORT:-8001}:8000"  # localhost only; used by python -m vifin.eval generation
     environment:
       HF_HUB_OFFLINE: "1"
       VLLM_NO_USAGE_STATS: "1"

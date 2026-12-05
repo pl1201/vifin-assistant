@@ -23,6 +23,7 @@ from vifin.periods import (
     parse_question,
     today_vietnam,
 )
+from vifin.rag.answer import GroundedAnswerer, OpenAICompatibleClient
 from vifin.rag.search import CorpusUnavailable, RegulationService
 from vifin.settings import Settings
 from vifin.store import SESSION_LIFETIME, Profile, RequestConflict, Store
@@ -36,6 +37,7 @@ class RegulationQuery(BaseModel):
     query: str = Field(min_length=2, max_length=300)
     as_of: date | None = None
     k: int = Field(default=5, ge=1, le=8)
+    generate: bool = True
 
 
 class Login(BaseModel):
@@ -55,7 +57,12 @@ def create_app(settings: Settings | None = None, *, mount_ui: bool = True) -> Fa
     guard_failures = Counter(
         "vifin_citation_guard_failures", "Answers whose citations were not all retrieved", registry=metrics
     )
+    generations = Counter(
+        "vifin_regulation_generations", "Grounded answer drafts by outcome", ["mode", "reason"], registry=metrics
+    )
     regulations = RegulationService(store.engine)
+    client = OpenAICompatibleClient.from_env()
+    answerer = GroundedAnswerer(client) if client else None
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -200,13 +207,17 @@ def create_app(settings: Settings | None = None, *, mount_ui: bool = True) -> Fa
     @app.post("/api/regulations/search")
     def regulation_search(payload: RegulationQuery, profile: Profile = Depends(require_profile)):
         try:
-            result = regulations.search(payload.query, payload.as_of or today_vietnam(), payload.k)
+            result = regulations.answer(payload.query, payload.as_of or today_vietnam(), payload.k,
+                                        answerer if payload.generate else None)
         except CorpusUnavailable as error:
             searches.labels("unavailable", "no_release").inc()
             raise HTTPException(status_code=503, detail=str(error)) from error
         searches.labels(result["status"], result["reason"] or "none").inc()
         if result.get("citation_check") and not result["citation_check"]["ok"]:
             guard_failures.inc()
+        if generation := result.get("generation"):
+            generations.labels(generation["mode"], generation["reason"] or "none").inc()
+            generation.pop("draft", None)  # a rejected draft is evidence for evaluation, not for the user
         for hit in result["hits"]:
             hit.pop("text", None)
         return result

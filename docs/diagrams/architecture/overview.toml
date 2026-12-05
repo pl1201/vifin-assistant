@@ -418,8 +418,9 @@ bullets = [
   "Lọc hiệu lực tại as_of, rồi BM25 âm tiết và cụm hai âm tiết",
   "Kèm khoản sửa đổi đang có hiệu lực",
   "Từ chối khi không có văn bản áp dụng hoặc khớp dưới 50%",
+  "Tùy chọn: model diễn đạt lại từ đoạn đã truy xuất",
 ]
-code = ["vifin/rag/search.py", "vifin/rag/bm25.py"]
+code = ["vifin/rag/search.py", "vifin/rag/bm25.py", "vifin/rag/answer.py"]
 
 [[node]]
 id = "citations"
@@ -431,7 +432,7 @@ title = "Guard trích dẫn"
 tech = "vifin/guard/citations.py"
 bullets = [
   "Mọi [Điều, Khoản, số hiệu] phải thuộc tập đã truy xuất",
-  "Số lần bật là một metric",
+  "Bản model trượt guard → trả lại trích nguyên văn",
 ]
 code = ["vifin/guard/citations.py"]
 
@@ -511,9 +512,9 @@ tech = "vLLM 0.33 · Qwen3-VL-2B AWQ · profile gpu"
 bullets = [
   "Đo ở Giai đoạn 0: đỉnh 6.457–7.860 MiB trên toàn GPU",
   "Hóa đơn mẫu: 2B đọc đúng 1/4 trường, 4B 3/4",
-  "Chưa nối vào app; llama.cpp GGUF là phương án dự phòng",
+  "Viết câu trả lời tra quy định khi đặt VIFIN_LLM_URL",
 ]
-code = ["docs/spike-vram.md", "results/phase0-2b-a3/result.json"]
+code = ["docs/spike-vram.md", "results/phase0-2b-a3/result.json", "vifin/rag/answer.py"]
 
 [[group]]
 id = "f1"
@@ -604,20 +605,22 @@ stack = ["questions", "ablation", "bootstrap", "judge", "better", "report"]
 [[node]]
 id = "questions"
 kind = "step"
-status = "planned"
+status = "partial"
 x = 2090
 y = 0
 w = 450
-title = "Khoảng 150 câu hỏi quy định do chủ repo duyệt, có câu không đáp án"
+title = "154 câu hỏi nháp, 21% không đáp án; chờ chủ repo duyệt"
+code = ["vifin/eval/questions/hoa-don.jsonl", "vifin/eval/questions.py"]
 
 [[node]]
 id = "ablation"
 kind = "step"
-status = "planned"
+status = "partial"
 x = 2090
 y = 0
 w = 450
-title = "Ablation chunking × retriever × reranker, kiểm lại kết luận bài ICAI"
+title = "Ablation chunker × độ dài × bigram BM25; dense, rerank còn kế hoạch"
+code = ["vifin/eval/run.py"]
 
 [[node]]
 id = "bootstrap"
@@ -946,6 +949,14 @@ from = "search.b"
 to = "citations.t"
 flow = "f3"
 label = "đoạn trích có trích dẫn"
+
+[[edge]]
+from = "search.r:0.25"
+to = "model.l:0.85"
+flow = "f3"
+label = "đoạn + câu hỏi"
+both = true
+lt = 0.5
 
 [[edge]]
 from = "citations.l:0.5"

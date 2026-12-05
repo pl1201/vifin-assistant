@@ -18,6 +18,7 @@ from vifin.periods import (
     today_vietnam,
     vnd,
 )
+from vifin.rag.answer import GroundedAnswerer, OpenAICompatibleClient
 from vifin.rag.search import CorpusUnavailable, RegulationService
 from vifin.store import Profile, Store
 
@@ -93,6 +94,8 @@ button.primary { background:#17634f !important; color:white !important; }
 .reg-badge { display:inline-block; font-size:11px; font-weight:700; border-radius:6px; padding:2px 7px;
   margin-right:6px; background:#17634f; color:#fff; }
 .reg-badge.warn { background:#b7791f; }
+.reg-badge.model { background:#35577d; }
+.reg-quote { margin-top:8px; font-size:13px; color:#416259; }
 .reg-hit { border:1px solid #dce7e2; border-radius:12px; padding:12px 14px; margin:8px 0; background:#fff; }
 .reg-hit header { display:flex; justify-content:space-between; gap:8px; font-size:13px; }
 .reg-hit header b { color:#173b32; }
@@ -200,6 +203,11 @@ def regulation_html(result: dict) -> str:
         else '<span class="reg-badge warn">Từ chối</span>'
     )
     reason = REASONS.get(result["reason"], "")
+    generation = result.get("generation") or {}
+    if generation.get("mode") == "generated":
+        status += '<span class="reg-badge model">Model diễn đạt · trích dẫn đã kiểm</span>'
+    elif generation.get("mode") == "fallback":
+        status += '<span class="reg-badge warn">Trích nguyên văn: bản model chưa qua kiểm tra</span>'
     suggestions = ""
     if result.get("suggestions"):
         suggestions = " Văn bản nên đọc: " + ", ".join(escape(s) for s in result["suggestions"]) + "."
@@ -207,7 +215,10 @@ def regulation_html(result: dict) -> str:
     parts = [
         f'<div class="{answer_class}" role="status">{status}<b>Ngày áp dụng {result["as_of_label"]}</b> · '
         f'văn bản có hiệu lực: {escape(", ".join(sorted(in_force)) or "không có")}<br>'
-        f'{escape(result["answer"])} {escape(reason)}{suggestions}</div>'
+        f'{escape(result["answer"])} {escape(reason)}{suggestions}'
+        + (f'<div class="reg-quote">Nguyên văn: {escape(result["extractive_answer"])}</div>'
+           if result.get("extractive_answer") else "")
+        + '</div>'
     ]
     for hit in result["hits"]:
         labels = " ".join(escape(c["label"]) for c in hit["citations"])
@@ -232,6 +243,8 @@ def regulation_html(result: dict) -> str:
 
 def mount(app: FastAPI, store: Store, cookie: str) -> FastAPI:
     regulations = RegulationService(store.engine)
+    client = OpenAICompatibleClient.from_env()
+    answerer = GroundedAnswerer(client) if client else None
 
     def identify(request: Request) -> str | None:
         profile = store.session_profile(request.cookies.get(cookie))
@@ -289,7 +302,7 @@ def mount(app: FastAPI, store: Store, cookie: str) -> FastAPI:
             message = str(error) if str(error).startswith("Nhập") else "Ngày áp dụng cần có dạng YYYY-MM-DD."
             return f'<div class="reg-answer refused" role="status">{escape(message)}</div>'
         try:
-            return regulation_html(regulations.search(query.strip(), on))
+            return regulation_html(regulations.answer(query.strip(), on, answerer=answerer))
         except CorpusUnavailable as error:
             return f'<div class="reg-answer refused" role="status">{escape(str(error))}</div>'
 

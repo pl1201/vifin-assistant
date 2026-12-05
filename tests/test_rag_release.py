@@ -151,3 +151,17 @@ def test_chunks_never_mix_validity(engine, setup):
         (date(2031, 1, 1), date(2034, 1, 1)),
         (date(2031, 1, 1), date(2032, 1, 1)),
     ]
+
+
+def test_chapter_heading_between_articles_is_never_quoted(engine, setup):
+    """Regression: a chunk that carries a chapter heading crashed `search` when the heading matched best."""
+    catalogue, raw, checks = setup
+    heading = "Chương II\nLƯU TRỮ PHIẾU THU MẪU ĐIỆN TỬ CHUYỂN ĐỔI GIẤY\n"
+    texts = {**TEXTS, "3/2034/NĐ-CP": TEXTS["3/2034/NĐ-CP"].replace("Điều 2. Xử lý", heading + "Điều 2. Xử lý")}
+    built = build_release(catalogue, raw, get_chunker("recursive", 400), parsed=parsed(catalogue, texts))
+    assert any("LƯU TRỮ PHIẾU THU" in c.text for c in built.chunks), "fixture must put the heading in a chunk"
+    releases.stage(engine, built)
+    releases.audit(engine, built.id, catalogue, raw, checks)
+    releases.publish(engine, built.id)
+    result = RegulationService(engine, "mau").search("lưu trữ phiếu thu mẫu điện tử chuyển đổi giấy", date(2035, 1, 1))
+    assert all("LƯU TRỮ PHIẾU THU" not in h["quote"] for h in result["hits"])
