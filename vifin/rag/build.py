@@ -85,8 +85,11 @@ def git_commit() -> str | None:
     if commit := os.environ.get("VIFIN_GIT_COMMIT"):
         return commit
     try:
+        root = Path(__file__).resolve().parents[2]
+        # safe.directory: the checkout may belong to another OS user (Docker volume, Windows ACLs).
         result = subprocess.run(
-            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=5, check=True
+            ["git", "-c", f"safe.directory={root.as_posix()}", "-C", str(root), "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=5, check=True,
         )
         return result.stdout.strip()
     except (OSError, subprocess.SubprocessError):
