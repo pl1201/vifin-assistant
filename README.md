@@ -22,6 +22,12 @@ Mỗi phiên bản kho chỉ được phục vụ sau khi qua bộ kiểm tra, v
 
 Solid boxes run in this repo and list the files that prove it; dashed boxes are planned and name their SPEC phase. The map is data in [overview.toml](docs/diagrams/architecture/overview.toml), and a test fails if a solid box cites a missing file or the committed SVG drifts from the data. How to read and update it: [docs/architecture-map.md](docs/architecture-map.md).
 
+## Ops lab: Kubernetes and a signed image
+
+The same image also runs on a local kind cluster through two Helm charts: PostgreSQL as its own release, and the app with a pre-upgrade migration hook, two API replicas gated on database readiness, the Compose nginx config, a nightly corpus CronJob and default-deny NetworkPolicies. `python ops/k8s.py up`, `smoke` and `drill` bring it up on `127.0.0.1:7870`, check it end to end, ship a broken release that Helm rolls back while the old pods keep serving, and probe the network rules. CI builds the image once, blocks fixable HIGH/CRITICAL findings with Trivy, attaches a CycloneDX SBOM, pushes to GHCR and signs it with cosign. Details and measured results: [docs/ops-kubernetes.md](docs/ops-kubernetes.md).
+
+![ViFin on kind](docs/images/ops-kubernetes.png)
+
 ## Run the local preview
 
 Requires Python 3.12 and Docker Compose with a Linux engine. Run these commands from the repository root.

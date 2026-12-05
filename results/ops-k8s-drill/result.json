@@ -1,0 +1,69 @@
+{
+  "started": "2026-12-05T14:28:35+00:00",
+  "git_commit": "73459db0f1e3fb2f63384c3039bce207508e4760-dirty",
+  "image_tag": "73459db0f1e3-dirty",
+  "versions": {
+    "kind": "kind v0.33.0 go1.26.7 windows/amd64",
+    "helm": "v4.3.2+g8346aaa",
+    "kubernetes_server": "v1.37.0"
+  },
+  "faulty_release": {
+    "helm_exit_code": 1,
+    "helm_message": [
+      "context deadline exceeded"
+    ],
+    "seconds_until_rolled_back": 96.8,
+    "revisions": [
+      {
+        "revision": 7,
+        "status": "failed",
+        "description": "Upgrade \"vifin\" failed: resource Deployment/vifin/api not ready. status: InProgress, message: Updated: 1/2\ncontext deadline exceeded"
+      },
+      {
+        "revision": 8,
+        "status": "deployed",
+        "description": "Rollback to 6"
+      }
+    ],
+    "serving_revision_after": 8,
+    "serving_matches_previous_values": true,
+    "readyz_through_edge_during_release": {
+      "ok": 381,
+      "failed": 1
+    }
+  },
+  "network_policy": {
+    "observed": {
+      "postgres:5432 from db-client pod": true,
+      "postgres:5432 from unlabelled pod": false,
+      "api:8000 from unlabelled pod": false,
+      "edge:8080 from unlabelled pod": true
+    },
+    "expected": {
+      "postgres:5432 from db-client pod": true,
+      "postgres:5432 from unlabelled pod": false,
+      "api:8000 from unlabelled pod": false,
+      "edge:8080 from unlabelled pod": true
+    }
+  },
+  "smoke_after_drill": {
+    "target": "k8s",
+    "origin": "http://127.0.0.1:7870",
+    "sql_totals_vnd": {
+      "an-demo": 579000,
+      "binh-demo": 360000
+    },
+    "profile_isolation": true,
+    "idempotency_checked": false,
+    "regulations": {
+      "release_id": "hoa-don-20261205T141848-1a3fbe-2273",
+      "cited": {
+        "2024-03-01": "[Điều 9, Khoản 2, 123/2020/NĐ-CP]",
+        "2025-09-01": "[Điều 1, Khoản 6, 70/2025/NĐ-CP]",
+        "2026-08-01": "[Điều 9, Khoản 2, 254/2026/NĐ-CP]"
+      },
+      "refused_before_2022_07_01": true
+    }
+  },
+  "passed": true
+}

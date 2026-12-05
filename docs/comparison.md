@@ -23,7 +23,8 @@ Trạng thái: ✅ chạy được và có bằng chứng trong repo · 🟡 có
 | Agent và công cụ | A2A, MCP, nhiều agent | F2 chạy bằng luật + SQL; chưa có LangGraph/MCP | ⬜ |
 | Hóa đơn | (không có) | Mới có phép đo GPU ở Giai đoạn 0 | ⬜ |
 | Quan sát | Prometheus, Grafana, tracing nhiều dịch vụ | Prometheus/Grafana cho API; bộ đếm tìm kiếm theo kết quả và số lần guard trích dẫn bật | 🟡 chưa có trace |
-| Vận hành | K8s, Helm, Jenkins, Terraform | Docker Compose một máy, CI GitHub Actions, backup/restore có kiểm | ✅ theo quy mô pilot |
+| Vận hành | K8s, Helm, Jenkins, Terraform | Docker Compose một máy, CI GitHub Actions, backup/restore có kiểm. Lab kind + Helm có rollback tự động, CronJob, NetworkPolicy ([ops-kubernetes.md](ops-kubernetes.md)) | ✅ theo quy mô pilot; 🟡 chưa có Terraform, chưa deploy từ CI |
+| Chuỗi cung ứng image | cosign + Kyverno chỉ chạy image có chữ ký | Trivy chặn lỗ hổng có bản vá, SBOM CycloneDX, ký cosign trong CI | 🟡 chưa có Kyverno trên cluster |
 
 ## Điều ViFin học và điều ViFin làm khác
 

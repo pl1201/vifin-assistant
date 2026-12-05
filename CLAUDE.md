@@ -12,7 +12,7 @@ Phase 1 implements the local spending flow described in [docs/phase1.md](docs/ph
 2. [docs/architecture.md](docs/architecture.md), [docs/flows.md](docs/flows.md), [docs/data.md](docs/data.md) and [docs/sources.md](docs/sources.md).
 3. [docs/spike-vram.md](docs/spike-vram.md) and [ADR-001](docs/decisions/ADR-001-model-serving.md) for how to repeat and interpret the spike.
 
-For Phase 1 use `uv run --locked pytest -q` for the unit suite, `python ops/smoke.py` for the end-to-end spending flow, and `python ops/manage.py restore-check` to test a backup in an isolated database. For the corpus use `python ops/manage.py corpus-release`, `python ops/smoke.py --regulations` and `python ops/manage.py corpus-drill`. Release checks in `vifin/rag/release_checks.toml` gate publication; they are not a benchmark. The README has the Compose commands. The GPU profile uses the Phase 0 text candidate and the spending flow also runs with it stopped.
+For Phase 1 use `uv run --locked pytest -q` for the unit suite, `python ops/smoke.py` for the end-to-end spending flow, and `python ops/manage.py restore-check` to test a backup in an isolated database. For the corpus use `python ops/manage.py corpus-release`, `python ops/smoke.py --regulations` and `python ops/manage.py corpus-drill`. Release checks in `vifin/rag/release_checks.toml` gate publication; they are not a benchmark. The README has the Compose commands. The Kubernetes ops lab (kind + Helm, `python ops/k8s.py up|smoke|drill|down`) is described in [docs/ops-kubernetes.md](docs/ops-kubernetes.md); Compose stays the primary way to run ViFin. The GPU profile uses the Phase 0 text candidate and the spending flow also runs with it stopped.
 
 ## Owner-written work
 
