@@ -1,0 +1,6 @@
+apiVersion: v2
+name: postgres
+description: Single-instance PostgreSQL for the ViFin ops lab, released apart from the app so app upgrades never touch the database.
+type: application
+version: 0.1.0
+appVersion: "17.6"

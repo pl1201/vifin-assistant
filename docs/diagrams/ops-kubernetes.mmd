@@ -1,0 +1,21 @@
+flowchart LR
+  user(["Trình duyệt"])
+  subgraph host["Windows · Docker Desktop"]
+    subgraph kind["kind · Kubernetes v1.37"]
+      subgraph ns["namespace vifin"]
+        edge["edge<br/>nginx-unprivileged<br/>NodePort 30780"]
+        api["api × 2<br/>readiness /readyz<br/>maxUnavailable 0"]
+        pg[("postgres-0<br/>StatefulSet + PVC<br/>release Helm riêng")]
+        mig["migrate<br/>Job, hook pre-upgrade"]
+        cron["corpus<br/>CronJob 02:30"]
+      end
+    end
+  end
+  gazette(["Công báo"])
+  user -->|"127.0.0.1:7870"| edge
+  edge -->|"proxy :8000"| api
+  api -->|"vifin_app"| pg
+  mig -->|"owner: alembic, seed"| pg
+  cron -->|"owner: release, audit, publish"| pg
+  cron -.->|"PDF, SHA-256"| gazette
+  gh["GitHub Actions<br/>build · Trivy · SBOM · cosign"] -->|"image sha-commit"| ghcr[("GHCR")]

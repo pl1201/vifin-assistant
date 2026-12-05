@@ -1,0 +1,47 @@
+image:
+  repository: vifin-assistant
+  tag: local
+  pullPolicy: IfNotPresent
+
+# Written into corpus manifests as provenance; ops/k8s.py passes the git commit.
+gitCommit: ""
+
+# Must match the address users type, because the API checks the Origin header.
+publicOrigin: http://127.0.0.1:7870
+
+database:
+  host: postgres
+  name: vifin
+  owner: vifin_owner
+
+# Created by ops/k8s.py from the local .env, never stored in the chart.
+secrets:
+  owner: vifin-db    # POSTGRES_PASSWORD, VIFIN_APP_DB_PASSWORD, VIFIN_DEMO_AN_PASSWORD, VIFIN_DEMO_BINH_PASSWORD
+  app: vifin-app     # VIFIN_APP_DB_PASSWORD only
+
+api:
+  replicas: 2
+  extraEnv: []
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 1Gi}
+
+edge:
+  image: nginxinc/nginx-unprivileged:1.29-alpine
+  nodePort: 30780
+  # The same file Compose uses: helm ... --set-file edge.config=ops/nginx.conf
+  config: ""
+  resources:
+    requests: {cpu: 20m, memory: 32Mi}
+    limits: {memory: 128Mi}
+
+corpus:
+  schedule: "30 2 * * *"
+  timeZone: Asia/Ho_Chi_Minh
+  suspend: false
+  resources:
+    requests: {cpu: 200m, memory: 512Mi}
+    limits: {memory: 1536Mi}
+
+networkPolicy:
+  enabled: true

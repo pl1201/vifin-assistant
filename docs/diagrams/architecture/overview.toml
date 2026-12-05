@@ -112,17 +112,16 @@ h = 190
 [[node]]
 id = "scheduler"
 kind = "job"
-status = "planned"
-phase = "đề xuất"
+status = "partial"
 x = 420
 y = 260
 w = 1070
 title = "Bộ lập lịch"
-tech = "cron trong Compose hoặc Dagster · chưa có trong SPEC"
+tech = "CronJob trên kind, 02:30 giờ Việt Nam · Compose vẫn chạy tay: python ops/manage.py corpus-release"
 bullets = [
-  "Hằng đêm: dò Công báo tìm văn bản mới về hóa đơn, nếu có thì chạy F5 để tạo release staged cho người duyệt.",
-  "Hiện tại người vận hành tự chạy: python ops/manage.py corpus-release.",
+  "Hằng đêm: tải Công báo (kiểm SHA-256), chạy F5; release chỉ được publish khi audit đạt, không thì bản đang chạy giữ nguyên.",
 ]
+code = ["deploy/helm/vifin/templates/corpus-cronjob.yaml"]
 
 [[node]]
 id = "gazette"
@@ -682,12 +681,12 @@ y = 1766
 h = 140
 w = 345
 title = "Runtime"
-tech = "Docker Compose · một máy Windows"
+tech = "Docker Compose · kind + Helm (lab)"
 bullets = [
-  "Profile: mặc định, ops, corpus, retrieval, gpu",
-  "Image app ghim bằng uv.lock",
+  "Compose: mặc định, ops, corpus, retrieval, gpu",
+  "kind: cùng image, rollback tự động, NetworkPolicy",
 ]
-code = ["compose.yaml", "Dockerfile"]
+code = ["compose.yaml", "deploy/helm", "ops/k8s.py"]
 
 [[node]]
 id = "observe"
@@ -745,10 +744,10 @@ w = 345
 title = "CI"
 tech = "GitHub Actions"
 bullets = [
-  "gitleaks, ruff, pytest",
-  "Dựng stack, smoke F2, restore-check",
+  "gitleaks, ruff, pytest, helm lint, smoke",
+  "Image: Trivy, SBOM, ký cosign, GHCR",
 ]
-code = [".github/workflows/ci.yml"]
+code = [".github/workflows/ci.yml", ".github/workflows/image.yml"]
 
 [[node]]
 id = "drill"
@@ -796,7 +795,6 @@ columns = 4
 from = "scheduler.b:0.1916"
 to = "fetch.t"
 flow = "ctl"
-status = "planned"
 label = "hằng đêm"
 lt = 0.22
 

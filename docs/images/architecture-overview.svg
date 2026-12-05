@@ -66,15 +66,14 @@
 <rect x="2424.2" y="1043.0" width="46.4" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
 <text x="2447.4" y="1055.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 2–6</text>
 <text x="2084.0" y="1074.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#5f6b76" text-anchor="start">make eval ghi results/, sinh reports/</text>
-<rect x="420" y="260" width="1070" height="104.0" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
-<rect x="1428.2" y="270.0" width="51.8" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
-<text x="1454.1" y="282.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">ĐỀ XUẤT</text>
-<text x="434.0" y="286.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Bộ lập lịch</text>
-<text x="434.0" y="303.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">cron trong Compose hoặc Dagster · chưa có trong SPEC</text>
-<circle cx="438" cy="326" r="2" fill="#52606d"/>
-<text x="446.0" y="330.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Hằng đêm: dò Công báo tìm văn bản mới về hóa đơn, nếu có thì chạy F5 để tạo release staged cho người duyệt.</text>
-<circle cx="438" cy="342.5" r="2" fill="#52606d"/>
-<text x="446.0" y="346.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Hiện tại người vận hành tự chạy: python ops/manage.py corpus-release.</text>
+<rect x="420" y="260" width="1070" height="107.5" rx="8" fill="#eef7f0" stroke="#3f9a5a" stroke-width="1.7"/>
+<rect x="1422.8" y="270.0" width="57.2" height="17" rx="8.5" fill="#fdf0d5"/>
+<text x="1451.4" y="282.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#8a5a00" text-anchor="middle">MỘT PHẦN</text>
+<text x="434.0" y="286.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Bộ lập lịch</text>
+<text x="434.0" y="303.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">CronJob trên kind, 02:30 giờ Việt Nam · Compose vẫn chạy tay: python ops/manage.py corpus-release</text>
+<circle cx="438" cy="326" r="2" fill="#1f2933"/>
+<text x="446.0" y="330.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Hằng đêm: tải Công báo (kiểm SHA-256), chạy F5; release chỉ được publish khi audit đạt, không thì bản đang chạy giữ nguyên.</text>
+<text x="434.0" y="350.5" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">deploy/helm/vifin/templates/corpus-cronjob.yaml</text>
 <rect x="50" y="410" width="310" height="140.5" rx="8" fill="#ffffff" stroke="#7b8794" stroke-width="1.7"/>
 <text x="64.0" y="436.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Công báo Chính phủ</text>
 <text x="64.0" y="453.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">congbao.chinhphu.vn · PDF có lớp chữ</text>
@@ -357,12 +356,12 @@
 <text x="2096.0" y="1522.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Serve adapter, hoặc merge rồi lượng tử hóa lại và đo phần mất</text>
 <rect x="40" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
 <text x="54.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Runtime</text>
-<text x="54.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Docker Compose · một máy Windows</text>
+<text x="54.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Docker Compose · kind + Helm (lab)</text>
 <circle cx="58" cy="1832" r="2" fill="#1f2933"/>
-<text x="66.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Profile: mặc định, ops, corpus, retrieval, gpu</text>
+<text x="66.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Compose: mặc định, ops, corpus, retrieval, gpu</text>
 <circle cx="58" cy="1848.5" r="2" fill="#1f2933"/>
-<text x="66.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Image app ghim bằng uv.lock</text>
-<text x="54.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">compose.yaml · Dockerfile</text>
+<text x="66.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">kind: cùng image, rollback tự động, NetworkPolicy</text>
+<text x="54.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">compose.yaml · deploy/helm · ops/k8s.py</text>
 <rect x="403" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
 <rect x="680.8" y="1776.0" width="57.2" height="17" rx="8.5" fill="#fdf0d5"/>
 <text x="709.4" y="1788.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#8a5a00" text-anchor="middle">MỘT PHẦN</text>
@@ -394,10 +393,11 @@
 <text x="1506.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">CI</text>
 <text x="1506.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">GitHub Actions</text>
 <circle cx="1510" cy="1832" r="2" fill="#1f2933"/>
-<text x="1518.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">gitleaks, ruff, pytest</text>
+<text x="1518.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">gitleaks, ruff, pytest, helm lint, smoke</text>
 <circle cx="1510" cy="1848.5" r="2" fill="#1f2933"/>
-<text x="1518.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Dựng stack, smoke F2, restore-check</text>
-<text x="1506.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">.github/workflows/ci.yml</text>
+<text x="1518.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Image: Trivy, SBOM, ký cosign, GHCR</text>
+<text x="1506.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">.github/workflows/ci.yml ·</text>
+<text x="1506.0" y="1887.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">.github/workflows/image.yml</text>
 <rect x="1855" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
 <text x="1869.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Diễn tập</text>
 <text x="1869.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">python ops/manage.py corpus-drill</text>
@@ -413,9 +413,9 @@
 <text x="2244.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Kết quả tính sẵn, ghi rõ trên trang</text>
 <circle cx="2236" cy="1848.5" r="2" fill="#52606d"/>
 <text x="2244.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Video chạy thật trên GPU</text>
-<path d="M625.0 364.0 L625.0 452.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-opacity="0.62" stroke-dasharray="2 4" marker-end="url(#arrow-ctl)"/>
-<rect x="596.2" y="373.9" width="57.7" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
-<text x="625.0" y="387.9" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">hằng đêm</text>
+<path d="M625.0 367.5 L625.0 452.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-opacity="1" stroke-dasharray="2 4" marker-end="url(#arrow-ctl)"/>
+<rect x="596.2" y="376.6" width="57.7" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="625.0" y="390.6" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">hằng đêm</text>
 <path d="M360.0 471.4 L420.0 471.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
 <rect x="359.2" y="448.7" width="61.5" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
 <text x="390.0" y="462.7" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">4 file PDF</text>

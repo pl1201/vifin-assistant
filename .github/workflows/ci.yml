@@ -31,6 +31,14 @@ jobs:
           uv sync --locked --python 3.12
           uv run --locked ruff check vifin migrations ops tests
           uv run --locked pytest -q
+      - name: Lint and render the Helm charts
+        run: |
+          helm lint deploy/helm/postgres
+          helm lint deploy/helm/vifin --set-file edge.config=ops/nginx.conf
+          helm template vifin deploy/helm/vifin --set-file edge.config=ops/nginx.conf > /dev/null
+          if helm template vifin deploy/helm/vifin > /dev/null 2>&1; then
+            echo "chart rendered without the nginx config"; exit 1
+          fi
       - name: Build and start isolated spending stack
         run: |
           python3 ops/manage.py init

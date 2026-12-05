@@ -1,5 +1,6 @@
 import argparse
 import json
+import subprocess
 from http.cookiejar import CookieJar
 from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
@@ -32,7 +33,16 @@ class BrowserSession:
         return body
 
 
-def sql_totals(env: dict) -> dict[str, int]:
+def run_psql(env: dict, target: str, sql: str) -> str:
+    """Run SQL as the owner inside the database container: Compose service or the Kubernetes pod."""
+    psql = ["psql", "-U", env["POSTGRES_USER"], "-d", env["POSTGRES_DB"], "-v", "ON_ERROR_STOP=1", "-At", "-F", "|", "-c", sql]
+    if target == "k8s":
+        command = ["kubectl", "--context", "kind-vifin", "-n", "vifin", "exec", "postgres-0", "--", *psql]
+        return subprocess.run(command, check=True, capture_output=True, text=True).stdout
+    return compose_exec("postgres", *psql, capture_output=True, text=True).stdout
+
+
+def sql_totals(env: dict, target: str = "compose") -> dict[str, int]:
     sql = """
         SELECT p.username, CAST(sum(t.amount_vnd) AS bigint)
         FROM transactions t JOIN profiles p ON p.id = t.profile_id
@@ -40,11 +50,8 @@ def sql_totals(env: dict) -> dict[str, int]:
           AND t.spent_on >= DATE '2026-11-01' AND t.spent_on < DATE '2026-12-01'
         GROUP BY p.username ORDER BY p.username
     """
-    report = compose_exec(
-        "postgres", "psql", "-U", env["POSTGRES_USER"], "-d", env["POSTGRES_DB"],
-        "-v", "ON_ERROR_STOP=1", "-At", "-F", "|", "-c", sql, capture_output=True, text=True,
-    )
-    return {name: int(amount) for name, amount in (line.split("|") for line in report.stdout.splitlines())}
+    report = run_psql(env, target, sql)
+    return {name: int(amount) for name, amount in (line.split("|") for line in report.splitlines())}
 
 
 REGULATION_QUESTION = "Thời điểm lập hóa đơn đối với cung cấp dịch vụ"
@@ -74,14 +81,17 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--writes", action="store_true", help="Insert one synthetic December expense to check replay.")
     parser.add_argument("--regulations", action="store_true", help="Check date-aware regulation search.")
+    parser.add_argument("--target", choices=["compose", "k8s"], default="compose", help="Where the database runs.")
+    parser.add_argument("--origin", help="Public origin to test; defaults to VIFIN_PUBLIC_ORIGIN from .env.")
     args = parser.parse_args()
     env = settings()
-    an, binh = (BrowserSession(env["VIFIN_PUBLIC_ORIGIN"]) for _ in range(2))
+    origin = (args.origin or env["VIFIN_PUBLIC_ORIGIN"]).rstrip("/")
+    an, binh = (BrowserSession(origin) for _ in range(2))
     an.request("/readyz")
     an.request("/api/assistant/spending", payload={"question": QUESTION_FIXED_YEAR}, status=401)
     an.request("/auth/login", payload={"username": "an-demo", "password": env["VIFIN_DEMO_AN_PASSWORD"]})
     binh.request("/auth/login", payload={"username": "binh-demo", "password": env["VIFIN_DEMO_BINH_PASSWORD"]})
-    oracle = sql_totals(env)
+    oracle = sql_totals(env, args.target)
     assert oracle == {"an-demo": 579_000, "binh-demo": 360_000}
     for client, username in ((an, "an-demo"), (binh, "binh-demo")):
         assert client.request("/api/me")["username"] == username
@@ -110,7 +120,7 @@ def main() -> None:
         an.request(f"/api/transactions/{created['id']}", status=404)
     an.request("/auth/logout", payload={})
     an.request("/api/me", status=401)
-    print(json.dumps({"sql_totals_vnd": oracle, "profile_isolation": True, "idempotency_checked": args.writes,
+    print(json.dumps({"target": args.target, "origin": origin, "sql_totals_vnd": oracle, "profile_isolation": True, "idempotency_checked": args.writes,
                       "regulations": regulations}, ensure_ascii=False))
 
 
