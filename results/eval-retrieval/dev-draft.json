@@ -1,7 +1,7 @@
 {
   "experiment": "eval-retrieval",
-  "recorded_at_utc": "2026-12-05T15:36:36+00:00",
-  "git_commit": null,
+  "recorded_at_utc": "2026-12-05T15:37:06+00:00",
+  "git_commit": "a6edf96c203320d5d03202c0a9590c0e9663c4ea",
   "python": "3.12.10",
   "catalogue_sha256": "e640151680898d2d8eab21a8908feb2a81ddd319c3dc5a455ee4cd6ccc42fc8c",
   "documents": {
