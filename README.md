@@ -16,6 +16,12 @@ Mỗi phiên bản kho chỉ được phục vụ sau khi qua bộ kiểm tra, v
 
 ![Write-Audit-Publish for the regulation corpus](docs/images/wap-flow.png)
 
+## Architecture
+
+[![ViFin architecture overview](docs/images/architecture-overview.png)](docs/images/architecture-overview.svg)
+
+Solid boxes run in this repo and list the files that prove it; dashed boxes are planned and name their SPEC phase. The map is data in [overview.toml](docs/diagrams/architecture/overview.toml), and a test fails if a solid box cites a missing file or the committed SVG drifts from the data. How to read and update it: [docs/architecture-map.md](docs/architecture-map.md).
+
 ## Run the local preview
 
 Requires Python 3.12 and Docker Compose with a Linux engine. Run these commands from the repository root.

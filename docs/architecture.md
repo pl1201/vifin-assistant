@@ -4,6 +4,8 @@ Thiết kế để duyệt. Phạm vi gồm trích xuất hóa đơn tổng hợ
 
 **Giai đoạn 1 đã chạy luồng F2.** Nginx đưa trình duyệt vào Gradio gắn trong FastAPI. Cả Gradio và API xác định hồ sơ từ phiên đăng nhập, giải kỳ bằng backend và truy vấn PostgreSQL qua cùng lớp dịch vụ. Compose có profile riêng cho giám sát, truy hồi và GPU. [Runbook Giai đoạn 1](phase1.md)
 
+**Bản đồ toàn hệ thống** ở [architecture-map.md](architecture-map.md): ba lớp, phần đang chạy kèm file chứng minh và phần kế hoạch theo giai đoạn.
+
 ## Sơ đồ thành phần
 
 ```mermaid

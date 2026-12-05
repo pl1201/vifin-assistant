@@ -1,0 +1,537 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="2072" viewBox="0 0 2600 2072" role="img" aria-label="ViFin Assistant: tổng quan kiến trúc">
+<title>ViFin Assistant: tổng quan kiến trúc</title>
+<defs><marker id="arrow-f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker><marker id="arrow-f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker><marker id="arrow-f5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker><marker id="arrow-f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ea580c"/></marker><marker id="arrow-f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#be185d"/></marker><marker id="arrow-f6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a21caf"/></marker><marker id="arrow-ops" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#92400e"/></marker><marker id="arrow-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker></defs>
+<rect width="2600" height="2072" fill="#ffffff"/>
+<text x="40.0" y="58.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="30" font-weight="700" fill="#1f2933" text-anchor="start">ViFin Assistant: tổng quan kiến trúc</text>
+<text x="40.0" y="92.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15" font-weight="400" fill="#5f6b76" text-anchor="start">Trợ lý tài chính cá nhân tiếng Việt chạy local trên một máy có GPU 8 GB. Lớp 1 giữ sổ chi tiêu tổng hợp và kho quy định có phiên bản. Lớp 2 phục vụ người dùng qua API, guard và sau này là agent. Lớp 3 là model, trích xuất hóa đơn và đánh giá. Ô nét liền đang</text>
+<text x="40.0" y="114.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15" font-weight="400" fill="#5f6b76" text-anchor="start">chạy trong repo; ô nét đứt là kế hoạch.</text>
+<rect x="40" y="144" width="26" height="16" rx="4" fill="#ffffff" stroke="#7b8794" stroke-width="1.6"/>
+<text x="74.0" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">hệ thống bên ngoài</text>
+<rect x="184.79999999999998" y="144" width="26" height="16" rx="4" fill="#eef7f0" stroke="#3f9a5a" stroke-width="1.6"/>
+<text x="218.8" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">pipeline hoặc job</text>
+<rect x="320.47999999999996" y="144" width="26" height="16" rx="4" fill="#ffffff" stroke="#52606d" stroke-width="1.6"/>
+<text x="354.5" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">service</text>
+<rect x="405.28" y="144" width="26" height="16" rx="4" fill="#eaf0fa" stroke="#4f6fa8" stroke-width="1.6"/>
+<text x="439.3" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">kho dữ liệu</text>
+<rect x="506.4" y="144" width="26" height="16" rx="4" fill="#fff6dc" stroke="#c08a1e" stroke-width="1.6"/>
+<text x="540.4" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">hàng đợi</text>
+<rect x="594.56" y="144" width="26" height="16" rx="4" fill="#f3eefc" stroke="#7c5cc4" stroke-width="1.6"/>
+<text x="628.6" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">cổng vào</text>
+<path d="M691.6 144.0 H709.6 L715.6 152.0 L709.6 160.0 H691.6 L685.6 152.0 Z" fill="#fff" stroke="#52606d" stroke-width="1.6"/>
+<text x="723.6" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">kiểm tra hoặc guard</text>
+<rect x="846.2399999999999" y="144" width="26" height="16" rx="4" fill="#fff" stroke="#52606d" stroke-width="1.6"/>
+<text x="880.2" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">đang chạy, có code và bằng chứng</text>
+<rect x="1071.7599999999998" y="144" width="26" height="16" rx="4" fill="#fff" stroke="#9aa5b1" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="1105.8" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">kế hoạch</text>
+<rect x="1164.8" y="143.0" width="57.2" height="17" rx="8.5" fill="#fdf0d5"/>
+<text x="1193.4" y="155.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#8a5a00" text-anchor="middle">MỘT PHẦN</text>
+<text x="1230.0" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">có một phần</text>
+<rect x="1314.5" y="143.0" width="73.4" height="17" rx="8.5" fill="#c81e4a"/>
+<text x="1351.2" y="155.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">Ý TƯỞNG MỚI</text>
+<text x="1397.9" y="157.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#5f6b76" text-anchor="start">khác repo tham chiếu</text>
+<rect x="1880" y="24" width="680" height="144" rx="10" fill="#fbfbfd" stroke="#a99bd6" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1898.0" y="52.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">ViFin làm gì</text>
+<circle cx="1904" cy="72" r="2.2" fill="#1f2933"/>
+<text x="1914.0" y="76.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">Trả lời “tháng này tôi chi bao nhiêu” bằng SQL có tham số trên sổ của đúng hồ sơ đang đăng nhập.</text>
+<circle cx="1904" cy="96" r="2.2" fill="#1f2933"/>
+<text x="1914.0" y="100.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">Trả lời câu hỏi về hóa đơn theo văn bản áp dụng tại ngày được hỏi, trích dẫn Điều, Khoản và số hiệu.</text>
+<circle cx="1904" cy="120" r="2.2" fill="#1f2933"/>
+<text x="1914.0" y="124.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">Chỉ phục vụ bản kho quy định đã qua kiểm; bản lỗi bị chặn và có rollback.</text>
+<circle cx="1904" cy="144" r="2.2" fill="#1f2933"/>
+<text x="1914.0" y="148.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">Sẽ đọc ảnh hóa đơn thành bản nháp và chỉ lưu giao dịch khi người dùng xác nhận.</text>
+<rect x="20" y="226" width="2560" height="714" rx="12" fill="#f2f4f7" stroke="#d3d8de" stroke-width="1.2"/>
+<text x="38.0" y="252.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#3e4c59" text-anchor="start">LỚP 1 · DỮ LIỆU</text>
+<text x="153.5" y="252.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#7b8794" text-anchor="start">sổ chi tiêu tổng hợp và kho quy định có phiên bản, cùng một PostgreSQL</text>
+<rect x="20" y="996" width="1500" height="706" rx="12" fill="#f2f4f7" stroke="#d3d8de" stroke-width="1.2"/>
+<text x="38.0" y="1022.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#3e4c59" text-anchor="start">LỚP 2 · ỨNG DỤNG VÀ AGENT</text>
+<text x="222.5" y="1022.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#7b8794" text-anchor="start">mọi yêu cầu đi qua Nginx; hồ sơ lấy từ phiên ở server</text>
+<rect x="1540" y="996" width="1040" height="706" rx="12" fill="#f2f4f7" stroke="#d3d8de" stroke-width="1.2"/>
+<text x="1558.0" y="1022.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#3e4c59" text-anchor="start">LỚP 3 · MODEL VÀ ĐÁNH GIÁ</text>
+<text x="1742.5" y="1022.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#7b8794" text-anchor="start">GPU 8 GB dùng chung</text>
+<rect x="20" y="1726" width="2560" height="190" rx="12" fill="#f2f4f7" stroke="#d3d8de" stroke-width="1.2"/>
+<text x="38.0" y="1752.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#3e4c59" text-anchor="start">DỊCH VỤ DÙNG CHUNG</text>
+<text x="174.2" y="1752.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#7b8794" text-anchor="start">mọi lớp đều dùng</text>
+<rect x="400" y="388" width="640" height="530" rx="10" fill="#ffffff" stroke="#6b7785" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="414.0" y="410.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#1f2933" text-anchor="start">F5 · NẠP VĂN BẢN (WRITE-AUDIT-PUBLISH)</text>
+<text x="414.0" y="428.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#5f6b76" text-anchor="start">python -m vifin.rag release · mỗi bước là một hàm, cùng chạy trên PostgreSQL hoặc SQLite</text>
+<rect x="1570" y="1266" width="470" height="336" rx="10" fill="#fafbfc" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="1584.0" y="1288.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#1f2933" text-anchor="start">F1 · TRÍCH HÓA ĐƠN</text>
+<rect x="1994.4" y="1275.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="2012.2" y="1287.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 3</text>
+<text x="1584.0" y="1306.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#5f6b76" text-anchor="start">worker lấy job từ hàng đợi</text>
+<rect x="2070" y="1034" width="490" height="380" rx="10" fill="#fafbfc" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="2084.0" y="1056.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#1f2933" text-anchor="start">F6 · ĐÁNH GIÁ OFFLINE</text>
+<rect x="2476.6" y="1043.0" width="73.4" height="17" rx="8.5" fill="#c81e4a"/>
+<text x="2513.3" y="1055.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">Ý TƯỞNG MỚI</text>
+<rect x="2424.2" y="1043.0" width="46.4" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="2447.4" y="1055.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 2–6</text>
+<text x="2084.0" y="1074.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#5f6b76" text-anchor="start">make eval ghi results/, sinh reports/</text>
+<rect x="420" y="260" width="1070" height="104.0" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="1428.2" y="270.0" width="51.8" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="1454.1" y="282.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">ĐỀ XUẤT</text>
+<text x="434.0" y="286.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Bộ lập lịch</text>
+<text x="434.0" y="303.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">cron trong Compose hoặc Dagster · chưa có trong SPEC</text>
+<circle cx="438" cy="326" r="2" fill="#52606d"/>
+<text x="446.0" y="330.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Hằng đêm: dò Công báo tìm văn bản mới về hóa đơn, nếu có thì chạy F5 để tạo release staged cho người duyệt.</text>
+<circle cx="438" cy="342.5" r="2" fill="#52606d"/>
+<text x="446.0" y="346.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Hiện tại người vận hành tự chạy: python ops/manage.py corpus-release.</text>
+<rect x="50" y="410" width="310" height="140.5" rx="8" fill="#ffffff" stroke="#7b8794" stroke-width="1.7"/>
+<text x="64.0" y="436.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Công báo Chính phủ</text>
+<text x="64.0" y="453.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">congbao.chinhphu.vn · PDF có lớp chữ</text>
+<circle cx="68" cy="476" r="2" fill="#1f2933"/>
+<text x="76.0" y="480.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">123/2020, 41/2022, 70/2025 và</text>
+<text x="76.0" y="496.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">254/2026/NĐ-CP</text>
+<circle cx="68" cy="509.0" r="2" fill="#1f2933"/>
+<text x="76.0" y="513.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">SHA-256 và ngày hiệu lực ghi trong catalogue</text>
+<text x="64.0" y="533.5" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">vifin/rag/sources.toml</text>
+<rect x="50" y="700" width="310" height="124.0" rx="8" fill="#eef7f0" stroke="#3f9a5a" stroke-width="1.7"/>
+<text x="64.0" y="726.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Dữ liệu tổng hợp</text>
+<text x="64.0" y="743.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">python -m vifin.seed · chạy trong migrate</text>
+<circle cx="68" cy="766" r="2" fill="#1f2933"/>
+<text x="76.0" y="770.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Hai hồ sơ mẫu An và Bình, giao dịch tháng 11</text>
+<circle cx="68" cy="782.5" r="2" fill="#1f2933"/>
+<text x="76.0" y="786.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Không có tài khoản, thẻ hay giao dịch thật</text>
+<text x="64.0" y="807.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">vifin/seed.py</text>
+<rect x="420" y="452" width="410" height="38.0" rx="6" fill="#f4faf5" stroke="#3f9a5a" stroke-width="1.5"/>
+<text x="582.5" y="475.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">Tải PDF, đối chiếu SHA-256</text>
+<rect x="743.0" y="462.0" width="77.0" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="781.5" y="474.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">sources.py</text>
+<rect x="420" y="506" width="410" height="48.0" rx="6" fill="#f4faf5" stroke="#3f9a5a" stroke-width="1.5"/>
+<text x="588.8" y="526.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">Parse Chương, Điều, Khoản, Điểm; bỏ số thứ tự trong</text>
+<text x="588.8" y="543.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">ngoặc kép</text>
+<rect x="755.6" y="521.0" width="64.4" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="787.8" y="533.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">parse.py</text>
+<rect x="420" y="570" width="410" height="38.0" rx="6" fill="#f4faf5" stroke="#3f9a5a" stroke-width="1.5"/>
+<text x="573.0" y="593.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">Bản đồ sửa đổi: 40 khoản → 57 bản ghi</text>
+<rect x="724.1" y="580.0" width="95.9" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="772.1" y="592.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">amendments.py</text>
+<rect x="420" y="624" width="410" height="38.0" rx="6" fill="#f4faf5" stroke="#3f9a5a" stroke-width="1.5"/>
+<text x="588.8" y="647.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">Cắt theo khoảng hiệu lực rồi mới chunk</text>
+<rect x="755.6" y="634.0" width="64.4" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="787.8" y="646.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">build.py</text>
+<rect x="420" y="678" width="410" height="38.0" rx="6" fill="#f4faf5" stroke="#3f9a5a" stroke-width="1.5"/>
+<text x="582.5" y="701.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">Write: ghi release staged</text>
+<rect x="743.0" y="688.0" width="77.0" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="781.5" y="700.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">release.py</text>
+<path d="M436.0 732.0 H814.0 L830.0 756.0 L814.0 780.0 H436.0 L420.0 756.0 Z" fill="#ffffff" stroke="#52606d" stroke-width="1.5"/>
+<text x="625.0" y="752.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">Audit đọc lại từ DB: 4 kiểm cấu trúc và 7 tình huống theo ngày</text>
+<text x="625.0" y="769.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">đều đạt?</text>
+<rect x="420" y="796" width="195" height="48.0" rx="6" fill="#f4faf5" stroke="#3f9a5a" stroke-width="1.5"/>
+<text x="517.5" y="816.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">Chặn: publish_blocked, con</text>
+<text x="517.5" y="833.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">trỏ giữ nguyên</text>
+<rect x="635" y="796" width="195" height="48.0" rx="6" fill="#f4faf5" stroke="#3f9a5a" stroke-width="1.5"/>
+<text x="732.5" y="816.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">Publish: đổi con trỏ trong</text>
+<text x="732.5" y="833.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#1f2933" text-anchor="middle">một transaction</text>
+<rect x="850" y="452" width="175" height="155.5" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="979.4" y="462.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="997.2" y="474.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 2</text>
+<text x="864.0" y="478.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Chunker cấu</text>
+<text x="864.0" y="498.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">trúc</text>
+<text x="864.0" y="515.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">legal.py · chủ repo</text>
+<text x="864.0" y="530.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">viết</text>
+<circle cx="868" cy="553" r="2" fill="#52606d"/>
+<text x="876.0" y="557.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Thay recursive khi</text>
+<text x="876.0" y="573.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">xong; hợp đồng và 17</text>
+<text x="876.0" y="590.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">test đã có</text>
+<rect x="1090" y="400" width="410" height="157.0" rx="8" fill="#eaf0fa" stroke="#4f6fa8" stroke-width="1.7"/>
+<rect x="1416.6" y="410.0" width="73.4" height="17" rx="8.5" fill="#c81e4a"/>
+<text x="1453.3" y="422.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">Ý TƯỞNG MỚI</text>
+<text x="1104.0" y="426.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Kho quy định có phiên bản</text>
+<text x="1104.0" y="443.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">PostgreSQL · bảng corpus_*</text>
+<circle cx="1108" cy="466" r="2" fill="#1f2933"/>
+<text x="1116.0" y="470.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Mỗi Điều, Khoản, Điểm có valid_from, valid_to</text>
+<circle cx="1108" cy="482.5" r="2" fill="#1f2933"/>
+<text x="1116.0" y="486.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">57 bản ghi sửa đổi; chunk không trộn hiệu lực</text>
+<circle cx="1108" cy="499.0" r="2" fill="#1f2933"/>
+<text x="1116.0" y="503.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">corpus_pointer: release đang phục vụ, giữ bản trước để rollback</text>
+<circle cx="1108" cy="515.5" r="2" fill="#1f2933"/>
+<text x="1116.0" y="519.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">corpus_events: write, audit, publish, blocked</text>
+<text x="1104.0" y="540.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">vifin/schema.py · migrations/versions/0002_corpus_releases.py</text>
+<rect x="1090" y="700" width="410" height="140.5" rx="8" fill="#eaf0fa" stroke="#4f6fa8" stroke-width="1.7"/>
+<text x="1104.0" y="726.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Sổ chi tiêu</text>
+<text x="1104.0" y="743.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">PostgreSQL 17.6 · Alembic</text>
+<circle cx="1108" cy="766" r="2" fill="#1f2933"/>
+<text x="1116.0" y="770.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">profiles, sessions (token băm), transactions</text>
+<circle cx="1108" cy="782.5" r="2" fill="#1f2933"/>
+<text x="1116.0" y="786.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Tiền là số nguyên VND; request_id chống ghi lặp</text>
+<circle cx="1108" cy="799.0" r="2" fill="#1f2933"/>
+<text x="1116.0" y="803.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Role vifin_app chỉ có quyền đang dùng</text>
+<text x="1104.0" y="823.5" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">migrations/versions/0001_spending.py · vifin/store.py</text>
+<rect x="1560" y="400" width="310" height="140.5" rx="8" fill="#eaf0fa" stroke="#4f6fa8" stroke-width="1.7"/>
+<rect x="1802.8" y="410.0" width="57.2" height="17" rx="8.5" fill="#fdf0d5"/>
+<text x="1831.4" y="422.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#8a5a00" text-anchor="middle">MỘT PHẦN</text>
+<text x="1574.0" y="426.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Chỉ mục vector</text>
+<text x="1574.0" y="443.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Qdrant 1.19 · profile retrieval</text>
+<circle cx="1578" cy="466" r="2" fill="#1f2933"/>
+<text x="1586.0" y="470.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Service đã có trong Compose, chưa có chỉ mục</text>
+<circle cx="1578" cy="482.5" r="2" fill="#1f2933"/>
+<text x="1586.0" y="486.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Sẽ chứa BGE-M3 của chunk thuộc release đang</text>
+<text x="1586.0" y="503.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">phục vụ</text>
+<text x="1574.0" y="523.5" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">compose.yaml</text>
+<rect x="1560" y="700" width="310" height="107.5" rx="8" fill="#eaf0fa" stroke="#4f6fa8" stroke-width="1.7"/>
+<text x="1574.0" y="726.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Bản sao lưu</text>
+<text x="1574.0" y="743.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">pg_dump · backups/ (Git bỏ qua)</text>
+<circle cx="1578" cy="766" r="2" fill="#1f2933"/>
+<text x="1586.0" y="770.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">restore-check khôi phục vào DB riêng rồi kiểm</text>
+<text x="1574.0" y="790.5" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">ops/manage.py</text>
+<rect x="1920" y="400" width="300" height="104.0" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="2174.4" y="410.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="2192.2" y="422.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 3</text>
+<text x="1934.0" y="426.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Hàng đợi hóa đơn</text>
+<text x="1934.0" y="443.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Redis · ảnh tạm trên đĩa có TTL</text>
+<circle cx="1938" cy="466" r="2" fill="#52606d"/>
+<text x="1946.0" y="470.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Mã file do server sinh</text>
+<circle cx="1938" cy="482.5" r="2" fill="#52606d"/>
+<text x="1946.0" y="486.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Không ghi chữ OCR thô ra log</text>
+<rect x="2250" y="400" width="300" height="120.5" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="2504.4" y="410.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="2522.2" y="422.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 3</text>
+<text x="2264.0" y="426.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Bản nháp hóa đơn</text>
+<text x="2264.0" y="443.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">PostgreSQL · receipt_drafts</text>
+<circle cx="2268" cy="466" r="2" fill="#52606d"/>
+<text x="2276.0" y="470.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">seller, seller_address, issued_at, total_vnd</text>
+<circle cx="2268" cy="482.5" r="2" fill="#52606d"/>
+<text x="2276.0" y="486.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Mỗi lần sửa tăng revision; xác nhận một lần</text>
+<text x="2276.0" y="503.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">mới thành giao dịch</text>
+<rect x="2250" y="700" width="300" height="120.5" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="2504.4" y="710.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="2522.2" y="722.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 3</text>
+<text x="2264.0" y="726.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Bộ ảnh hóa đơn</text>
+<text x="2264.0" y="743.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">data/ (Git bỏ qua) · docs/data.md</text>
+<circle cx="2268" cy="766" r="2" fill="#52606d"/>
+<text x="2276.0" y="770.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Ảnh tổng hợp tự sinh trong khi chờ làm rõ</text>
+<text x="2276.0" y="786.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">quyền dùng MC-OCR</text>
+<circle cx="2268" cy="799.0" r="2" fill="#52606d"/>
+<text x="2276.0" y="803.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Tách train, val, test; test chỉ chạy một lần</text>
+<circle cx="85.0" cy="1060" r="8" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M71.0 1088 q0 -18 14 -18 q14 0 14 18" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+<text x="85.0" y="1108.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1f2933" text-anchor="middle">Người dùng</text>
+<rect x="160" y="1034" width="320" height="124.0" rx="8" fill="#f3eefc" stroke="#7c5cc4" stroke-width="1.7"/>
+<text x="174.0" y="1060.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Nginx</text>
+<text x="174.0" y="1077.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">cổng vào duy nhất · 127.0.0.1:7860</text>
+<circle cx="178" cy="1100" r="2" fill="#1f2933"/>
+<text x="186.0" y="1104.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Đăng nhập tối đa 10 lần mỗi phút</text>
+<circle cx="178" cy="1116.5" r="2" fill="#1f2933"/>
+<text x="186.0" y="1120.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Body tối đa 1 MB; /metrics không mở ra ngoài</text>
+<text x="174.0" y="1141.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">ops/nginx.conf</text>
+<rect x="530" y="1034" width="430" height="173.5" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<text x="544.0" y="1060.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">FastAPI + Gradio</text>
+<text x="544.0" y="1077.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">vifin/web.py · vifin/ui.py</text>
+<circle cx="548" cy="1100" r="2" fill="#1f2933"/>
+<text x="556.0" y="1104.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Phiên đăng nhập xác định hồ sơ ở server</text>
+<circle cx="548" cy="1116.5" r="2" fill="#1f2933"/>
+<text x="556.0" y="1120.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">/api/spending, /api/transactions có khóa chống lặp</text>
+<circle cx="548" cy="1133.0" r="2" fill="#1f2933"/>
+<text x="556.0" y="1137.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">/api/regulations/search nhận as_of</text>
+<circle cx="548" cy="1149.5" r="2" fill="#1f2933"/>
+<text x="556.0" y="1153.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Tab Chi tiêu, Thêm giao dịch, Tra quy định</text>
+<circle cx="548" cy="1166.0" r="2" fill="#1f2933"/>
+<text x="556.0" y="1170.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">/metrics cho Prometheus</text>
+<text x="544.0" y="1190.5" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">vifin/web.py · vifin/ui.py</text>
+<rect x="1020" y="1034" width="470" height="124.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<text x="1034.0" y="1060.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Dịch vụ chi tiêu</text>
+<text x="1034.0" y="1077.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">vifin/periods.py · vifin/store.py</text>
+<circle cx="1038" cy="1100" r="2" fill="#1f2933"/>
+<text x="1046.0" y="1104.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Luật giải kỳ: “tháng 11/2026” → [01/11, 01/12)</text>
+<circle cx="1038" cy="1116.5" r="2" fill="#1f2933"/>
+<text x="1046.0" y="1120.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">SQL có tham số, luôn lọc theo profile_id; model không viết SQL</text>
+<text x="1034.0" y="1141.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">vifin/periods.py · vifin/store.py</text>
+<rect x="1020" y="1266" width="470" height="157.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<rect x="1406.6" y="1276.0" width="73.4" height="17" rx="8.5" fill="#c81e4a"/>
+<text x="1443.3" y="1288.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">Ý TƯỞNG MỚI</text>
+<text x="1034.0" y="1292.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Tra quy định theo ngày</text>
+<text x="1034.0" y="1309.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">vifin/rag/search.py</text>
+<circle cx="1038" cy="1332" r="2" fill="#1f2933"/>
+<text x="1046.0" y="1336.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Đọc con trỏ một lần cho mỗi yêu cầu</text>
+<circle cx="1038" cy="1348.5" r="2" fill="#1f2933"/>
+<text x="1046.0" y="1352.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Lọc hiệu lực tại as_of, rồi BM25 âm tiết và cụm hai âm tiết</text>
+<circle cx="1038" cy="1365.0" r="2" fill="#1f2933"/>
+<text x="1046.0" y="1369.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Kèm khoản sửa đổi đang có hiệu lực</text>
+<circle cx="1038" cy="1381.5" r="2" fill="#1f2933"/>
+<text x="1046.0" y="1385.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Từ chối khi không có văn bản áp dụng hoặc khớp dưới 50%</text>
+<text x="1034.0" y="1406.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">vifin/rag/search.py · vifin/rag/bm25.py</text>
+<path d="M1029.0 1550.0 H1481.0 L1490.0 1612.0 L1481.0 1674.0 H1029.0 L1020.0 1612.0 Z" fill="#ffffff" stroke="#52606d" stroke-width="1.5"/>
+<text x="1034.0" y="1576.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Guard trích dẫn</text>
+<text x="1034.0" y="1593.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">vifin/guard/citations.py</text>
+<circle cx="1038" cy="1616" r="2" fill="#1f2933"/>
+<text x="1046.0" y="1620.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Mọi [Điều, Khoản, số hiệu] phải thuộc tập đã truy xuất</text>
+<circle cx="1038" cy="1632.5" r="2" fill="#1f2933"/>
+<text x="1046.0" y="1636.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Số lần bật là một metric</text>
+<text x="1034.0" y="1657.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">vifin/guard/citations.py</text>
+<rect x="160" y="1300" width="360" height="137.0" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="474.4" y="1310.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="492.2" y="1322.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 4</text>
+<text x="174.0" y="1326.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Agent LangGraph</text>
+<text x="174.0" y="1343.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">agent/</text>
+<circle cx="178" cy="1366" r="2" fill="#52606d"/>
+<text x="186.0" y="1370.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Router: chi tiêu, quy định hoặc kết hợp</text>
+<circle cx="178" cy="1382.5" r="2" fill="#52606d"/>
+<text x="186.0" y="1386.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Interrupt hỏi lại trường thiếu; chờ xác nhận trước khi</text>
+<text x="186.0" y="1403.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">ghi</text>
+<circle cx="178" cy="1415.5" r="2" fill="#52606d"/>
+<text x="186.0" y="1419.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Chữ trong ảnh và đoạn trích là dữ liệu, không phải lệnh</text>
+<rect x="570" y="1300" width="390" height="137.0" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="914.4" y="1310.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="932.2" y="1322.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 4</text>
+<text x="584.0" y="1326.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">MCP server</text>
+<text x="584.0" y="1343.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">mcp_server/ · mỗi tool có test hợp đồng</text>
+<circle cx="588" cy="1366" r="2" fill="#52606d"/>
+<text x="596.0" y="1370.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">query_transactions, calculate</text>
+<circle cx="588" cy="1382.5" r="2" fill="#52606d"/>
+<text x="596.0" y="1386.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">search_regulations(query, k)</text>
+<circle cx="588" cy="1399.0" r="2" fill="#52606d"/>
+<text x="596.0" y="1403.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">extract_receipt(image_id)</text>
+<circle cx="588" cy="1415.5" r="2" fill="#52606d"/>
+<text x="596.0" y="1419.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">add_transaction cần token xác nhận</text>
+<path d="M169.0 1570.0 H511.0 L520.0 1622.0 L511.0 1674.0 H169.0 L160.0 1622.0 Z" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="474.4" y="1580.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="492.2" y="1592.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 4</text>
+<text x="174.0" y="1596.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Guard số liệu</text>
+<text x="174.0" y="1613.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">guard/numeric.py · chủ repo viết</text>
+<circle cx="178" cy="1636" r="2" fill="#52606d"/>
+<text x="186.0" y="1640.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Mỗi con số phải khớp output tool, đoạn trích hoặc</text>
+<text x="186.0" y="1656.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">calculate</text>
+<rect x="570" y="1570" width="390" height="104.0" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="914.4" y="1580.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="932.2" y="1592.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 2</text>
+<text x="584.0" y="1596.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Truy hồi lai</text>
+<text x="584.0" y="1613.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">BGE-M3 trong Qdrant · RRF · rerank</text>
+<circle cx="588" cy="1636" r="2" fill="#52606d"/>
+<text x="596.0" y="1640.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">So với BM25 trên cùng bộ câu đã duyệt</text>
+<circle cx="588" cy="1652.5" r="2" fill="#52606d"/>
+<text x="596.0" y="1656.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Chỉ thay mặc định khi khoảng tin cậy ủng hộ</text>
+<rect x="1570" y="1034" width="470" height="140.5" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<rect x="1972.8" y="1044.0" width="57.2" height="17" rx="8.5" fill="#fdf0d5"/>
+<text x="2001.4" y="1056.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#8a5a00" text-anchor="middle">MỘT PHẦN</text>
+<text x="1584.0" y="1060.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Model server</text>
+<text x="1584.0" y="1077.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">vLLM 0.33 · Qwen3-VL-2B AWQ · profile gpu</text>
+<circle cx="1588" cy="1100" r="2" fill="#1f2933"/>
+<text x="1596.0" y="1104.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Đo ở Giai đoạn 0: đỉnh 6.457–7.860 MiB trên toàn GPU</text>
+<circle cx="1588" cy="1116.5" r="2" fill="#1f2933"/>
+<text x="1596.0" y="1120.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Hóa đơn mẫu: 2B đọc đúng 1/4 trường, 4B 3/4</text>
+<circle cx="1588" cy="1133.0" r="2" fill="#1f2933"/>
+<text x="1596.0" y="1137.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Chưa nối vào app; llama.cpp GGUF là phương án dự phòng</text>
+<text x="1584.0" y="1157.5" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">docs/spike-vram.md · results/phase0-2b-a3/result.json</text>
+<rect x="1590" y="1322" width="430" height="38.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1740.5" y="1345.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">VLM đọc ảnh thành JSON 4 trường</text>
+<rect x="1888.9" y="1332.0" width="121.1" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="1949.5" y="1344.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">structured output</text>
+<rect x="1590" y="1374" width="430" height="38.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1756.2" y="1397.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Chuẩn hóa: “1tr2” → 1.200.000; giờ → ISO 8601</text>
+<rect x="1920.4" y="1384.0" width="89.6" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="1965.2" y="1396.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">normalize.py</text>
+<rect x="1590" y="1426" width="430" height="38.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1753.0" y="1449.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Độ tin cậy từ logprob, hiệu chỉnh trên val</text>
+<rect x="1914.1" y="1436.0" width="95.9" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="1962.0" y="1448.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">chủ repo viết</text>
+<path d="M1606.0 1478.0 H2004.0 L2020.0 1497.0 L2004.0 1516.0 H1606.0 L1590.0 1497.0 Z" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1805.0" y="1501.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Mọi trường đạt ngưỡng?</text>
+<rect x="1590" y="1530" width="205" height="48.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1692.5" y="1558.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Hỏi lại đúng trường thiếu</text>
+<rect x="1815" y="1530" width="205" height="48.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1917.5" y="1550.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Đề xuất lưu, chờ người dùng</text>
+<text x="1917.5" y="1567.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">xác nhận</text>
+<rect x="2090" y="1090" width="450" height="38.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="2315.0" y="1113.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Khoảng 150 câu hỏi quy định do chủ repo duyệt, có câu không đáp án</text>
+<rect x="2090" y="1142" width="450" height="38.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="2315.0" y="1165.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Ablation chunking × retriever × reranker, kiểm lại kết luận bài ICAI</text>
+<rect x="2090" y="1194" width="450" height="48.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="2263.1" y="1214.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Paired bootstrap 10.000 lần, khoảng tin cậy 95%,</text>
+<text x="2263.1" y="1231.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Holm</text>
+<rect x="2434.1" y="1209.0" width="95.9" height="18" rx="9" fill="#ffffff" stroke="#b7c0c9"/>
+<text x="2482.0" y="1221.8" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#3e4c59" text-anchor="middle">eval/stats.py</text>
+<rect x="2090" y="1256" width="450" height="38.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="2315.0" y="1279.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Judge khác họ model; đo kappa với 100 nhãn tay</text>
+<path d="M2106.0 1308.0 H2524.0 L2540.0 1327.0 L2524.0 1346.0 H2106.0 L2090.0 1327.0 Z" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="2315.0" y="1331.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Hơn baseline với khoảng tin cậy?</text>
+<rect x="2090" y="1360" width="450" height="38.0" rx="6" fill="#f4faf5" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="2315.0" y="1383.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="500" fill="#52606d" text-anchor="middle">Ghi đúng kết quả, kể cả khi không hơn</text>
+<rect x="2070" y="1436" width="490" height="104.0" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="2514.4" y="1446.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="2532.2" y="1458.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 5</text>
+<text x="2084.0" y="1462.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Fine-tune QLoRA</text>
+<text x="2084.0" y="1479.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Unsloth · finetune/</text>
+<circle cx="2088" cy="1502" r="2" fill="#52606d"/>
+<text x="2096.0" y="1506.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Train trên train, chọn checkpoint trên val, test đúng một lần</text>
+<circle cx="2088" cy="1518.5" r="2" fill="#52606d"/>
+<text x="2096.0" y="1522.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Serve adapter, hoặc merge rồi lượng tử hóa lại và đo phần mất</text>
+<rect x="40" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<text x="54.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Runtime</text>
+<text x="54.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Docker Compose · một máy Windows</text>
+<circle cx="58" cy="1832" r="2" fill="#1f2933"/>
+<text x="66.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Profile: mặc định, ops, corpus, retrieval, gpu</text>
+<circle cx="58" cy="1848.5" r="2" fill="#1f2933"/>
+<text x="66.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Image app ghim bằng uv.lock</text>
+<text x="54.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">compose.yaml · Dockerfile</text>
+<rect x="403" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<rect x="680.8" y="1776.0" width="57.2" height="17" rx="8.5" fill="#fdf0d5"/>
+<text x="709.4" y="1788.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#8a5a00" text-anchor="middle">MỘT PHẦN</text>
+<text x="417.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Quan sát</text>
+<text x="417.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Prometheus · Grafana</text>
+<circle cx="421" cy="1832" r="2" fill="#1f2933"/>
+<text x="429.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Độ trễ, lỗi, lượt tra quy định, guard bật</text>
+<circle cx="421" cy="1848.5" r="2" fill="#1f2933"/>
+<text x="429.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Dashboard JSON trong repo; chưa có trace</text>
+<text x="417.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">ops/prometheus.yml ·</text>
+<text x="417.0" y="1887.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">ops/grafana/dashboards/spending.json</text>
+<rect x="766" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<text x="780.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Cơ sở dữ liệu</text>
+<text x="780.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Alembic · pg_dump</text>
+<circle cx="784" cy="1832" r="2" fill="#1f2933"/>
+<text x="792.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Migration 0001 chi tiêu, 0002 kho quy định</text>
+<circle cx="784" cy="1848.5" r="2" fill="#1f2933"/>
+<text x="792.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">restore-check vào DB riêng</text>
+<text x="780.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">migrations/versions · ops/manage.py</text>
+<rect x="1129" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<text x="1143.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Bí mật</text>
+<text x="1143.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">.env cục bộ · gitleaks</text>
+<circle cx="1147" cy="1832" r="2" fill="#1f2933"/>
+<text x="1155.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">manage.py init sinh mật khẩu ngẫu nhiên</text>
+<circle cx="1147" cy="1848.5" r="2" fill="#1f2933"/>
+<text x="1155.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Không commit .env, data/, models/</text>
+<text x="1143.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">.gitignore · ops/manage.py</text>
+<rect x="1492" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<text x="1506.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">CI</text>
+<text x="1506.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">GitHub Actions</text>
+<circle cx="1510" cy="1832" r="2" fill="#1f2933"/>
+<text x="1518.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">gitleaks, ruff, pytest</text>
+<circle cx="1510" cy="1848.5" r="2" fill="#1f2933"/>
+<text x="1518.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Dựng stack, smoke F2, restore-check</text>
+<text x="1506.0" y="1873.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">.github/workflows/ci.yml</text>
+<rect x="1855" y="1766" width="345" height="140.0" rx="8" fill="#ffffff" stroke="#52606d" stroke-width="1.7"/>
+<text x="1869.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1f2933" text-anchor="start">Diễn tập</text>
+<text x="1869.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">python ops/manage.py corpus-drill</text>
+<circle cx="1873" cy="1832" r="2" fill="#1f2933"/>
+<text x="1881.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#1f2933" text-anchor="start">Chặn release lỗi, rollback, ghi kết quả</text>
+<text x="1869.0" y="1856.5" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#3f7a5a" text-anchor="start">results/phase2-corpus-drill/result.json</text>
+<rect x="2218" y="1766" width="345" height="140.0" rx="8" fill="#fbfcfd" stroke="#9aa5b1" stroke-width="1.7" stroke-dasharray="6 4"/>
+<rect x="2517.4" y="1776.0" width="35.6" height="17" rx="8.5" fill="#eef1f4" stroke="#c4cbd3"/>
+<text x="2535.2" y="1788.2" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#52606d" text-anchor="middle">GĐ 8</text>
+<text x="2232.0" y="1792.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#52606d" text-anchor="start">Demo công khai</text>
+<text x="2232.0" y="1809.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="400" fill="#5f6b76" text-anchor="start">Hugging Face Spaces · CPU</text>
+<circle cx="2236" cy="1832" r="2" fill="#52606d"/>
+<text x="2244.0" y="1836.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Kết quả tính sẵn, ghi rõ trên trang</text>
+<circle cx="2236" cy="1848.5" r="2" fill="#52606d"/>
+<text x="2244.0" y="1852.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="12.3" font-weight="400" fill="#52606d" text-anchor="start">Video chạy thật trên GPU</text>
+<path d="M625.0 364.0 L625.0 452.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-opacity="0.62" stroke-dasharray="2 4" marker-end="url(#arrow-ctl)"/>
+<rect x="596.2" y="373.9" width="57.7" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="625.0" y="387.9" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">hằng đêm</text>
+<path d="M360.0 471.4 L420.0 471.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<rect x="359.2" y="448.7" width="61.5" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="390.0" y="462.7" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">4 file PDF</text>
+<path d="M625.0 490.0 L625.0 506.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<path d="M625.0 554.0 L625.0 570.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<path d="M625.0 608.0 L625.0 624.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<path d="M625.0 662.0 L625.0 678.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<path d="M625.0 716.0 L625.0 732.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<path d="M522.5 780.0 L522.5 785.5 Q522.5 788.0 520.0 788.0 L520.0 788.0 Q517.5 788.0 517.5 790.5 L517.5 796.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<rect x="502.8" y="774.5" width="39.4" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="522.5" y="788.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">không</text>
+<path d="M727.5 780.0 L727.5 785.5 Q727.5 788.0 730.0 788.0 L730.0 788.0 Q732.5 788.0 732.5 790.5 L732.5 796.0" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<rect x="713.7" y="774.5" width="27.6" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="727.5" y="788.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">đạt</text>
+<path d="M902.5 607.5 L902.5 634.0 Q902.5 643.0 893.5 643.0 L830.0 643.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-opacity="0.62" stroke-dasharray="2 4" marker-end="url(#arrow-ctl)"/>
+<path d="M830.0 697.0 L1041.0 697.0 Q1050.0 697.0 1050.0 688.0 L1050.0 506.3 Q1050.0 497.3 1059.0 497.3 L1090.0 497.3" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<rect x="907.6" y="687.5" width="86.8" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="951.0" y="701.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">release staged</text>
+<path d="M830.0 820.0 L1061.0 820.0 Q1070.0 820.0 1070.0 811.0 L1070.0 547.2 Q1070.0 538.2 1079.0 538.2 L1090.0 538.2" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<rect x="916.8" y="810.5" width="66.5" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="950.0" y="824.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">đổi con trỏ</text>
+<path d="M360.0 762.0 L371.0 762.0 Q380.0 762.0 380.0 771.0 L380.0 923.0 Q380.0 932.0 389.0 932.0 L1069.0 932.0 Q1078.0 932.0 1078.0 923.0 L1078.0 748.1 Q1078.0 742.1 1084.0 742.1 L1090.0 742.1" fill="none" stroke="#15803d" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f5)"/>
+<rect x="671.7" y="922.5" width="114.6" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="729.0" y="936.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">hồ sơ, giao dịch mẫu</text>
+<path d="M1500.0 447.1 L1560.0 447.2" fill="none" stroke="#92400e" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-ops)"/>
+<rect x="1504.1" y="424.7" width="51.8" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1530.0" y="438.7" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">chỉ mục</text>
+<path d="M1500.0 756.2 L1560.0 755.9" fill="none" stroke="#92400e" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-ops)"/>
+<rect x="1502.7" y="733.5" width="54.5" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1530.0" y="747.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">pg_dump</text>
+<path d="M2220.0 452.0 L2250.0 452.2" fill="none" stroke="#ea580c" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f1)"/>
+<path d="M1500.0 541.3 L1521.0 541.3 Q1530.0 541.3 1530.0 550.3 L1530.0 1280.5 Q1530.0 1289.5 1521.0 1289.5 L1490.0 1289.5" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f3)"/>
+<rect x="1492.5" y="898.4" width="75.1" height="34" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1530.0" y="912.4" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">release</text>
+<text x="1530.0" y="927.4" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">theo con trỏ</text>
+<path d="M130.0 1072.4 L145.0 1072.4 L145.0 1071.2 L160.0 1071.2" fill="none" stroke="#2563eb" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f2)"/>
+<path d="M480.0 1065.0 L530.0 1064.9" fill="none" stroke="#2563eb" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f2)"/>
+<rect x="485.3" y="1042.4" width="39.4" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="505.0" y="1056.4" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">proxy</text>
+<path d="M960.0 1065.2 L1020.0 1065.0" fill="none" stroke="#2563eb" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f2)"/>
+<rect x="949.3" y="1042.6" width="81.4" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="990.0" y="1056.6" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">hồ sơ từ phiên</text>
+<path d="M1184.5 1034.0 L1184.5 937.2 L1183.9 937.2 L1183.9 840.5" fill="none" stroke="#2563eb" stroke-width="2" stroke-opacity="1" marker-start="url(#arrow-f2)" marker-end="url(#arrow-f2)"/>
+<rect x="1139.4" y="947.1" width="90.2" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1184.5" y="961.1" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">SQL có tham số</text>
+<path d="M960.0 1138.1 L981.0 1138.1 Q990.0 1138.1 990.0 1147.1 L990.0 1288.4 Q990.0 1297.4 999.0 1297.4 L1020.0 1297.4" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f3)"/>
+<rect x="970.3" y="1173.2" width="39.4" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="990.0" y="1187.2" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">as_of</text>
+<path d="M1255.0 1423.0 L1255.0 1550.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f3)"/>
+<rect x="1187.8" y="1477.0" width="134.3" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1255.0" y="1491.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">đoạn trích có trích dẫn</text>
+<path d="M1020.0 1612.0 L989.0 1612.0 Q980.0 1612.0 980.0 1603.0 L980.0 1249.0 Q980.0 1240.0 971.0 1240.0 L947.5 1240.0 Q938.5 1240.0 938.5 1231.0 L938.5 1207.5" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="1" marker-end="url(#arrow-f3)"/>
+<rect x="933.4" y="1490.9" width="93.2" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="980.0" y="1504.9" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">đạt hoặc từ chối</text>
+<path d="M637.5 1207.5 L637.5 1244.8 Q637.5 1253.8 628.5 1253.8 L475.0 1253.8 Q466.0 1253.8 466.0 1262.8 L466.0 1300.0" fill="none" stroke="#be185d" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f4)"/>
+<rect x="514.0" y="1244.2" width="75.5" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="551.8" y="1258.2" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">câu hỏi tự do</text>
+<path d="M520.0 1341.1 L570.0 1341.1" fill="none" stroke="#be185d" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f4)"/>
+<rect x="516.0" y="1318.6" width="57.9" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="545.0" y="1332.6" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">tool calls</text>
+<path d="M960.0 1327.4 L965.0 1327.4 Q970.0 1327.4 970.0 1322.4 L970.0 1229.0 Q970.0 1220.0 979.0 1220.0 L1105.0 1220.0 Q1114.0 1220.0 1114.0 1211.0 L1114.0 1158.0" fill="none" stroke="#be185d" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f4)"/>
+<rect x="1002.8" y="1210.5" width="113.1" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1059.3" y="1224.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">query_transactions</text>
+<path d="M960.0 1375.3 L1000.0 1375.3 L1000.0 1375.9 L1020.0 1375.9" fill="none" stroke="#be185d" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f4)"/>
+<path d="M340.0 1437.0 L340.0 1570.0" fill="none" stroke="#be185d" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f4)"/>
+<rect x="293.2" y="1494.0" width="93.6" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="340.0" y="1508.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">câu trả lời có số</text>
+<path d="M960.0 1622.0 L1001.0 1622.0 Q1010.0 1622.0 1010.0 1613.0 L1010.0 1412.3 Q1010.0 1407.3 1015.0 1407.3 L1020.0 1407.3" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f3)"/>
+<rect x="994.8" y="1526.6" width="30.3" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1010.0" y="1540.6" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">RRF</text>
+<path d="M917.0 1034.0 L917.0 957.0 Q917.0 948.0 926.0 948.0 L1886.0 948.0 Q1895.0 948.0 1895.0 939.0 L1895.0 440.2 Q1895.0 431.2 1904.0 431.2 L1920.0 431.2" fill="none" stroke="#ea580c" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f1)"/>
+<rect x="1038.9" y="938.5" width="69.2" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1073.5" y="952.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">ảnh hóa đơn</text>
+<path d="M2048.0 504.0 L2048.0 1332.0 Q2048.0 1341.0 2039.0 1341.0 L2020.0 1341.0" fill="none" stroke="#ea580c" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f1)"/>
+<rect x="2034.2" y="913.0" width="27.6" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="2048.0" y="927.0" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">job</text>
+<path d="M1590.0 1341.0 L1565.0 1341.0 Q1556.0 1341.0 1556.0 1332.0 L1556.0 1111.0 Q1556.0 1104.0 1563.0 1104.1 L1570.0 1104.2" fill="none" stroke="#ea580c" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f1)"/>
+<rect x="1525.5" y="1210.6" width="61.1" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1556.0" y="1224.6" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">ảnh, JSON</text>
+<path d="M1917.5 1578.0 L1917.5 1611.0 Q1917.5 1620.0 1926.5 1620.0 L2559.0 1620.0 Q2568.0 1620.0 2568.0 1611.0 L2568.0 493.4 Q2568.0 484.4 2559.0 484.4 L2550.0 484.4" fill="none" stroke="#ea580c" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f1)"/>
+<rect x="2061.5" y="1610.5" width="102.2" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="2112.7" y="1624.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">bản nháp, revision</text>
+<path d="M160.0 1368.5 L149.0 1368.5 Q140.0 1368.5 140.0 1359.5 L140.0 981.0 Q140.0 972.0 149.0 972.0 L1702.0 972.0 Q1711.0 972.0 1711.0 981.0 L1711.0 1034.0" fill="none" stroke="#be185d" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f4)"/>
+<rect x="1246.8" y="962.5" width="48.6" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="1271.1" y="976.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">prompt</text>
+<path d="M2331.0 820.5 L2331.0 1090.0" fill="none" stroke="#a21caf" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f6)"/>
+<rect x="2293.2" y="891.9" width="75.5" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="2331.0" y="905.9" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">ảnh val, test</text>
+<path d="M2143.5 1436.0 L2143.5 1430.0 Q2143.5 1424.0 2137.5 1424.0 L2071.0 1424.0 Q2062.0 1424.0 2062.0 1415.0 L2062.0 1162.4 Q2062.0 1153.4 2053.0 1153.4 L2040.0 1153.4" fill="none" stroke="#a21caf" stroke-width="2" stroke-opacity="0.62" stroke-dasharray="7 5" marker-end="url(#arrow-f6)"/>
+<rect x="2036.4" y="1333.3" width="51.1" height="19" rx="3" fill="#f2f4f7" fill-opacity="0.94"/>
+<text x="2062.0" y="1347.3" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.3" font-weight="400" fill="#3e4c59" text-anchor="middle">adapter</text>
+<rect x="20" y="1936" width="2560" height="116" rx="12" fill="#f2f4f7" stroke="#d3d8de" stroke-width="1.2"/>
+<text x="38.0" y="1962.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#3e4c59" text-anchor="start">CÁC LUỒNG</text>
+<text x="132.0" y="1962.0" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#7b8794" text-anchor="start">màu mũi tên cho biết bước đó thuộc luồng nào; chữ trên mũi tên nói cái gì di chuyển</text>
+<path d="M44.0 1994 h40" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-f2)"/>
+<text x="98.0" y="1998.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="start">F2 · Hỏi chi tiêu</text>
+<text x="216.2" y="1998.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#5f6b76" text-anchor="start">đọc và ghi sổ của một hồ sơ</text>
+<path d="M674.0 1994 h40" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-f3)"/>
+<text x="728.0" y="1998.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="start">F3 · Hỏi quy định</text>
+<text x="852.4" y="1998.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#5f6b76" text-anchor="start">câu hỏi kèm ngày áp dụng</text>
+<path d="M1304.0 1994 h40" stroke="#15803d" stroke-width="2.4" marker-end="url(#arrow-f5)"/>
+<text x="1358.0" y="1998.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="start">F5 · Nạp dữ liệu</text>
+<text x="1472.6" y="1998.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#5f6b76" text-anchor="start">văn bản Công báo, dữ liệu mẫu</text>
+<path d="M1934.0 1994 h40" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-f1)"/>
+<text x="1988.0" y="1998.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="start">F1 · Hóa đơn</text>
+<text x="2084.9" y="1998.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#5f6b76" text-anchor="start">ảnh → bản nháp → xác nhận</text>
+<path d="M44.0 2024 h40" stroke="#be185d" stroke-width="2.4" marker-end="url(#arrow-f4)"/>
+<text x="98.0" y="2028.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="start">F4 · Agent</text>
+<text x="184.5" y="2028.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#5f6b76" text-anchor="start">câu hỏi tự do, gọi tool qua MCP</text>
+<path d="M674.0 2024 h40" stroke="#a21caf" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrow-f6)"/>
+<text x="728.0" y="2028.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="start">F6 · Đánh giá, huấn luyện</text>
+<text x="897.2" y="2028.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#5f6b76" text-anchor="start">offline, do người vận hành chạy</text>
+<path d="M1304.0 2024 h40" stroke="#92400e" stroke-width="2.4" marker-end="url(#arrow-ops)"/>
+<text x="1358.0" y="2028.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="start">Vận hành</text>
+<text x="1432.0" y="2028.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#5f6b76" text-anchor="start">sao lưu, chỉ mục</text>
+<path d="M1934.0 2024 h40" stroke="#6b7280" stroke-width="2.4" stroke-dasharray="2 4" marker-end="url(#arrow-ctl)"/>
+<text x="1988.0" y="2028.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="start">Điều khiển</text>
+<text x="2069.3" y="2028.5" font-family="'Segoe UI', 'Noto Sans', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#5f6b76" text-anchor="start">khởi động một pipeline, không có dữ liệu đi qua</text>
+</svg>

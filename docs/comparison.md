@@ -37,6 +37,8 @@ Trạng thái: ✅ chạy được và có bằng chứng trong repo · 🟡 có
 
 ## Lộ trình còn lại
 
+Bản đồ đầy đủ, vẽ cùng ngôn ngữ hình với sơ đồ của repo tham chiếu: [architecture-map.md](architecture-map.md).
+
 ![Lộ trình](images/roadmap.png)
 
 1. **RAG đầy đủ.** Chủ repo viết `StructureChunker.split` và duyệt khoảng 150 câu hỏi. Sau đó thêm BGE-M3 với Qdrant, RRF và rerank, rồi xuất ablation có paired bootstrap.
