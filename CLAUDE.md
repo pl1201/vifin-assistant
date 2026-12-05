@@ -4,7 +4,7 @@ Repository slug: `vifin-assistant`. GitHub owner supplied by the user: `pl1201`.
 
 ## Current phase
 
-Phase 0 delivers design documents, source verification, an isolated local VRAM spike, and ADR-001. Start phase 1 only after the owner reviews those deliverables. Do not implement production modules in the spike. Models, receipts, credentials and runtime caches are outside version control. Never publish or push anything based solely on a suggested repository name.
+Phase 1 implements the local spending flow described in [docs/phase1.md](docs/phase1.md). Phase 2 started with the versioned regulation corpus in [docs/rag-releases.md](docs/rag-releases.md): gazette sources with checksums, a Điều/Khoản parser, validity by date, Write-Audit-Publish releases in PostgreSQL and date-aware BM25 search with a citation guard. Phase 0 measurements remain under spike and results. Models, receipts, credentials, backups and runtime caches are outside version control. Use synthetic profiles and keep the preview bound to localhost.
 
 ## Where to start
 
@@ -12,11 +12,11 @@ Phase 0 delivers design documents, source verification, an isolated local VRAM s
 2. [docs/architecture.md](docs/architecture.md), [docs/flows.md](docs/flows.md), [docs/data.md](docs/data.md) and [docs/sources.md](docs/sources.md).
 3. [docs/spike-vram.md](docs/spike-vram.md) and [ADR-001](docs/decisions/ADR-001-model-serving.md) for how to repeat and interpret the spike.
 
-For phase 0, inspect `git status --short` and `git diff --check`. The spike commands are in the runbook. `make test`, `make eval`, and the Docker Compose application are phase 1+ targets and are not available yet.
+For Phase 1 use `uv run --locked pytest -q` for the unit suite, `python ops/smoke.py` for the end-to-end spending flow, and `python ops/manage.py restore-check` to test a backup in an isolated database. For the corpus use `python ops/manage.py corpus-release`, `python ops/smoke.py --regulations` and `python ops/manage.py corpus-drill`. Release checks in `vifin/rag/release_checks.toml` gate publication; they are not a benchmark. Evaluation is `python -m vifin.eval validate|retrieval|generation` ([docs/eval.md](docs/eval.md)); the question set is owner-reviewed, the test split runs only with `--final` once every test question is approved, and `vifin/eval/stats.py` is owner-written. The README has the Compose commands. The Kubernetes ops lab (kind + Helm, `python ops/k8s.py up|smoke|drill|down`) is described in [docs/ops-kubernetes.md](docs/ops-kubernetes.md); Compose stays the primary way to run ViFin. The GPU profile uses the Phase 0 text candidate and the spending flow also runs with it stopped.
 
 ## Owner-written work
 
-For `rag/chunking/legal.py`, `guard/numeric.py`, `eval/stats.py` and `extract/calibrate.py`, an agent may write interfaces, docstrings, placeholder bodies that raise `NotImplementedError`, and tests. The owner writes the implementation. In `reports/finetune.md`, the agent may create the report structure and error table, but the owner writes the interpretation.
+For `vifin/rag/chunking/legal.py` (SPEC path `rag/chunking/legal.py`), `guard/numeric.py`, `eval/stats.py` (here `vifin/eval/stats.py`) and `extract/calibrate.py`, an agent may write interfaces, docstrings, placeholder bodies that raise `NotImplementedError`, and tests. The owner writes the implementation. In `reports/finetune.md`, the agent may create the report structure and error table, but the owner writes the interpretation.
 
 ## Project invariants
 

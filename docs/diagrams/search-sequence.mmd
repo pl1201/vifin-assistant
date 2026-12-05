@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor U as Người dùng
+    participant UI as Gradio / API
+    participant PG as PostgreSQL
+    participant IX as RegulationIndex (BM25)
+    participant G as Citation guard
+    U->>UI: câu hỏi + ngày áp dụng
+    UI->>PG: đọc corpus_pointer (một lần)
+    PG-->>UI: release_id
+    UI->>IX: search(query, as_of) trên đúng release đó
+    IX->>IX: lọc đoạn có hiệu lực tại as_of
+    alt không văn bản nào áp dụng
+        IX-->>UI: refused / no_coverage
+    else đoạn tốt nhất khớp dưới 50% cụm hai âm tiết
+        IX-->>UI: refused / low_support + văn bản nên đọc
+    else có căn cứ
+        IX->>IX: gắn ghi chú sửa đổi, kèm khoản sửa đổi đang hiệu lực
+        IX->>G: câu trả lời trích dẫn
+        G-->>IX: mọi [Điều, Khoản, số hiệu] thuộc tập đã truy xuất?
+        IX-->>UI: answered + trích dẫn + release_id
+    end
+    UI-->>U: kết quả, Công báo, cảnh báo không phải tư vấn pháp lý

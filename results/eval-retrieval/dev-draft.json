@@ -1,0 +1,4472 @@
+{
+  "experiment": "eval-retrieval",
+  "recorded_at_utc": "2026-12-05T15:37:06+00:00",
+  "git_commit": "a6edf96c203320d5d03202c0a9590c0e9663c4ea",
+  "python": "3.12.10",
+  "catalogue_sha256": "e640151680898d2d8eab21a8908feb2a81ddd319c3dc5a455ee4cd6ccc42fc8c",
+  "documents": {
+    "123/2020/NĐ-CP": "62fb1da8b50cc6c581f50a2f9b74a02ff3416b6e15261bfc64c22e657491ad36",
+    "70/2025/NĐ-CP": "f8df7fefe76f0a842c034c97065128c230c4eeba2ec573951c4fbc22e7ed0f52",
+    "254/2026/NĐ-CP": "9aa30852472c869f55f13e02aff177fcfd4b5bc4c8163f9103635e9c1caf4ba7"
+  },
+  "questions_file": {
+    "path": "D:/Chunking/vifin-assistant/vifin/eval/questions/hoa-don.jsonl",
+    "sha256": "d61c7c7888e9729d6e7c255372588d205900776e44bc7e8e3a06ec5c59f60be0"
+  },
+  "question_set": {
+    "total": 154,
+    "by_split": {
+      "test": 93,
+      "dev": 61
+    },
+    "by_kind": {
+      "current": 54,
+      "historical": 38,
+      "amended": 24,
+      "unchanged_in_amended_period": 6,
+      "before_coverage": 6,
+      "out_of_scope": 10,
+      "not_in_corpus": 16
+    },
+    "by_status": {
+      "draft": 154
+    },
+    "by_provenance": {
+      "llm_draft": 154
+    },
+    "unanswerable_share": 0.208
+  },
+  "split": "dev",
+  "n": 61,
+  "include_drafts": true,
+  "final": false,
+  "reviewed": false,
+  "benchmark": false,
+  "caveat": "Questions are unreviewed LLM drafts (SPEC §7.4 requires owner review). These numbers check the pipeline; they are not results and must not be quoted.",
+  "served_config": {
+    "chunker": "recursive",
+    "max_words": 300,
+    "bigrams": true
+  },
+  "retrieval": {
+    "recursive-300-bigrams": {
+      "config": {
+        "chunker": "recursive",
+        "max_words": 300,
+        "bigrams": true
+      },
+      "chunks": 354,
+      "all": {
+        "recall@5": {
+          "mean": 0.9898,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "recall@10": {
+          "mean": 0.9898,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "hit@5": {
+          "mean": 1.0,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "mrr@10": {
+          "mean": 0.8102,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "ndcg@10": {
+          "mean": 0.8406,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        }
+      },
+      "by_kind": {
+        "amended": {
+          "recall@5": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "recall@10": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "mrr@10": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "ndcg@10": {
+            "mean": 0.9387,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          }
+        },
+        "current": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "mrr@10": {
+            "mean": 0.8045,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "ndcg@10": {
+            "mean": 0.8249,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          }
+        },
+        "historical": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "mrr@10": {
+            "mean": 0.7667,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "ndcg@10": {
+            "mean": 0.8262,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          }
+        },
+        "unchanged_in_amended_period": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "mrr@10": {
+            "mean": 0.5,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "ndcg@10": {
+            "mean": 0.6309,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": "cur-02",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "254/2026/NĐ-CP#285",
+            "254/2026/NĐ-CP#291",
+            "254/2026/NĐ-CP#294",
+            "254/2026/NĐ-CP#289",
+            "254/2026/NĐ-CP#320"
+          ]
+        },
+        {
+          "id": "cur-04",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#305",
+            "254/2026/NĐ-CP#310",
+            "254/2026/NĐ-CP#272",
+            "254/2026/NĐ-CP#299",
+            "254/2026/NĐ-CP#339"
+          ]
+        },
+        {
+          "id": "cur-08",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "254/2026/NĐ-CP#275",
+            "254/2026/NĐ-CP#273",
+            "254/2026/NĐ-CP#288",
+            "254/2026/NĐ-CP#309",
+            "254/2026/NĐ-CP#307"
+          ]
+        },
+        {
+          "id": "cur-09",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#289",
+            "254/2026/NĐ-CP#279",
+            "254/2026/NĐ-CP#296",
+            "254/2026/NĐ-CP#291",
+            "254/2026/NĐ-CP#272"
+          ]
+        },
+        {
+          "id": "cur-11",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#290",
+            "254/2026/NĐ-CP#288",
+            "254/2026/NĐ-CP#302",
+            "254/2026/NĐ-CP#348",
+            "254/2026/NĐ-CP#261"
+          ]
+        },
+        {
+          "id": "cur-12",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#261",
+            "254/2026/NĐ-CP#311",
+            "254/2026/NĐ-CP#274",
+            "254/2026/NĐ-CP#314",
+            "254/2026/NĐ-CP#309"
+          ]
+        },
+        {
+          "id": "cur-13",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#262",
+            "254/2026/NĐ-CP#264",
+            "254/2026/NĐ-CP#261",
+            "254/2026/NĐ-CP#288",
+            "254/2026/NĐ-CP#263"
+          ]
+        },
+        {
+          "id": "cur-16",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "254/2026/NĐ-CP#348",
+            "254/2026/NĐ-CP#271",
+            "254/2026/NĐ-CP#334",
+            "254/2026/NĐ-CP#258",
+            "254/2026/NĐ-CP#283"
+          ]
+        },
+        {
+          "id": "cur-17",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#277",
+            "254/2026/NĐ-CP#274",
+            "254/2026/NĐ-CP#275",
+            "254/2026/NĐ-CP#326",
+            "254/2026/NĐ-CP#276"
+          ]
+        },
+        {
+          "id": "cur-19",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#286",
+            "254/2026/NĐ-CP#302",
+            "254/2026/NĐ-CP#327",
+            "254/2026/NĐ-CP#330",
+            "254/2026/NĐ-CP#298"
+          ]
+        },
+        {
+          "id": "cur-21",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#287",
+            "254/2026/NĐ-CP#279",
+            "254/2026/NĐ-CP#266",
+            "254/2026/NĐ-CP#291",
+            "254/2026/NĐ-CP#283"
+          ]
+        },
+        {
+          "id": "cur-24",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "top": [
+            "254/2026/NĐ-CP#313",
+            "254/2026/NĐ-CP#342",
+            "254/2026/NĐ-CP#309",
+            "254/2026/NĐ-CP#288",
+            "254/2026/NĐ-CP#310"
+          ]
+        },
+        {
+          "id": "cur-25",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "254/2026/NĐ-CP#310",
+            "254/2026/NĐ-CP#261",
+            "254/2026/NĐ-CP#316",
+            "254/2026/NĐ-CP#266",
+            "254/2026/NĐ-CP#314"
+          ]
+        },
+        {
+          "id": "cur-26",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "254/2026/NĐ-CP#312",
+            "254/2026/NĐ-CP#320",
+            "254/2026/NĐ-CP#317",
+            "254/2026/NĐ-CP#316",
+            "254/2026/NĐ-CP#314"
+          ]
+        },
+        {
+          "id": "cur-28",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#321",
+            "254/2026/NĐ-CP#312",
+            "254/2026/NĐ-CP#324",
+            "254/2026/NĐ-CP#314",
+            "254/2026/NĐ-CP#322"
+          ]
+        },
+        {
+          "id": "cur-30",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#323",
+            "254/2026/NĐ-CP#324",
+            "254/2026/NĐ-CP#265",
+            "254/2026/NĐ-CP#319",
+            "254/2026/NĐ-CP#321"
+          ]
+        },
+        {
+          "id": "cur-36",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "254/2026/NĐ-CP#268",
+            "254/2026/NĐ-CP#331",
+            "254/2026/NĐ-CP#332",
+            "254/2026/NĐ-CP#258",
+            "254/2026/NĐ-CP#347"
+          ]
+        },
+        {
+          "id": "cur-43",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#347",
+            "254/2026/NĐ-CP#272",
+            "254/2026/NĐ-CP#348",
+            "254/2026/NĐ-CP#338",
+            "254/2026/NĐ-CP#341"
+          ]
+        },
+        {
+          "id": "cur-44",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "254/2026/NĐ-CP#347",
+            "254/2026/NĐ-CP#304",
+            "254/2026/NĐ-CP#348",
+            "254/2026/NĐ-CP#342",
+            "254/2026/NĐ-CP#315"
+          ]
+        },
+        {
+          "id": "cur-51",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#270",
+            "254/2026/NĐ-CP#271",
+            "254/2026/NĐ-CP#342",
+            "254/2026/NĐ-CP#346",
+            "254/2026/NĐ-CP#338"
+          ]
+        },
+        {
+          "id": "cur-53",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#269",
+            "254/2026/NĐ-CP#268",
+            "254/2026/NĐ-CP#301",
+            "254/2026/NĐ-CP#282",
+            "254/2026/NĐ-CP#302"
+          ]
+        },
+        {
+          "id": "cur-54",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#266",
+            "254/2026/NĐ-CP#293",
+            "254/2026/NĐ-CP#285",
+            "254/2026/NĐ-CP#306",
+            "254/2026/NĐ-CP#329"
+          ]
+        },
+        {
+          "id": "his-01",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#15",
+            "123/2020/NĐ-CP#16",
+            "123/2020/NĐ-CP#22",
+            "123/2020/NĐ-CP#20",
+            "123/2020/NĐ-CP#19"
+          ]
+        },
+        {
+          "id": "his-05",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#57",
+            "123/2020/NĐ-CP#56",
+            "123/2020/NĐ-CP#59",
+            "123/2020/NĐ-CP#58",
+            "123/2020/NĐ-CP#4"
+          ]
+        },
+        {
+          "id": "his-06",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#61",
+            "123/2020/NĐ-CP#62",
+            "123/2020/NĐ-CP#65",
+            "123/2020/NĐ-CP#87",
+            "123/2020/NĐ-CP#64"
+          ]
+        },
+        {
+          "id": "his-08",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#43",
+            "123/2020/NĐ-CP#21",
+            "123/2020/NĐ-CP#109",
+            "123/2020/NĐ-CP#101",
+            "123/2020/NĐ-CP#1"
+          ]
+        },
+        {
+          "id": "his-10",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#38",
+            "123/2020/NĐ-CP#34",
+            "123/2020/NĐ-CP#39",
+            "123/2020/NĐ-CP#109",
+            "123/2020/NĐ-CP#43"
+          ]
+        },
+        {
+          "id": "his-15",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#69",
+            "123/2020/NĐ-CP#88",
+            "123/2020/NĐ-CP#28",
+            "123/2020/NĐ-CP#70",
+            "123/2020/NĐ-CP#87"
+          ]
+        },
+        {
+          "id": "his-18",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#116",
+            "123/2020/NĐ-CP#94",
+            "123/2020/NĐ-CP#9",
+            "123/2020/NĐ-CP#95",
+            "123/2020/NĐ-CP#85"
+          ]
+        },
+        {
+          "id": "his-19",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#96",
+            "123/2020/NĐ-CP#8",
+            "123/2020/NĐ-CP#97",
+            "123/2020/NĐ-CP#103",
+            "123/2020/NĐ-CP#2"
+          ]
+        },
+        {
+          "id": "his-21",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#106",
+            "123/2020/NĐ-CP#107",
+            "123/2020/NĐ-CP#109",
+            "123/2020/NĐ-CP#113",
+            "123/2020/NĐ-CP#99"
+          ]
+        },
+        {
+          "id": "his-26",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#143",
+            "123/2020/NĐ-CP#68",
+            "123/2020/NĐ-CP#0",
+            "123/2020/NĐ-CP#126",
+            "123/2020/NĐ-CP#128"
+          ]
+        },
+        {
+          "id": "his-27",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#146",
+            "123/2020/NĐ-CP#132",
+            "123/2020/NĐ-CP#13",
+            "123/2020/NĐ-CP#131",
+            "123/2020/NĐ-CP#128"
+          ]
+        },
+        {
+          "id": "his-28",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#86",
+            "123/2020/NĐ-CP#108",
+            "123/2020/NĐ-CP#148",
+            "123/2020/NĐ-CP#61",
+            "123/2020/NĐ-CP#91"
+          ]
+        },
+        {
+          "id": "his-30",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#13",
+            "123/2020/NĐ-CP#87",
+            "123/2020/NĐ-CP#75",
+            "123/2020/NĐ-CP#62",
+            "123/2020/NĐ-CP#83"
+          ]
+        },
+        {
+          "id": "his-31",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#42",
+            "123/2020/NĐ-CP#147",
+            "123/2020/NĐ-CP#14",
+            "123/2020/NĐ-CP#26",
+            "123/2020/NĐ-CP#54"
+          ]
+        },
+        {
+          "id": "his-37",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#10",
+            "123/2020/NĐ-CP#113",
+            "123/2020/NĐ-CP#93",
+            "123/2020/NĐ-CP#116",
+            "123/2020/NĐ-CP#114"
+          ]
+        },
+        {
+          "id": "amd-02",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#179",
+            "70/2025/NĐ-CP#253",
+            "70/2025/NĐ-CP#200",
+            "123/2020/NĐ-CP#21",
+            "70/2025/NĐ-CP#153"
+          ]
+        },
+        {
+          "id": "amd-03",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#205",
+            "70/2025/NĐ-CP#211",
+            "70/2025/NĐ-CP#206",
+            "70/2025/NĐ-CP#207",
+            "70/2025/NĐ-CP#215"
+          ]
+        },
+        {
+          "id": "amd-04",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#221",
+            "70/2025/NĐ-CP#222",
+            "70/2025/NĐ-CP#233",
+            "123/2020/NĐ-CP#8",
+            "70/2025/NĐ-CP#234"
+          ]
+        },
+        {
+          "id": "amd-09",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#249",
+            "123/2020/NĐ-CP#141",
+            "123/2020/NĐ-CP#4",
+            "70/2025/NĐ-CP#180",
+            "123/2020/NĐ-CP#126"
+          ]
+        },
+        {
+          "id": "amd-11",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#253",
+            "70/2025/NĐ-CP#255",
+            "70/2025/NĐ-CP#254",
+            "70/2025/NĐ-CP#179",
+            "123/2020/NĐ-CP#21"
+          ]
+        },
+        {
+          "id": "amd-12",
+          "kind": "amended",
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "70/2025/NĐ-CP#189",
+            "70/2025/NĐ-CP#152",
+            "70/2025/NĐ-CP#190",
+            "70/2025/NĐ-CP#161",
+            "70/2025/NĐ-CP#214"
+          ]
+        },
+        {
+          "id": "amd-15",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#11",
+            "70/2025/NĐ-CP#161",
+            "123/2020/NĐ-CP#10",
+            "123/2020/NĐ-CP#63",
+            "123/2020/NĐ-CP#123"
+          ]
+        },
+        {
+          "id": "amd-16",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#106",
+            "70/2025/NĐ-CP#236",
+            "123/2020/NĐ-CP#87",
+            "123/2020/NĐ-CP#120",
+            "123/2020/NĐ-CP#98"
+          ]
+        },
+        {
+          "id": "amd-20",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#256",
+            "123/2020/NĐ-CP#146",
+            "70/2025/NĐ-CP#152",
+            "123/2020/NĐ-CP#147",
+            "123/2020/NĐ-CP#59"
+          ]
+        },
+        {
+          "id": "amd-23",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#164",
+            "123/2020/NĐ-CP#81",
+            "123/2020/NĐ-CP#14",
+            "70/2025/NĐ-CP#162",
+            "70/2025/NĐ-CP#173"
+          ]
+        },
+        {
+          "id": "unc-01",
+          "kind": "unchanged_in_amended_period",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "70/2025/NĐ-CP#205",
+            "123/2020/NĐ-CP#88",
+            "70/2025/NĐ-CP#172",
+            "123/2020/NĐ-CP#28",
+            "123/2020/NĐ-CP#87"
+          ]
+        },
+        {
+          "id": "unc-05",
+          "kind": "unchanged_in_amended_period",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#116",
+            "123/2020/NĐ-CP#94",
+            "70/2025/NĐ-CP#241",
+            "123/2020/NĐ-CP#9",
+            "123/2020/NĐ-CP#95"
+          ]
+        }
+      ]
+    },
+    "recursive-300-unigrams": {
+      "config": {
+        "chunker": "recursive",
+        "max_words": 300,
+        "bigrams": false
+      },
+      "chunks": 354,
+      "all": {
+        "recall@5": {
+          "mean": 0.949,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "recall@10": {
+          "mean": 0.9898,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "hit@5": {
+          "mean": 0.9592,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "mrr@10": {
+          "mean": 0.7527,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "ndcg@10": {
+          "mean": 0.7936,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        }
+      },
+      "by_kind": {
+        "amended": {
+          "recall@5": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "recall@10": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "mrr@10": {
+            "mean": 0.9,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "ndcg@10": {
+            "mean": 0.8938,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          }
+        },
+        "current": {
+          "recall@5": {
+            "mean": 0.9545,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "hit@5": {
+            "mean": 0.9545,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "mrr@10": {
+            "mean": 0.7848,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "ndcg@10": {
+            "mean": 0.8082,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          }
+        },
+        "historical": {
+          "recall@5": {
+            "mean": 0.9333,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "hit@5": {
+            "mean": 0.9333,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "mrr@10": {
+            "mean": 0.6244,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "ndcg@10": {
+            "mean": 0.7157,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          }
+        },
+        "unchanged_in_amended_period": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "mrr@10": {
+            "mean": 0.625,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "ndcg@10": {
+            "mean": 0.7153,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": "cur-02",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "254/2026/NĐ-CP#285",
+            "254/2026/NĐ-CP#291",
+            "254/2026/NĐ-CP#289",
+            "254/2026/NĐ-CP#315",
+            "254/2026/NĐ-CP#288"
+          ]
+        },
+        {
+          "id": "cur-04",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#305",
+            "254/2026/NĐ-CP#310",
+            "254/2026/NĐ-CP#299",
+            "254/2026/NĐ-CP#259",
+            "254/2026/NĐ-CP#339"
+          ]
+        },
+        {
+          "id": "cur-08",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "top": [
+            "254/2026/NĐ-CP#273",
+            "254/2026/NĐ-CP#326",
+            "254/2026/NĐ-CP#259",
+            "254/2026/NĐ-CP#288",
+            "254/2026/NĐ-CP#302"
+          ]
+        },
+        {
+          "id": "cur-09",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#289",
+            "254/2026/NĐ-CP#279",
+            "254/2026/NĐ-CP#272",
+            "254/2026/NĐ-CP#347",
+            "254/2026/NĐ-CP#322"
+          ]
+        },
+        {
+          "id": "cur-11",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#290",
+            "254/2026/NĐ-CP#302",
+            "254/2026/NĐ-CP#288",
+            "254/2026/NĐ-CP#348",
+            "254/2026/NĐ-CP#295"
+          ]
+        },
+        {
+          "id": "cur-12",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#261",
+            "254/2026/NĐ-CP#263",
+            "254/2026/NĐ-CP#305",
+            "254/2026/NĐ-CP#313",
+            "254/2026/NĐ-CP#311"
+          ]
+        },
+        {
+          "id": "cur-13",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#262",
+            "254/2026/NĐ-CP#264",
+            "254/2026/NĐ-CP#263",
+            "254/2026/NĐ-CP#322",
+            "254/2026/NĐ-CP#344"
+          ]
+        },
+        {
+          "id": "cur-16",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "254/2026/NĐ-CP#348",
+            "254/2026/NĐ-CP#334",
+            "254/2026/NĐ-CP#274",
+            "254/2026/NĐ-CP#283",
+            "254/2026/NĐ-CP#308"
+          ]
+        },
+        {
+          "id": "cur-17",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#277",
+            "254/2026/NĐ-CP#274",
+            "254/2026/NĐ-CP#301",
+            "254/2026/NĐ-CP#275",
+            "254/2026/NĐ-CP#326"
+          ]
+        },
+        {
+          "id": "cur-19",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#286",
+            "254/2026/NĐ-CP#302",
+            "254/2026/NĐ-CP#327",
+            "254/2026/NĐ-CP#298",
+            "254/2026/NĐ-CP#272"
+          ]
+        },
+        {
+          "id": "cur-21",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#287",
+            "254/2026/NĐ-CP#291",
+            "254/2026/NĐ-CP#266",
+            "254/2026/NĐ-CP#290",
+            "254/2026/NĐ-CP#306"
+          ]
+        },
+        {
+          "id": "cur-24",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "top": [
+            "254/2026/NĐ-CP#313",
+            "254/2026/NĐ-CP#342",
+            "254/2026/NĐ-CP#297",
+            "254/2026/NĐ-CP#288",
+            "254/2026/NĐ-CP#296"
+          ]
+        },
+        {
+          "id": "cur-25",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "254/2026/NĐ-CP#310",
+            "254/2026/NĐ-CP#261",
+            "254/2026/NĐ-CP#314",
+            "254/2026/NĐ-CP#306",
+            "254/2026/NĐ-CP#313"
+          ]
+        },
+        {
+          "id": "cur-26",
+          "kind": "current",
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.1,
+          "ndcg@10": 0.2890648263178879,
+          "top": [
+            "254/2026/NĐ-CP#320",
+            "254/2026/NĐ-CP#304",
+            "254/2026/NĐ-CP#261",
+            "254/2026/NĐ-CP#266",
+            "254/2026/NĐ-CP#348"
+          ]
+        },
+        {
+          "id": "cur-28",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#321",
+            "254/2026/NĐ-CP#322",
+            "254/2026/NĐ-CP#324",
+            "254/2026/NĐ-CP#320",
+            "254/2026/NĐ-CP#310"
+          ]
+        },
+        {
+          "id": "cur-30",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#323",
+            "254/2026/NĐ-CP#324",
+            "254/2026/NĐ-CP#319",
+            "254/2026/NĐ-CP#265",
+            "254/2026/NĐ-CP#260"
+          ]
+        },
+        {
+          "id": "cur-36",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "254/2026/NĐ-CP#268",
+            "254/2026/NĐ-CP#331",
+            "254/2026/NĐ-CP#332",
+            "254/2026/NĐ-CP#345",
+            "254/2026/NĐ-CP#329"
+          ]
+        },
+        {
+          "id": "cur-43",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#347",
+            "254/2026/NĐ-CP#272",
+            "254/2026/NĐ-CP#298",
+            "254/2026/NĐ-CP#338",
+            "254/2026/NĐ-CP#341"
+          ]
+        },
+        {
+          "id": "cur-44",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "top": [
+            "254/2026/NĐ-CP#342",
+            "254/2026/NĐ-CP#347",
+            "254/2026/NĐ-CP#315",
+            "254/2026/NĐ-CP#348",
+            "254/2026/NĐ-CP#304"
+          ]
+        },
+        {
+          "id": "cur-51",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#270",
+            "254/2026/NĐ-CP#286",
+            "254/2026/NĐ-CP#342",
+            "254/2026/NĐ-CP#346",
+            "254/2026/NĐ-CP#271"
+          ]
+        },
+        {
+          "id": "cur-53",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#269",
+            "254/2026/NĐ-CP#268",
+            "254/2026/NĐ-CP#301",
+            "254/2026/NĐ-CP#302",
+            "254/2026/NĐ-CP#328"
+          ]
+        },
+        {
+          "id": "cur-54",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#266",
+            "254/2026/NĐ-CP#293",
+            "254/2026/NĐ-CP#285",
+            "254/2026/NĐ-CP#306",
+            "254/2026/NĐ-CP#273"
+          ]
+        },
+        {
+          "id": "his-01",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "top": [
+            "123/2020/NĐ-CP#93",
+            "123/2020/NĐ-CP#22",
+            "123/2020/NĐ-CP#87",
+            "123/2020/NĐ-CP#15",
+            "123/2020/NĐ-CP#16"
+          ]
+        },
+        {
+          "id": "his-05",
+          "kind": "historical",
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "top": [
+            "123/2020/NĐ-CP#57",
+            "123/2020/NĐ-CP#56",
+            "123/2020/NĐ-CP#18",
+            "123/2020/NĐ-CP#67",
+            "123/2020/NĐ-CP#7"
+          ]
+        },
+        {
+          "id": "his-06",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#87",
+            "123/2020/NĐ-CP#93",
+            "123/2020/NĐ-CP#62",
+            "123/2020/NĐ-CP#46",
+            "123/2020/NĐ-CP#61"
+          ]
+        },
+        {
+          "id": "his-08",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#43",
+            "123/2020/NĐ-CP#101",
+            "123/2020/NĐ-CP#109",
+            "123/2020/NĐ-CP#98",
+            "123/2020/NĐ-CP#27"
+          ]
+        },
+        {
+          "id": "his-10",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "123/2020/NĐ-CP#101",
+            "123/2020/NĐ-CP#109",
+            "123/2020/NĐ-CP#43",
+            "123/2020/NĐ-CP#27",
+            "123/2020/NĐ-CP#38"
+          ]
+        },
+        {
+          "id": "his-15",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "top": [
+            "123/2020/NĐ-CP#69",
+            "123/2020/NĐ-CP#28",
+            "123/2020/NĐ-CP#70",
+            "123/2020/NĐ-CP#88",
+            "123/2020/NĐ-CP#93"
+          ]
+        },
+        {
+          "id": "his-18",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#94",
+            "123/2020/NĐ-CP#116",
+            "123/2020/NĐ-CP#9",
+            "123/2020/NĐ-CP#85",
+            "123/2020/NĐ-CP#115"
+          ]
+        },
+        {
+          "id": "his-19",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#96",
+            "123/2020/NĐ-CP#8",
+            "123/2020/NĐ-CP#97",
+            "123/2020/NĐ-CP#103",
+            "123/2020/NĐ-CP#2"
+          ]
+        },
+        {
+          "id": "his-21",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#106",
+            "123/2020/NĐ-CP#107",
+            "123/2020/NĐ-CP#109",
+            "123/2020/NĐ-CP#113",
+            "123/2020/NĐ-CP#99"
+          ]
+        },
+        {
+          "id": "his-26",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#77",
+            "123/2020/NĐ-CP#68",
+            "123/2020/NĐ-CP#143",
+            "123/2020/NĐ-CP#93",
+            "123/2020/NĐ-CP#0"
+          ]
+        },
+        {
+          "id": "his-27",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#146",
+            "123/2020/NĐ-CP#132",
+            "123/2020/NĐ-CP#102",
+            "123/2020/NĐ-CP#13",
+            "123/2020/NĐ-CP#135"
+          ]
+        },
+        {
+          "id": "his-28",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#108",
+            "123/2020/NĐ-CP#86",
+            "123/2020/NĐ-CP#148",
+            "123/2020/NĐ-CP#91",
+            "123/2020/NĐ-CP#92"
+          ]
+        },
+        {
+          "id": "his-30",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#13",
+            "123/2020/NĐ-CP#87",
+            "123/2020/NĐ-CP#29",
+            "123/2020/NĐ-CP#75",
+            "123/2020/NĐ-CP#83"
+          ]
+        },
+        {
+          "id": "his-31",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#145",
+            "123/2020/NĐ-CP#14",
+            "123/2020/NĐ-CP#147",
+            "123/2020/NĐ-CP#42",
+            "123/2020/NĐ-CP#7"
+          ]
+        },
+        {
+          "id": "his-37",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#10",
+            "123/2020/NĐ-CP#113",
+            "123/2020/NĐ-CP#93",
+            "123/2020/NĐ-CP#115",
+            "123/2020/NĐ-CP#116"
+          ]
+        },
+        {
+          "id": "amd-02",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#179",
+            "70/2025/NĐ-CP#157",
+            "123/2020/NĐ-CP#21",
+            "123/2020/NĐ-CP#8",
+            "70/2025/NĐ-CP#253"
+          ]
+        },
+        {
+          "id": "amd-03",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#205",
+            "70/2025/NĐ-CP#206",
+            "70/2025/NĐ-CP#211",
+            "70/2025/NĐ-CP#207",
+            "70/2025/NĐ-CP#212"
+          ]
+        },
+        {
+          "id": "amd-04",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#221",
+            "70/2025/NĐ-CP#233",
+            "70/2025/NĐ-CP#222",
+            "123/2020/NĐ-CP#8",
+            "70/2025/NĐ-CP#234"
+          ]
+        },
+        {
+          "id": "amd-09",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#249",
+            "70/2025/NĐ-CP#208",
+            "123/2020/NĐ-CP#141",
+            "70/2025/NĐ-CP#164",
+            "123/2020/NĐ-CP#34"
+          ]
+        },
+        {
+          "id": "amd-11",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#253",
+            "70/2025/NĐ-CP#255",
+            "70/2025/NĐ-CP#254",
+            "123/2020/NĐ-CP#21",
+            "123/2020/NĐ-CP#93"
+          ]
+        },
+        {
+          "id": "amd-12",
+          "kind": "amended",
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "70/2025/NĐ-CP#189",
+            "70/2025/NĐ-CP#152",
+            "70/2025/NĐ-CP#190",
+            "70/2025/NĐ-CP#243",
+            "70/2025/NĐ-CP#174"
+          ]
+        },
+        {
+          "id": "amd-15",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "top": [
+            "123/2020/NĐ-CP#11",
+            "123/2020/NĐ-CP#63",
+            "70/2025/NĐ-CP#161",
+            "123/2020/NĐ-CP#10",
+            "70/2025/NĐ-CP#199"
+          ]
+        },
+        {
+          "id": "amd-16",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#106",
+            "70/2025/NĐ-CP#236",
+            "123/2020/NĐ-CP#120",
+            "123/2020/NĐ-CP#108",
+            "70/2025/NĐ-CP#237"
+          ]
+        },
+        {
+          "id": "amd-20",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#256",
+            "123/2020/NĐ-CP#146",
+            "123/2020/NĐ-CP#147",
+            "70/2025/NĐ-CP#152",
+            "70/2025/NĐ-CP#225"
+          ]
+        },
+        {
+          "id": "amd-23",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#14",
+            "70/2025/NĐ-CP#164",
+            "123/2020/NĐ-CP#93",
+            "70/2025/NĐ-CP#162",
+            "70/2025/NĐ-CP#189"
+          ]
+        },
+        {
+          "id": "unc-01",
+          "kind": "unchanged_in_amended_period",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "top": [
+            "70/2025/NĐ-CP#205",
+            "123/2020/NĐ-CP#28",
+            "70/2025/NĐ-CP#172",
+            "123/2020/NĐ-CP#88",
+            "70/2025/NĐ-CP#206"
+          ]
+        },
+        {
+          "id": "unc-05",
+          "kind": "unchanged_in_amended_period",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#94",
+            "123/2020/NĐ-CP#116",
+            "70/2025/NĐ-CP#241",
+            "123/2020/NĐ-CP#9",
+            "123/2020/NĐ-CP#85"
+          ]
+        }
+      ]
+    },
+    "fixed-300-bigrams": {
+      "config": {
+        "chunker": "fixed",
+        "max_words": 300,
+        "bigrams": true
+      },
+      "chunks": 278,
+      "all": {
+        "recall@5": {
+          "mean": 0.9898,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "recall@10": {
+          "mean": 0.9898,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "hit@5": {
+          "mean": 1.0,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "mrr@10": {
+          "mean": 0.8759,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "ndcg@10": {
+          "mean": 0.8978,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        }
+      },
+      "by_kind": {
+        "amended": {
+          "recall@5": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "recall@10": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "mrr@10": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "ndcg@10": {
+            "mean": 0.9387,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          }
+        },
+        "current": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "mrr@10": {
+            "mean": 0.8674,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "ndcg@10": {
+            "mean": 0.89,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          }
+        },
+        "historical": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "mrr@10": {
+            "mean": 0.8222,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "ndcg@10": {
+            "mean": 0.8682,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          }
+        },
+        "unchanged_in_amended_period": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "mrr@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "ndcg@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": "cur-02",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#227",
+            "254/2026/NĐ-CP#221",
+            "254/2026/NĐ-CP#248",
+            "254/2026/NĐ-CP#255",
+            "254/2026/NĐ-CP#232"
+          ]
+        },
+        {
+          "id": "cur-04",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#236",
+            "254/2026/NĐ-CP#241",
+            "254/2026/NĐ-CP#212",
+            "254/2026/NĐ-CP#232",
+            "254/2026/NĐ-CP#265"
+          ]
+        },
+        {
+          "id": "cur-08",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "254/2026/NĐ-CP#214",
+            "254/2026/NĐ-CP#213",
+            "254/2026/NĐ-CP#224",
+            "254/2026/NĐ-CP#240",
+            "254/2026/NĐ-CP#238"
+          ]
+        },
+        {
+          "id": "cur-09",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#225",
+            "254/2026/NĐ-CP#217",
+            "254/2026/NĐ-CP#202",
+            "254/2026/NĐ-CP#227",
+            "254/2026/NĐ-CP#245"
+          ]
+        },
+        {
+          "id": "cur-11",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#225",
+            "254/2026/NĐ-CP#224",
+            "254/2026/NĐ-CP#234",
+            "254/2026/NĐ-CP#273",
+            "254/2026/NĐ-CP#204"
+          ]
+        },
+        {
+          "id": "cur-12",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#203",
+            "254/2026/NĐ-CP#244",
+            "254/2026/NĐ-CP#242",
+            "254/2026/NĐ-CP#214",
+            "254/2026/NĐ-CP#240"
+          ]
+        },
+        {
+          "id": "cur-13",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#204",
+            "254/2026/NĐ-CP#206",
+            "254/2026/NĐ-CP#203",
+            "254/2026/NĐ-CP#224",
+            "254/2026/NĐ-CP#250"
+          ]
+        },
+        {
+          "id": "cur-16",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "254/2026/NĐ-CP#273",
+            "254/2026/NĐ-CP#212",
+            "254/2026/NĐ-CP#219",
+            "254/2026/NĐ-CP#214",
+            "254/2026/NĐ-CP#260"
+          ]
+        },
+        {
+          "id": "cur-17",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#214",
+            "254/2026/NĐ-CP#216",
+            "254/2026/NĐ-CP#215",
+            "254/2026/NĐ-CP#253",
+            "254/2026/NĐ-CP#232"
+          ]
+        },
+        {
+          "id": "cur-19",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#222",
+            "254/2026/NĐ-CP#234",
+            "254/2026/NĐ-CP#218",
+            "254/2026/NĐ-CP#254",
+            "254/2026/NĐ-CP#232"
+          ]
+        },
+        {
+          "id": "cur-21",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#223",
+            "254/2026/NĐ-CP#217",
+            "254/2026/NĐ-CP#227",
+            "254/2026/NĐ-CP#219",
+            "254/2026/NĐ-CP#208"
+          ]
+        },
+        {
+          "id": "cur-24",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#243",
+            "254/2026/NĐ-CP#244",
+            "254/2026/NĐ-CP#268",
+            "254/2026/NĐ-CP#241",
+            "254/2026/NĐ-CP#224"
+          ]
+        },
+        {
+          "id": "cur-25",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "top": [
+            "254/2026/NĐ-CP#241",
+            "254/2026/NĐ-CP#203",
+            "254/2026/NĐ-CP#242",
+            "254/2026/NĐ-CP#244",
+            "254/2026/NĐ-CP#207"
+          ]
+        },
+        {
+          "id": "cur-26",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#246",
+            "254/2026/NĐ-CP#243",
+            "254/2026/NĐ-CP#212",
+            "254/2026/NĐ-CP#244",
+            "254/2026/NĐ-CP#241"
+          ]
+        },
+        {
+          "id": "cur-28",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "254/2026/NĐ-CP#244",
+            "254/2026/NĐ-CP#250",
+            "254/2026/NĐ-CP#249",
+            "254/2026/NĐ-CP#243",
+            "254/2026/NĐ-CP#237"
+          ]
+        },
+        {
+          "id": "cur-30",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#251",
+            "254/2026/NĐ-CP#207",
+            "254/2026/NĐ-CP#252",
+            "254/2026/NĐ-CP#248",
+            "254/2026/NĐ-CP#277"
+          ]
+        },
+        {
+          "id": "cur-36",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "254/2026/NĐ-CP#209",
+            "254/2026/NĐ-CP#258",
+            "254/2026/NĐ-CP#257",
+            "254/2026/NĐ-CP#259",
+            "254/2026/NĐ-CP#272"
+          ]
+        },
+        {
+          "id": "cur-43",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#272",
+            "254/2026/NĐ-CP#212",
+            "254/2026/NĐ-CP#232",
+            "254/2026/NĐ-CP#264",
+            "254/2026/NĐ-CP#202"
+          ]
+        },
+        {
+          "id": "cur-44",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#272",
+            "254/2026/NĐ-CP#267",
+            "254/2026/NĐ-CP#236",
+            "254/2026/NĐ-CP#245",
+            "254/2026/NĐ-CP#212"
+          ]
+        },
+        {
+          "id": "cur-51",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#211",
+            "254/2026/NĐ-CP#268",
+            "254/2026/NĐ-CP#206",
+            "254/2026/NĐ-CP#271",
+            "254/2026/NĐ-CP#247"
+          ]
+        },
+        {
+          "id": "cur-53",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#209",
+            "254/2026/NĐ-CP#233",
+            "254/2026/NĐ-CP#258",
+            "254/2026/NĐ-CP#234",
+            "254/2026/NĐ-CP#221"
+          ]
+        },
+        {
+          "id": "cur-54",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#207",
+            "254/2026/NĐ-CP#228",
+            "254/2026/NĐ-CP#256",
+            "254/2026/NĐ-CP#237",
+            "254/2026/NĐ-CP#219"
+          ]
+        },
+        {
+          "id": "his-01",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#13",
+            "123/2020/NĐ-CP#16",
+            "123/2020/NĐ-CP#18",
+            "123/2020/NĐ-CP#17",
+            "123/2020/NĐ-CP#14"
+          ]
+        },
+        {
+          "id": "his-05",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#44",
+            "123/2020/NĐ-CP#45",
+            "123/2020/NĐ-CP#7",
+            "123/2020/NĐ-CP#47",
+            "123/2020/NĐ-CP#3"
+          ]
+        },
+        {
+          "id": "his-06",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#47",
+            "123/2020/NĐ-CP#48",
+            "123/2020/NĐ-CP#68",
+            "123/2020/NĐ-CP#49",
+            "123/2020/NĐ-CP#51"
+          ]
+        },
+        {
+          "id": "his-08",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#34",
+            "123/2020/NĐ-CP#79",
+            "123/2020/NĐ-CP#17",
+            "123/2020/NĐ-CP#43",
+            "123/2020/NĐ-CP#85"
+          ]
+        },
+        {
+          "id": "his-10",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#27",
+            "123/2020/NĐ-CP#30",
+            "123/2020/NĐ-CP#34",
+            "123/2020/NĐ-CP#85",
+            "123/2020/NĐ-CP#79"
+          ]
+        },
+        {
+          "id": "his-15",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#68",
+            "123/2020/NĐ-CP#54",
+            "123/2020/NĐ-CP#22",
+            "123/2020/NĐ-CP#23",
+            "123/2020/NĐ-CP#55"
+          ]
+        },
+        {
+          "id": "his-18",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#73",
+            "123/2020/NĐ-CP#91",
+            "123/2020/NĐ-CP#7",
+            "123/2020/NĐ-CP#74",
+            "123/2020/NĐ-CP#66"
+          ]
+        },
+        {
+          "id": "his-19",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#75",
+            "123/2020/NĐ-CP#6",
+            "123/2020/NĐ-CP#80",
+            "123/2020/NĐ-CP#76",
+            "123/2020/NĐ-CP#2"
+          ]
+        },
+        {
+          "id": "his-21",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#83",
+            "123/2020/NĐ-CP#84",
+            "123/2020/NĐ-CP#85",
+            "123/2020/NĐ-CP#88",
+            "123/2020/NĐ-CP#77"
+          ]
+        },
+        {
+          "id": "his-26",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#115",
+            "123/2020/NĐ-CP#0",
+            "123/2020/NĐ-CP#101",
+            "123/2020/NĐ-CP#113",
+            "123/2020/NĐ-CP#3"
+          ]
+        },
+        {
+          "id": "his-27",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#118",
+            "123/2020/NĐ-CP#104",
+            "123/2020/NĐ-CP#11",
+            "123/2020/NĐ-CP#101",
+            "123/2020/NĐ-CP#51"
+          ]
+        },
+        {
+          "id": "his-28",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#67",
+            "123/2020/NĐ-CP#84",
+            "123/2020/NĐ-CP#119",
+            "123/2020/NĐ-CP#71",
+            "123/2020/NĐ-CP#47"
+          ]
+        },
+        {
+          "id": "his-30",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#57",
+            "123/2020/NĐ-CP#11",
+            "123/2020/NĐ-CP#68",
+            "123/2020/NĐ-CP#48",
+            "123/2020/NĐ-CP#64"
+          ]
+        },
+        {
+          "id": "his-31",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#12",
+            "123/2020/NĐ-CP#33",
+            "123/2020/NĐ-CP#118",
+            "123/2020/NĐ-CP#21",
+            "123/2020/NĐ-CP#119"
+          ]
+        },
+        {
+          "id": "his-37",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#8",
+            "123/2020/NĐ-CP#88",
+            "123/2020/NĐ-CP#91",
+            "123/2020/NĐ-CP#73",
+            "123/2020/NĐ-CP#89"
+          ]
+        },
+        {
+          "id": "amd-02",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#141",
+            "70/2025/NĐ-CP#122",
+            "70/2025/NĐ-CP#197",
+            "70/2025/NĐ-CP#158",
+            "70/2025/NĐ-CP#142"
+          ]
+        },
+        {
+          "id": "amd-03",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#162",
+            "70/2025/NĐ-CP#168",
+            "70/2025/NĐ-CP#163",
+            "70/2025/NĐ-CP#164",
+            "70/2025/NĐ-CP#170"
+          ]
+        },
+        {
+          "id": "amd-04",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#175",
+            "70/2025/NĐ-CP#184",
+            "123/2020/NĐ-CP#6",
+            "70/2025/NĐ-CP#125",
+            "70/2025/NĐ-CP#126"
+          ]
+        },
+        {
+          "id": "amd-09",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#195",
+            "123/2020/NĐ-CP#113",
+            "123/2020/NĐ-CP#3",
+            "70/2025/NĐ-CP#165",
+            "70/2025/NĐ-CP#137"
+          ]
+        },
+        {
+          "id": "amd-11",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#197",
+            "70/2025/NĐ-CP#198",
+            "70/2025/NĐ-CP#159",
+            "70/2025/NĐ-CP#160",
+            "123/2020/NĐ-CP#17"
+          ]
+        },
+        {
+          "id": "amd-12",
+          "kind": "amended",
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "70/2025/NĐ-CP#150",
+            "70/2025/NĐ-CP#122",
+            "70/2025/NĐ-CP#129",
+            "70/2025/NĐ-CP#149",
+            "70/2025/NĐ-CP#169"
+          ]
+        },
+        {
+          "id": "amd-15",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#9",
+            "70/2025/NĐ-CP#128",
+            "70/2025/NĐ-CP#158",
+            "123/2020/NĐ-CP#49",
+            "123/2020/NĐ-CP#96"
+          ]
+        },
+        {
+          "id": "amd-16",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#186",
+            "123/2020/NĐ-CP#83",
+            "123/2020/NĐ-CP#84",
+            "70/2025/NĐ-CP#179",
+            "123/2020/NĐ-CP#92"
+          ]
+        },
+        {
+          "id": "amd-20",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#199",
+            "123/2020/NĐ-CP#118",
+            "70/2025/NĐ-CP#122",
+            "70/2025/NĐ-CP#155",
+            "123/2020/NĐ-CP#46"
+          ]
+        },
+        {
+          "id": "amd-23",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#131",
+            "70/2025/NĐ-CP#138",
+            "70/2025/NĐ-CP#129",
+            "123/2020/NĐ-CP#12",
+            "123/2020/NĐ-CP#24"
+          ]
+        },
+        {
+          "id": "unc-01",
+          "kind": "unchanged_in_amended_period",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#68",
+            "70/2025/NĐ-CP#162",
+            "70/2025/NĐ-CP#136",
+            "123/2020/NĐ-CP#22",
+            "70/2025/NĐ-CP#168"
+          ]
+        },
+        {
+          "id": "unc-05",
+          "kind": "unchanged_in_amended_period",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#73",
+            "123/2020/NĐ-CP#91",
+            "123/2020/NĐ-CP#7",
+            "123/2020/NĐ-CP#74",
+            "70/2025/NĐ-CP#189"
+          ]
+        }
+      ]
+    },
+    "recursive-150-bigrams": {
+      "config": {
+        "chunker": "recursive",
+        "max_words": 150,
+        "bigrams": true
+      },
+      "chunks": 744,
+      "all": {
+        "recall@5": {
+          "mean": 0.9694,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "recall@10": {
+          "mean": 0.9898,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "hit@5": {
+          "mean": 0.9796,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "mrr@10": {
+          "mean": 0.8186,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        },
+        "ndcg@10": {
+          "mean": 0.8509,
+          "ci95": null,
+          "ci_status": "pending: vifin/eval/stats.py is owner-written",
+          "n": 49
+        }
+      },
+      "by_kind": {
+        "amended": {
+          "recall@5": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "recall@10": {
+            "mean": 0.95,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "mrr@10": {
+            "mean": 0.9,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          },
+          "ndcg@10": {
+            "mean": 0.8938,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 10
+          }
+        },
+        "current": {
+          "recall@5": {
+            "mean": 0.9545,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "hit@5": {
+            "mean": 0.9545,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "mrr@10": {
+            "mean": 0.8497,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          },
+          "ndcg@10": {
+            "mean": 0.8713,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 22
+          }
+        },
+        "historical": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "mrr@10": {
+            "mean": 0.7278,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          },
+          "ndcg@10": {
+            "mean": 0.797,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 15
+          }
+        },
+        "unchanged_in_amended_period": {
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "recall@10": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "hit@5": {
+            "mean": 1.0,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "mrr@10": {
+            "mean": 0.75,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          },
+          "ndcg@10": {
+            "mean": 0.8155,
+            "ci95": null,
+            "ci_status": "pending: vifin/eval/stats.py is owner-written",
+            "n": 2
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": "cur-02",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#607",
+            "254/2026/NĐ-CP#687",
+            "254/2026/NĐ-CP#612",
+            "254/2026/NĐ-CP#625",
+            "254/2026/NĐ-CP#599"
+          ]
+        },
+        {
+          "id": "cur-04",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#635",
+            "254/2026/NĐ-CP#536",
+            "254/2026/NĐ-CP#567",
+            "254/2026/NĐ-CP#713",
+            "254/2026/NĐ-CP#650"
+          ]
+        },
+        {
+          "id": "cur-08",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "254/2026/NĐ-CP#573",
+            "254/2026/NĐ-CP#570",
+            "254/2026/NĐ-CP#599",
+            "254/2026/NĐ-CP#640",
+            "254/2026/NĐ-CP#647"
+          ]
+        },
+        {
+          "id": "cur-09",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#602",
+            "254/2026/NĐ-CP#581",
+            "254/2026/NĐ-CP#617",
+            "254/2026/NĐ-CP#606",
+            "254/2026/NĐ-CP#674"
+          ]
+        },
+        {
+          "id": "cur-11",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#603",
+            "254/2026/NĐ-CP#599",
+            "254/2026/NĐ-CP#630",
+            "254/2026/NĐ-CP#600",
+            "254/2026/NĐ-CP#732"
+          ]
+        },
+        {
+          "id": "cur-12",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "254/2026/NĐ-CP#541",
+            "254/2026/NĐ-CP#540",
+            "254/2026/NĐ-CP#651",
+            "254/2026/NĐ-CP#542",
+            "254/2026/NĐ-CP#572"
+          ]
+        },
+        {
+          "id": "cur-13",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#544",
+            "254/2026/NĐ-CP#548",
+            "254/2026/NĐ-CP#541",
+            "254/2026/NĐ-CP#542",
+            "254/2026/NĐ-CP#545"
+          ]
+        },
+        {
+          "id": "cur-16",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "top": [
+            "254/2026/NĐ-CP#732",
+            "254/2026/NĐ-CP#702",
+            "254/2026/NĐ-CP#534",
+            "254/2026/NĐ-CP#566",
+            "254/2026/NĐ-CP#707"
+          ]
+        },
+        {
+          "id": "cur-17",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#572",
+            "254/2026/NĐ-CP#577",
+            "254/2026/NĐ-CP#573",
+            "254/2026/NĐ-CP#575",
+            "254/2026/NĐ-CP#682"
+          ]
+        },
+        {
+          "id": "cur-19",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#593",
+            "254/2026/NĐ-CP#629",
+            "254/2026/NĐ-CP#628",
+            "254/2026/NĐ-CP#692",
+            "254/2026/NĐ-CP#685"
+          ]
+        },
+        {
+          "id": "cur-21",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#596",
+            "254/2026/NĐ-CP#553",
+            "254/2026/NĐ-CP#581",
+            "254/2026/NĐ-CP#606",
+            "254/2026/NĐ-CP#583"
+          ]
+        },
+        {
+          "id": "cur-24",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "top": [
+            "254/2026/NĐ-CP#655",
+            "254/2026/NĐ-CP#720",
+            "254/2026/NĐ-CP#656",
+            "254/2026/NĐ-CP#647",
+            "254/2026/NĐ-CP#648"
+          ]
+        },
+        {
+          "id": "cur-25",
+          "kind": "current",
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.1111111111111111,
+          "ndcg@10": 0.3010299956639812,
+          "top": [
+            "254/2026/NĐ-CP#650",
+            "254/2026/NĐ-CP#540",
+            "254/2026/NĐ-CP#541",
+            "254/2026/NĐ-CP#553",
+            "254/2026/NĐ-CP#649"
+          ]
+        },
+        {
+          "id": "cur-26",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#662",
+            "254/2026/NĐ-CP#654",
+            "254/2026/NĐ-CP#668",
+            "254/2026/NĐ-CP#657",
+            "254/2026/NĐ-CP#661"
+          ]
+        },
+        {
+          "id": "cur-28",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#671",
+            "254/2026/NĐ-CP#674",
+            "254/2026/NĐ-CP#650",
+            "254/2026/NĐ-CP#657",
+            "254/2026/NĐ-CP#591"
+          ]
+        },
+        {
+          "id": "cur-30",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#674",
+            "254/2026/NĐ-CP#551",
+            "254/2026/NĐ-CP#678",
+            "254/2026/NĐ-CP#675",
+            "254/2026/NĐ-CP#667"
+          ]
+        },
+        {
+          "id": "cur-36",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "254/2026/NĐ-CP#558",
+            "254/2026/NĐ-CP#694",
+            "254/2026/NĐ-CP#695",
+            "254/2026/NĐ-CP#557",
+            "254/2026/NĐ-CP#696"
+          ]
+        },
+        {
+          "id": "cur-43",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#730",
+            "254/2026/NĐ-CP#567",
+            "254/2026/NĐ-CP#712",
+            "254/2026/NĐ-CP#622",
+            "254/2026/NĐ-CP#717"
+          ]
+        },
+        {
+          "id": "cur-44",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#731",
+            "254/2026/NĐ-CP#730",
+            "254/2026/NĐ-CP#717",
+            "254/2026/NĐ-CP#634",
+            "254/2026/NĐ-CP#705"
+          ]
+        },
+        {
+          "id": "cur-51",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#564",
+            "254/2026/NĐ-CP#563",
+            "254/2026/NĐ-CP#565",
+            "254/2026/NĐ-CP#727",
+            "254/2026/NĐ-CP#672"
+          ]
+        },
+        {
+          "id": "cur-53",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#559",
+            "254/2026/NĐ-CP#627",
+            "254/2026/NĐ-CP#558",
+            "254/2026/NĐ-CP#585",
+            "254/2026/NĐ-CP#628"
+          ]
+        },
+        {
+          "id": "cur-54",
+          "kind": "current",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "254/2026/NĐ-CP#553",
+            "254/2026/NĐ-CP#610",
+            "254/2026/NĐ-CP#592",
+            "254/2026/NĐ-CP#548",
+            "254/2026/NĐ-CP#583"
+          ]
+        },
+        {
+          "id": "his-01",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#35",
+            "123/2020/NĐ-CP#52",
+            "123/2020/NĐ-CP#76",
+            "123/2020/NĐ-CP#45",
+            "123/2020/NĐ-CP#36"
+          ]
+        },
+        {
+          "id": "his-05",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "top": [
+            "123/2020/NĐ-CP#122",
+            "123/2020/NĐ-CP#120",
+            "123/2020/NĐ-CP#9",
+            "123/2020/NĐ-CP#125",
+            "123/2020/NĐ-CP#174"
+          ]
+        },
+        {
+          "id": "his-06",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#129",
+            "123/2020/NĐ-CP#9",
+            "123/2020/NĐ-CP#132",
+            "123/2020/NĐ-CP#135",
+            "123/2020/NĐ-CP#138"
+          ]
+        },
+        {
+          "id": "his-08",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#94",
+            "123/2020/NĐ-CP#117",
+            "123/2020/NĐ-CP#48",
+            "123/2020/NĐ-CP#3",
+            "123/2020/NĐ-CP#229"
+          ]
+        },
+        {
+          "id": "his-10",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#75",
+            "123/2020/NĐ-CP#83",
+            "123/2020/NĐ-CP#82",
+            "123/2020/NĐ-CP#84",
+            "123/2020/NĐ-CP#229"
+          ]
+        },
+        {
+          "id": "his-15",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#185",
+            "123/2020/NĐ-CP#63",
+            "123/2020/NĐ-CP#147",
+            "123/2020/NĐ-CP#62",
+            "123/2020/NĐ-CP#148"
+          ]
+        },
+        {
+          "id": "his-18",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#21",
+            "123/2020/NĐ-CP#200",
+            "123/2020/NĐ-CP#199",
+            "123/2020/NĐ-CP#241",
+            "123/2020/NĐ-CP#243"
+          ]
+        },
+        {
+          "id": "his-19",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#204",
+            "123/2020/NĐ-CP#18",
+            "123/2020/NĐ-CP#205",
+            "123/2020/NĐ-CP#19",
+            "123/2020/NĐ-CP#217"
+          ]
+        },
+        {
+          "id": "his-21",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#221",
+            "123/2020/NĐ-CP#223",
+            "123/2020/NĐ-CP#228",
+            "123/2020/NĐ-CP#224",
+            "123/2020/NĐ-CP#235"
+          ]
+        },
+        {
+          "id": "his-26",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#298",
+            "123/2020/NĐ-CP#144",
+            "123/2020/NĐ-CP#10",
+            "123/2020/NĐ-CP#1",
+            "123/2020/NĐ-CP#162"
+          ]
+        },
+        {
+          "id": "his-27",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#304",
+            "123/2020/NĐ-CP#303",
+            "123/2020/NĐ-CP#30",
+            "123/2020/NĐ-CP#279",
+            "123/2020/NĐ-CP#278"
+          ]
+        },
+        {
+          "id": "his-28",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "top": [
+            "123/2020/NĐ-CP#181",
+            "123/2020/NĐ-CP#129",
+            "123/2020/NĐ-CP#307",
+            "123/2020/NĐ-CP#195",
+            "123/2020/NĐ-CP#225"
+          ]
+        },
+        {
+          "id": "his-30",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#30",
+            "123/2020/NĐ-CP#184",
+            "123/2020/NĐ-CP#174",
+            "123/2020/NĐ-CP#9",
+            "123/2020/NĐ-CP#154"
+          ]
+        },
+        {
+          "id": "his-31",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#93",
+            "123/2020/NĐ-CP#33",
+            "123/2020/NĐ-CP#305",
+            "123/2020/NĐ-CP#59",
+            "123/2020/NĐ-CP#121"
+          ]
+        },
+        {
+          "id": "his-37",
+          "kind": "historical",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#23",
+            "123/2020/NĐ-CP#25",
+            "123/2020/NĐ-CP#236",
+            "123/2020/NĐ-CP#243",
+            "123/2020/NĐ-CP#198"
+          ]
+        },
+        {
+          "id": "amd-02",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#370",
+            "70/2025/NĐ-CP#418",
+            "70/2025/NĐ-CP#525",
+            "70/2025/NĐ-CP#414",
+            "70/2025/NĐ-CP#421"
+          ]
+        },
+        {
+          "id": "amd-03",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#442",
+            "70/2025/NĐ-CP#428",
+            "70/2025/NĐ-CP#430",
+            "70/2025/NĐ-CP#427",
+            "70/2025/NĐ-CP#429"
+          ]
+        },
+        {
+          "id": "amd-04",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "70/2025/NĐ-CP#487",
+            "70/2025/NĐ-CP#462",
+            "70/2025/NĐ-CP#463",
+            "70/2025/NĐ-CP#464",
+            "70/2025/NĐ-CP#488"
+          ]
+        },
+        {
+          "id": "amd-09",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#518",
+            "70/2025/NĐ-CP#519",
+            "123/2020/NĐ-CP#10",
+            "70/2025/NĐ-CP#372",
+            "123/2020/NĐ-CP#40"
+          ]
+        },
+        {
+          "id": "amd-11",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#525",
+            "70/2025/NĐ-CP#529",
+            "70/2025/NĐ-CP#526",
+            "70/2025/NĐ-CP#418",
+            "70/2025/NĐ-CP#314"
+          ]
+        },
+        {
+          "id": "amd-12",
+          "kind": "amended",
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "top": [
+            "70/2025/NĐ-CP#392",
+            "70/2025/NĐ-CP#313",
+            "70/2025/NĐ-CP#333",
+            "70/2025/NĐ-CP#446",
+            "70/2025/NĐ-CP#394"
+          ]
+        },
+        {
+          "id": "amd-15",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#331",
+            "123/2020/NĐ-CP#26",
+            "123/2020/NĐ-CP#134",
+            "123/2020/NĐ-CP#25",
+            "70/2025/NĐ-CP#416"
+          ]
+        },
+        {
+          "id": "amd-16",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "top": [
+            "123/2020/NĐ-CP#221",
+            "123/2020/NĐ-CP#183",
+            "70/2025/NĐ-CP#491",
+            "123/2020/NĐ-CP#224",
+            "123/2020/NĐ-CP#252"
+          ]
+        },
+        {
+          "id": "amd-20",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#532",
+            "70/2025/NĐ-CP#531",
+            "123/2020/NĐ-CP#304",
+            "70/2025/NĐ-CP#313",
+            "123/2020/NĐ-CP#305"
+          ]
+        },
+        {
+          "id": "amd-23",
+          "kind": "amended",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "70/2025/NĐ-CP#340",
+            "123/2020/NĐ-CP#32",
+            "70/2025/NĐ-CP#334",
+            "123/2020/NĐ-CP#171",
+            "123/2020/NĐ-CP#65"
+          ]
+        },
+        {
+          "id": "unc-01",
+          "kind": "unchanged_in_amended_period",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "top": [
+            "123/2020/NĐ-CP#185",
+            "70/2025/NĐ-CP#427",
+            "70/2025/NĐ-CP#355",
+            "123/2020/NĐ-CP#63",
+            "123/2020/NĐ-CP#62"
+          ]
+        },
+        {
+          "id": "unc-05",
+          "kind": "unchanged_in_amended_period",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "top": [
+            "123/2020/NĐ-CP#21",
+            "123/2020/NĐ-CP#200",
+            "123/2020/NĐ-CP#199",
+            "123/2020/NĐ-CP#241",
+            "70/2025/NĐ-CP#501"
+          ]
+        }
+      ]
+    },
+    "legal-300-bigrams": {
+      "config": {
+        "chunker": "legal",
+        "max_words": 300,
+        "bigrams": true
+      },
+      "skipped": "Owner-written: implement StructureChunker.split (SPEC §4)."
+    }
+  },
+  "refusal": {
+    "false_refusal_on_answerable": {
+      "mean": 0.3265,
+      "ci95": null,
+      "ci_status": "pending: vifin/eval/stats.py is owner-written",
+      "n": 49
+    },
+    "correct_refusal_on_unanswerable": {
+      "mean": 0.9167,
+      "ci95": null,
+      "ci_status": "pending: vifin/eval/stats.py is owner-written",
+      "n": 12
+    },
+    "correct_refusal_by_kind": {
+      "before_coverage": {
+        "mean": 1.0,
+        "ci95": null,
+        "ci_status": "pending: vifin/eval/stats.py is owner-written",
+        "n": 2
+      },
+      "not_in_corpus": {
+        "mean": 0.8333,
+        "ci95": null,
+        "ci_status": "pending: vifin/eval/stats.py is owner-written",
+        "n": 6
+      },
+      "out_of_scope": {
+        "mean": 1.0,
+        "ci95": null,
+        "ci_status": "pending: vifin/eval/stats.py is owner-written",
+        "n": 4
+      }
+    },
+    "questions": [
+      {
+        "id": "cur-02",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.417,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-04",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.556,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-08",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.636,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-09",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.667,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-11",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.333,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-12",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.909,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-13",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.4,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-16",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.7,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-17",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.786,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-19",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.353,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-21",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.429,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-24",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.389,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-25",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.533,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-26",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.526,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-28",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.364,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-30",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.769,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-36",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.667,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-43",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.444,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-44",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.545,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-51",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.5,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "cur-53",
+        "kind": "current",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.353,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "cur-54",
+        "kind": "current",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.692,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-01",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.545,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-05",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.6,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-06",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.8,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-08",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.667,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-10",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.643,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-15",
+        "kind": "historical",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.412,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "his-18",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.5,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-19",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.571,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-21",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.643,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-26",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.667,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-27",
+        "kind": "historical",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.333,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "his-28",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.529,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-30",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.545,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "his-31",
+        "kind": "historical",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.455,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "his-37",
+        "kind": "historical",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.867,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "amd-02",
+        "kind": "amended",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.5,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "amd-03",
+        "kind": "amended",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.643,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "amd-04",
+        "kind": "amended",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.643,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "amd-09",
+        "kind": "amended",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.667,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "amd-11",
+        "kind": "amended",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.647,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "amd-12",
+        "kind": "amended",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.579,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "amd-15",
+        "kind": "amended",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.417,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "amd-16",
+        "kind": "amended",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.333,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "amd-20",
+        "kind": "amended",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.438,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "amd-23",
+        "kind": "amended",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.538,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "unc-01",
+        "kind": "unchanged_in_amended_period",
+        "answerable": true,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.412,
+        "false_refusal": 1.0
+      },
+      {
+        "id": "unc-05",
+        "kind": "unchanged_in_amended_period",
+        "answerable": true,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.5,
+        "false_refusal": 0.0
+      },
+      {
+        "id": "ncv-02",
+        "kind": "before_coverage",
+        "answerable": false,
+        "refused": true,
+        "reason": "no_coverage",
+        "top_support": null,
+        "correct_refusal": 1.0,
+        "reason_matches": 1.0
+      },
+      {
+        "id": "ncv-04",
+        "kind": "before_coverage",
+        "answerable": false,
+        "refused": true,
+        "reason": "no_coverage",
+        "top_support": null,
+        "correct_refusal": 1.0,
+        "reason_matches": 1.0
+      },
+      {
+        "id": "oos-02",
+        "kind": "out_of_scope",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.182,
+        "correct_refusal": 1.0
+      },
+      {
+        "id": "oos-03",
+        "kind": "out_of_scope",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.214,
+        "correct_refusal": 1.0
+      },
+      {
+        "id": "oos-05",
+        "kind": "out_of_scope",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.0,
+        "correct_refusal": 1.0
+      },
+      {
+        "id": "oos-07",
+        "kind": "out_of_scope",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.273,
+        "correct_refusal": 1.0
+      },
+      {
+        "id": "nic-02",
+        "kind": "not_in_corpus",
+        "answerable": false,
+        "refused": false,
+        "reason": null,
+        "top_support": 0.583,
+        "correct_refusal": 0.0
+      },
+      {
+        "id": "nic-03",
+        "kind": "not_in_corpus",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.095,
+        "correct_refusal": 1.0
+      },
+      {
+        "id": "nic-07",
+        "kind": "not_in_corpus",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.118,
+        "correct_refusal": 1.0
+      },
+      {
+        "id": "nic-08",
+        "kind": "not_in_corpus",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.2,
+        "correct_refusal": 1.0
+      },
+      {
+        "id": "nic-12",
+        "kind": "not_in_corpus",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.357,
+        "correct_refusal": 1.0
+      },
+      {
+        "id": "nic-16",
+        "kind": "not_in_corpus",
+        "answerable": false,
+        "refused": true,
+        "reason": "low_support",
+        "top_support": 0.312,
+        "correct_refusal": 1.0
+      }
+    ]
+  }
+}

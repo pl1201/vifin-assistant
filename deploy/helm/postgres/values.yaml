@@ -1,0 +1,9 @@
+image: postgres:17.6-alpine
+user: vifin_owner
+database: vifin
+# Secret created by ops/k8s.py from the local .env; key POSTGRES_PASSWORD.
+existingSecret: vifin-db
+storage: 1Gi
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {memory: 512Mi}

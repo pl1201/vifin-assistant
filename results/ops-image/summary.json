@@ -1,0 +1,73 @@
+{
+  "scanner": "trivy 0.77.0, --scanners vuln, run 2026-12-05 on the same vulnerability database",
+  "gate": "fail on HIGH or CRITICAL with a fixed version (--severity HIGH,CRITICAL --ignore-unfixed)",
+  "images": [
+    {
+      "name": "original",
+      "dockerfile": "single stage, commit 62df888",
+      "size_bytes": 158285437,
+      "gate": "fail",
+      "scan": {
+        "by_severity": {
+          "HIGH": 54,
+          "LOW": 92,
+          "MEDIUM": 89,
+          "UNKNOWN": 12
+        },
+        "fixable_by_severity": {
+          "HIGH": 7,
+          "LOW": 20,
+          "MEDIUM": 27
+        },
+        "by_class": {
+          "os-pkgs": 235,
+          "lang-pkgs": 12
+        },
+        "total": 247
+      }
+    },
+    {
+      "name": "apt-upgrade",
+      "dockerfile": "single stage + apt-get upgrade",
+      "size_bytes": 162900494,
+      "gate": "pass",
+      "scan": {
+        "by_severity": {
+          "HIGH": 47,
+          "LOW": 75,
+          "MEDIUM": 71,
+          "UNKNOWN": 12
+        },
+        "fixable_by_severity": {
+          "LOW": 3,
+          "MEDIUM": 9
+        },
+        "by_class": {
+          "os-pkgs": 193,
+          "lang-pkgs": 12
+        },
+        "total": 205
+      }
+    },
+    {
+      "name": "multi-stage",
+      "dockerfile": "build stage with uv; runtime without uv and pip, apt-get upgrade",
+      "size_bytes": 141979081,
+      "gate": "pass",
+      "scan": {
+        "by_severity": {
+          "HIGH": 47,
+          "LOW": 72,
+          "MEDIUM": 62,
+          "UNKNOWN": 12
+        },
+        "fixable_by_severity": {},
+        "by_class": {
+          "os-pkgs": 193
+        },
+        "total": 193
+      }
+    }
+  ],
+  "size_note": "docker image inspect .Size on Docker Desktop 29.7.2"
+}

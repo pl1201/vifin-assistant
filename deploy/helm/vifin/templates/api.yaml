@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels: {{- include "vifin.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  replicas: {{ .Values.api.replicas }}
+  # A new pod must be Ready before an old one stops, so a bad release never takes the API down.
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector:
+    matchLabels: {app.kubernetes.io/name: vifin, app.kubernetes.io/component: api}
+  template:
+    metadata:
+      labels: {{- include "vifin.labels" . | nindent 8 }}
+        app.kubernetes.io/component: api
+        vifin.dev/db-client: "true"
+    spec:
+      {{- include "vifin.podSecurity" . | nindent 6 }}
+      containers:
+        - name: api
+          image: {{ include "vifin.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports: [{name: http, containerPort: 8000}]
+          env:
+            - {name: POSTGRES_HOST, value: {{ .Values.database.host | quote }}}
+            - {name: POSTGRES_DB, value: {{ .Values.database.name | quote }}}
+            - {name: VIFIN_PUBLIC_ORIGIN, value: {{ .Values.publicOrigin | quote }}}
+            - name: VIFIN_APP_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: {{ .Values.secrets.app }}, key: VIFIN_APP_DB_PASSWORD}}
+            {{- with .Values.api.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          # /readyz reads the profiles table, so a pod without a working database receives no traffic.
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            failureThreshold: 6
+          resources: {{- toYaml .Values.api.resources | nindent 12 }}
+          {{- include "vifin.containerSecurity" . | nindent 10 }}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  # Named "api" so ops/nginx.conf works unchanged in Compose and in Kubernetes.
+  name: api
+  labels: {{- include "vifin.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  selector: {app.kubernetes.io/name: vifin, app.kubernetes.io/component: api}
+  ports: [{name: http, port: 8000, targetPort: http}]

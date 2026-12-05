@@ -1,0 +1,171 @@
+name: vifin
+
+x-app: &app
+  image: vifin-assistant:local
+  build: .
+
+x-db-env: &db-env
+  POSTGRES_HOST: postgres
+  POSTGRES_USER: ${POSTGRES_USER:-vifin_owner}
+  POSTGRES_DB: ${POSTGRES_DB:-vifin}
+  VIFIN_APP_DB_PASSWORD: ${VIFIN_APP_DB_PASSWORD:?Run python ops/manage.py init}
+
+x-local-logs: &local-logs
+  driver: local
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vifin_owner}
+      POSTGRES_DB: ${POSTGRES_DB:-vifin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python ops/manage.py init}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    logging: *local-logs
+
+  migrate:
+    <<: *app
+    environment:
+      <<: *db-env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python ops/manage.py init}
+      VIFIN_DEMO_AN_PASSWORD: ${VIFIN_DEMO_AN_PASSWORD:?Run python ops/manage.py init}
+      VIFIN_DEMO_BINH_PASSWORD: ${VIFIN_DEMO_BINH_PASSWORD:?Run python ops/manage.py init}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["/bin/sh", "-ec", "alembic upgrade head && python -m vifin.seed"]
+    logging: *local-logs
+
+  api:
+    <<: *app
+    environment:
+      <<: *db-env
+      VIFIN_PUBLIC_ORIGIN: ${VIFIN_PUBLIC_ORIGIN:-http://127.0.0.1:7860}
+      # Empty: extractive answers only. With the gpu profile: http://vllm:8000/v1 (see docs/eval.md).
+      VIFIN_LLM_URL: ${VIFIN_LLM_URL:-}
+      VIFIN_LLM_MODEL: ${VIFIN_LLM_MODEL:-vifin-text}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3).close()"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+    logging: *local-logs
+
+  corpus:
+    <<: *app
+    profiles: [corpus]
+    environment:
+      <<: *db-env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python ops/manage.py init}
+      VIFIN_GIT_COMMIT: ${VIFIN_GIT_COMMIT:-}
+    volumes:
+      - ./data/raw/legal:/app/data/raw/legal
+      - ./results:/app/results
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "vifin.rag", "release", "--publish"]
+    logging: *local-logs
+
+  edge:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:${VIFIN_WEB_PORT:-7860}:8080"
+    volumes:
+      - ./ops/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+    restart: unless-stopped
+    logging: *local-logs
+
+  qdrant:
+    image: qdrant/qdrant:v1.19.0
+    profiles: [gpu, retrieval]
+    volumes:
+      - qdrant-data:/qdrant/storage
+    logging: *local-logs
+
+  vllm:
+    image: vllm/vllm-openai:v0.33.0
+    profiles: [gpu]
+    gpus: all
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:${VIFIN_LLM_PORT:-8001}:8000"  # localhost only; used by python -m vifin.eval generation
+    environment:
+      HF_HUB_OFFLINE: "1"
+      VLLM_NO_USAGE_STATS: "1"
+    volumes:
+      - type: bind
+        source: ${VIFIN_MODEL_DIR:-./models/qwen3-vl-2b-awq}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+    command:
+      - /model
+      - --served-model-name
+      - vifin-text
+      - --max-model-len
+      - "8192"
+      - --max-num-seqs
+      - "4"
+      - --gpu-memory-utilization
+      - "${VIFIN_GPU_UTILIZATION:-0.58}"
+      - --enforce-eager
+      - --limit-mm-per-prompt
+      - '{"image":0,"video":0}'
+    logging: *local-logs
+
+  prometheus:
+    image: prom/prometheus:v3.14.0
+    profiles: [ops]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    restart: unless-stopped
+    logging: *local-logs
+
+  grafana:
+    image: grafana/grafana:13.2.1
+    profiles: [ops]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${VIFIN_GRAFANA_PASSWORD:-}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "127.0.0.1:${VIFIN_GRAFANA_PORT:-3008}:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/etc/vifin-dashboards:ro
+    depends_on: [prometheus]
+    restart: unless-stopped
+    logging: *local-logs
+
+volumes:
+  postgres-data:
+  qdrant-data:
+  prometheus-data:
+  grafana-data:

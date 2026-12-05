@@ -1,0 +1,1085 @@
+# ViFin architecture map. render.py draws it; tests/test_architecture_map.py checks it.
+#
+# Every node has a status:
+#   running  — code in this repo runs it; `code` lists the paths that prove it (the test checks they exist)
+#   partial  — part exists (a Compose service, a measurement); `code` points at it
+#   planned  — not built; `phase` names the SPEC §13 phase, or "đề xuất" when SPEC does not list it
+# Coordinates are pixels. Node heights are computed from the text unless `h` is given.
+
+[canvas]
+name = "architecture-overview"
+width = 2600
+height = 2072
+title = "ViFin Assistant: tổng quan kiến trúc"
+subtitle = "Trợ lý tài chính cá nhân tiếng Việt chạy local trên một máy có GPU 8 GB. Lớp 1 giữ sổ chi tiêu tổng hợp và kho quy định có phiên bản. Lớp 2 phục vụ người dùng qua API, guard và sau này là agent. Lớp 3 là model, trích xuất hóa đơn và đánh giá. Ô nét liền đang chạy trong repo; ô nét đứt là kế hoạch."
+subtitle_width = 1760
+about_x = 1880
+about_title = "ViFin làm gì"
+about = [
+  "Trả lời “tháng này tôi chi bao nhiêu” bằng SQL có tham số trên sổ của đúng hồ sơ đang đăng nhập.",
+  "Trả lời câu hỏi về hóa đơn theo văn bản áp dụng tại ngày được hỏi, trích dẫn Điều, Khoản và số hiệu.",
+  "Chỉ phục vụ bản kho quy định đã qua kiểm; bản lỗi bị chặn và có rollback.",
+  "Sẽ đọc ảnh hóa đơn thành bản nháp và chỉ lưu giao dịch khi người dùng xác nhận.",
+]
+
+[[flow]]
+id = "f2"
+label = "F2 · Hỏi chi tiêu"
+caption = "đọc và ghi sổ của một hồ sơ"
+color = "#2563eb"
+
+[[flow]]
+id = "f3"
+label = "F3 · Hỏi quy định"
+caption = "câu hỏi kèm ngày áp dụng"
+color = "#7c3aed"
+
+[[flow]]
+id = "f5"
+label = "F5 · Nạp dữ liệu"
+caption = "văn bản Công báo, dữ liệu mẫu"
+color = "#15803d"
+
+[[flow]]
+id = "f1"
+label = "F1 · Hóa đơn"
+caption = "ảnh → bản nháp → xác nhận"
+color = "#ea580c"
+
+[[flow]]
+id = "f4"
+label = "F4 · Agent"
+caption = "câu hỏi tự do, gọi tool qua MCP"
+color = "#be185d"
+
+[[flow]]
+id = "f6"
+label = "F6 · Đánh giá, huấn luyện"
+caption = "offline, do người vận hành chạy"
+color = "#a21caf"
+dash = "7 5"
+
+[[flow]]
+id = "ops"
+label = "Vận hành"
+caption = "sao lưu, chỉ mục"
+color = "#92400e"
+
+[[flow]]
+id = "ctl"
+label = "Điều khiển"
+caption = "khởi động một pipeline, không có dữ liệu đi qua"
+color = "#6b7280"
+dash = "2 4"
+width = 1.6
+
+# ---------------------------------------------------------------- panels
+
+[[panel]]
+label = "Lớp 1 · Dữ liệu"
+caption = "sổ chi tiêu tổng hợp và kho quy định có phiên bản, cùng một PostgreSQL"
+x = 20
+y = 226
+w = 2560
+h = 714
+
+[[panel]]
+label = "Lớp 2 · Ứng dụng và agent"
+caption = "mọi yêu cầu đi qua Nginx; hồ sơ lấy từ phiên ở server"
+x = 20
+y = 996
+w = 1500
+h = 706
+
+[[panel]]
+label = "Lớp 3 · Model và đánh giá"
+caption = "GPU 8 GB dùng chung"
+x = 1540
+y = 996
+w = 1040
+h = 706
+
+[[panel]]
+label = "Dịch vụ dùng chung"
+caption = "mọi lớp đều dùng"
+x = 20
+y = 1726
+w = 2560
+h = 190
+
+# ---------------------------------------------------------------- layer 1
+
+[[node]]
+id = "scheduler"
+kind = "job"
+status = "partial"
+x = 420
+y = 260
+w = 1070
+title = "Bộ lập lịch"
+tech = "CronJob trên kind, 02:30 giờ Việt Nam · Compose vẫn chạy tay: python ops/manage.py corpus-release"
+bullets = [
+  "Hằng đêm: tải Công báo (kiểm SHA-256), chạy F5; release chỉ được publish khi audit đạt, không thì bản đang chạy giữ nguyên.",
+]
+code = ["deploy/helm/vifin/templates/corpus-cronjob.yaml"]
+
+[[node]]
+id = "gazette"
+kind = "external"
+x = 50
+y = 410
+w = 310
+title = "Công báo Chính phủ"
+tech = "congbao.chinhphu.vn · PDF có lớp chữ"
+bullets = [
+  "123/2020, 41/2022, 70/2025 và 254/2026/NĐ-CP",
+  "SHA-256 và ngày hiệu lực ghi trong catalogue",
+]
+code = ["vifin/rag/sources.toml"]
+
+[[node]]
+id = "seed"
+kind = "job"
+x = 50
+y = 700
+w = 310
+title = "Dữ liệu tổng hợp"
+tech = "python -m vifin.seed · chạy trong migrate"
+bullets = [
+  "Hai hồ sơ mẫu An và Bình, giao dịch tháng 11",
+  "Không có tài khoản, thẻ hay giao dịch thật",
+]
+code = ["vifin/seed.py"]
+
+[[group]]
+id = "f5"
+label = "F5 · Nạp văn bản (Write-Audit-Publish)"
+caption = "python -m vifin.rag release · mỗi bước là một hàm, cùng chạy trên PostgreSQL hoặc SQLite"
+x = 400
+y = 388
+w = 640
+h = 530
+top = 64
+gap = 16
+stack = ["fetch", "parse", "amend", "chunk", "write", "audit", ["blocked", "publish"]]
+
+[[node]]
+id = "fetch"
+kind = "step"
+x = 420
+y = 0
+w = 410
+title = "Tải PDF, đối chiếu SHA-256"
+chip = "sources.py"
+
+[[node]]
+id = "parse"
+kind = "step"
+x = 420
+y = 0
+w = 410
+title = "Parse Chương, Điều, Khoản, Điểm; bỏ số thứ tự trong ngoặc kép"
+chip = "parse.py"
+
+[[node]]
+id = "amend"
+kind = "step"
+x = 420
+y = 0
+w = 410
+title = "Bản đồ sửa đổi: 40 khoản → 57 bản ghi"
+chip = "amendments.py"
+
+[[node]]
+id = "chunk"
+kind = "step"
+x = 420
+y = 0
+w = 410
+title = "Cắt theo khoảng hiệu lực rồi mới chunk"
+chip = "build.py"
+
+[[node]]
+id = "write"
+kind = "step"
+x = 420
+y = 0
+w = 410
+title = "Write: ghi release staged"
+chip = "release.py"
+
+[[node]]
+id = "audit"
+kind = "check"
+x = 420
+y = 0
+w = 410
+title = "Audit đọc lại từ DB: 4 kiểm cấu trúc và 7 tình huống theo ngày đều đạt?"
+
+[[node]]
+id = "blocked"
+kind = "step"
+x = 420
+y = 0
+w = 195
+title = "Chặn: publish_blocked, con trỏ giữ nguyên"
+
+[[node]]
+id = "publish"
+kind = "step"
+x = 635
+y = 0
+w = 195
+title = "Publish: đổi con trỏ trong một transaction"
+
+[[node]]
+id = "legal"
+kind = "job"
+status = "planned"
+phase = "Gđ 2"
+x = 850
+y = 452
+w = 175
+title = "Chunker cấu trúc"
+tech = "legal.py · chủ repo viết"
+bullets = ["Thay recursive khi xong; hợp đồng và 17 test đã có"]
+
+[[node]]
+id = "corpus"
+kind = "store"
+novel = "ý tưởng mới"
+x = 1090
+y = 400
+w = 410
+title = "Kho quy định có phiên bản"
+tech = "PostgreSQL · bảng corpus_*"
+bullets = [
+  "Mỗi Điều, Khoản, Điểm có valid_from, valid_to",
+  "57 bản ghi sửa đổi; chunk không trộn hiệu lực",
+  "corpus_pointer: release đang phục vụ, giữ bản trước để rollback",
+  "corpus_events: write, audit, publish, blocked",
+]
+code = ["vifin/schema.py", "migrations/versions/0002_corpus_releases.py"]
+
+[[node]]
+id = "ledger"
+kind = "store"
+x = 1090
+y = 700
+w = 410
+title = "Sổ chi tiêu"
+tech = "PostgreSQL 17.6 · Alembic"
+bullets = [
+  "profiles, sessions (token băm), transactions",
+  "Tiền là số nguyên VND; request_id chống ghi lặp",
+  "Role vifin_app chỉ có quyền đang dùng",
+]
+code = ["migrations/versions/0001_spending.py", "vifin/store.py"]
+
+[[node]]
+id = "qdrant"
+kind = "store"
+status = "partial"
+x = 1560
+y = 400
+w = 310
+title = "Chỉ mục vector"
+tech = "Qdrant 1.19 · profile retrieval"
+bullets = [
+  "Service đã có trong Compose, chưa có chỉ mục",
+  "Sẽ chứa BGE-M3 của chunk thuộc release đang phục vụ",
+]
+code = ["compose.yaml"]
+
+[[node]]
+id = "backups"
+kind = "store"
+x = 1560
+y = 700
+w = 310
+title = "Bản sao lưu"
+tech = "pg_dump · backups/ (Git bỏ qua)"
+bullets = [
+  "restore-check khôi phục vào DB riêng rồi kiểm",
+]
+code = ["ops/manage.py"]
+
+[[node]]
+id = "queue"
+kind = "queue"
+status = "planned"
+phase = "Gđ 3"
+x = 1920
+y = 400
+w = 300
+title = "Hàng đợi hóa đơn"
+tech = "Redis · ảnh tạm trên đĩa có TTL"
+bullets = [
+  "Mã file do server sinh",
+  "Không ghi chữ OCR thô ra log",
+]
+
+[[node]]
+id = "drafts"
+kind = "store"
+status = "planned"
+phase = "Gđ 3"
+x = 2250
+y = 400
+w = 300
+title = "Bản nháp hóa đơn"
+tech = "PostgreSQL · receipt_drafts"
+bullets = [
+  "seller, seller_address, issued_at, total_vnd",
+  "Mỗi lần sửa tăng revision; xác nhận một lần mới thành giao dịch",
+]
+
+[[node]]
+id = "receipts"
+kind = "store"
+status = "planned"
+phase = "Gđ 3"
+x = 2250
+y = 700
+w = 300
+title = "Bộ ảnh hóa đơn"
+tech = "data/ (Git bỏ qua) · docs/data.md"
+bullets = [
+  "Ảnh tổng hợp tự sinh trong khi chờ làm rõ quyền dùng MC-OCR",
+  "Tách train, val, test; test chỉ chạy một lần",
+]
+
+# ---------------------------------------------------------------- layer 2
+
+[[node]]
+id = "user"
+kind = "actor"
+x = 40
+y = 1050
+w = 90
+title = "Người dùng"
+
+[[node]]
+id = "nginx"
+kind = "gateway"
+x = 160
+y = 1034
+w = 320
+title = "Nginx"
+tech = "cổng vào duy nhất · 127.0.0.1:7860"
+bullets = [
+  "Đăng nhập tối đa 10 lần mỗi phút",
+  "Body tối đa 1 MB; /metrics không mở ra ngoài",
+]
+code = ["ops/nginx.conf"]
+
+[[node]]
+id = "app"
+kind = "service"
+x = 530
+y = 1034
+w = 430
+title = "FastAPI + Gradio"
+tech = "vifin/web.py · vifin/ui.py"
+bullets = [
+  "Phiên đăng nhập xác định hồ sơ ở server",
+  "/api/spending, /api/transactions có khóa chống lặp",
+  "/api/regulations/search nhận as_of",
+  "Tab Chi tiêu, Thêm giao dịch, Tra quy định",
+  "/metrics cho Prometheus",
+]
+code = ["vifin/web.py", "vifin/ui.py"]
+
+[[node]]
+id = "spending"
+kind = "service"
+x = 1020
+y = 1034
+w = 470
+title = "Dịch vụ chi tiêu"
+tech = "vifin/periods.py · vifin/store.py"
+bullets = [
+  "Luật giải kỳ: “tháng 11/2026” → [01/11, 01/12)",
+  "SQL có tham số, luôn lọc theo profile_id; model không viết SQL",
+]
+code = ["vifin/periods.py", "vifin/store.py"]
+
+[[node]]
+id = "search"
+kind = "service"
+novel = "ý tưởng mới"
+x = 1020
+y = 1266
+w = 470
+title = "Tra quy định theo ngày"
+tech = "vifin/rag/search.py"
+bullets = [
+  "Đọc con trỏ một lần cho mỗi yêu cầu",
+  "Lọc hiệu lực tại as_of, rồi BM25 âm tiết và cụm hai âm tiết",
+  "Kèm khoản sửa đổi đang có hiệu lực",
+  "Từ chối khi không có văn bản áp dụng hoặc khớp dưới 50%",
+  "Tùy chọn: model diễn đạt lại từ đoạn đã truy xuất",
+]
+code = ["vifin/rag/search.py", "vifin/rag/bm25.py", "vifin/rag/answer.py"]
+
+[[node]]
+id = "citations"
+kind = "check"
+x = 1020
+y = 1550
+w = 470
+title = "Guard trích dẫn"
+tech = "vifin/guard/citations.py"
+bullets = [
+  "Mọi [Điều, Khoản, số hiệu] phải thuộc tập đã truy xuất",
+  "Bản model trượt guard → trả lại trích nguyên văn",
+]
+code = ["vifin/guard/citations.py"]
+
+[[node]]
+id = "agent"
+kind = "service"
+status = "planned"
+phase = "Gđ 4"
+x = 160
+y = 1300
+w = 360
+title = "Agent LangGraph"
+tech = "agent/"
+bullets = [
+  "Router: chi tiêu, quy định hoặc kết hợp",
+  "Interrupt hỏi lại trường thiếu; chờ xác nhận trước khi ghi",
+  "Chữ trong ảnh và đoạn trích là dữ liệu, không phải lệnh",
+]
+
+[[node]]
+id = "mcp"
+kind = "gateway"
+status = "planned"
+phase = "Gđ 4"
+x = 570
+y = 1300
+w = 390
+title = "MCP server"
+tech = "mcp_server/ · mỗi tool có test hợp đồng"
+bullets = [
+  "query_transactions, calculate",
+  "search_regulations(query, k)",
+  "extract_receipt(image_id)",
+  "add_transaction cần token xác nhận",
+]
+
+[[node]]
+id = "numeric"
+kind = "check"
+status = "planned"
+phase = "Gđ 4"
+x = 160
+y = 1570
+w = 360
+title = "Guard số liệu"
+tech = "guard/numeric.py · chủ repo viết"
+bullets = [
+  "Mỗi con số phải khớp output tool, đoạn trích hoặc calculate",
+]
+
+[[node]]
+id = "hybrid"
+kind = "service"
+status = "planned"
+phase = "Gđ 2"
+x = 570
+y = 1570
+w = 390
+title = "Truy hồi lai"
+tech = "BGE-M3 trong Qdrant · RRF · rerank"
+bullets = [
+  "So với BM25 trên cùng bộ câu đã duyệt",
+  "Chỉ thay mặc định khi khoảng tin cậy ủng hộ",
+]
+
+# ---------------------------------------------------------------- layer 3
+
+[[node]]
+id = "model"
+kind = "service"
+status = "partial"
+x = 1570
+y = 1034
+w = 470
+title = "Model server"
+tech = "vLLM 0.33 · Qwen3-VL-2B AWQ · profile gpu"
+bullets = [
+  "Đo ở Giai đoạn 0: đỉnh 6.457–7.860 MiB trên toàn GPU",
+  "Hóa đơn mẫu: 2B đọc đúng 1/4 trường, 4B 3/4",
+  "Viết câu trả lời tra quy định khi đặt VIFIN_LLM_URL",
+]
+code = ["docs/spike-vram.md", "results/phase0-2b-a3/result.json", "vifin/rag/answer.py"]
+
+[[group]]
+id = "f1"
+label = "F1 · Trích hóa đơn"
+caption = "worker lấy job từ hàng đợi"
+status = "planned"
+phase = "Gđ 3"
+x = 1570
+y = 1266
+w = 470
+h = 336
+top = 56
+gap = 14
+stack = ["vlm", "normalize", "calibrate", "threshold", ["ask", "propose"]]
+
+[[node]]
+id = "vlm"
+kind = "step"
+status = "planned"
+x = 1590
+y = 0
+w = 430
+title = "VLM đọc ảnh thành JSON 4 trường"
+chip = "structured output"
+
+[[node]]
+id = "normalize"
+kind = "step"
+status = "planned"
+x = 1590
+y = 0
+w = 430
+title = "Chuẩn hóa: “1tr2” → 1.200.000; giờ → ISO 8601"
+chip = "normalize.py"
+
+[[node]]
+id = "calibrate"
+kind = "step"
+status = "planned"
+x = 1590
+y = 0
+w = 430
+title = "Độ tin cậy từ logprob, hiệu chỉnh trên val"
+chip = "chủ repo viết"
+
+[[node]]
+id = "threshold"
+kind = "check"
+status = "planned"
+x = 1590
+y = 0
+w = 430
+title = "Mọi trường đạt ngưỡng?"
+
+[[node]]
+id = "ask"
+kind = "step"
+status = "planned"
+x = 1590
+y = 0
+w = 205
+title = "Hỏi lại đúng trường thiếu"
+
+[[node]]
+id = "propose"
+kind = "step"
+status = "planned"
+x = 1815
+y = 0
+w = 205
+title = "Đề xuất lưu, chờ người dùng xác nhận"
+
+[[group]]
+id = "f6"
+label = "F6 · Đánh giá offline"
+caption = "make eval ghi results/, sinh reports/"
+status = "planned"
+phase = "Gđ 2–6"
+novel = "ý tưởng mới"
+x = 2070
+y = 1034
+w = 490
+h = 380
+top = 56
+gap = 14
+stack = ["questions", "ablation", "bootstrap", "judge", "better", "report"]
+
+[[node]]
+id = "questions"
+kind = "step"
+status = "partial"
+x = 2090
+y = 0
+w = 450
+title = "154 câu hỏi nháp, 21% không đáp án; chờ chủ repo duyệt"
+code = ["vifin/eval/questions/hoa-don.jsonl", "vifin/eval/questions.py"]
+
+[[node]]
+id = "ablation"
+kind = "step"
+status = "partial"
+x = 2090
+y = 0
+w = 450
+title = "Ablation chunker × độ dài × bigram BM25; dense, rerank còn kế hoạch"
+code = ["vifin/eval/run.py"]
+
+[[node]]
+id = "bootstrap"
+kind = "step"
+status = "planned"
+x = 2090
+y = 0
+w = 450
+title = "Paired bootstrap 10.000 lần, khoảng tin cậy 95%, Holm"
+chip = "eval/stats.py"
+
+[[node]]
+id = "judge"
+kind = "step"
+status = "planned"
+x = 2090
+y = 0
+w = 450
+title = "Judge khác họ model; đo kappa với 100 nhãn tay"
+
+[[node]]
+id = "better"
+kind = "check"
+status = "planned"
+x = 2090
+y = 0
+w = 450
+title = "Hơn baseline với khoảng tin cậy?"
+
+[[node]]
+id = "report"
+kind = "step"
+status = "planned"
+x = 2090
+y = 0
+w = 450
+title = "Ghi đúng kết quả, kể cả khi không hơn"
+
+[[node]]
+id = "finetune"
+kind = "job"
+status = "planned"
+phase = "Gđ 5"
+x = 2070
+y = 1436
+w = 490
+title = "Fine-tune QLoRA"
+tech = "Unsloth · finetune/"
+bullets = [
+  "Train trên train, chọn checkpoint trên val, test đúng một lần",
+  "Serve adapter, hoặc merge rồi lượng tử hóa lại và đo phần mất",
+]
+
+# ---------------------------------------------------------------- shared services
+
+[[node]]
+id = "runtime"
+kind = "service"
+x = 40
+y = 1766
+h = 140
+w = 345
+title = "Runtime"
+tech = "Docker Compose · kind + Helm (lab)"
+bullets = [
+  "Compose: mặc định, ops, corpus, retrieval, gpu",
+  "kind: cùng image, rollback tự động, NetworkPolicy",
+]
+code = ["compose.yaml", "deploy/helm", "ops/k8s.py"]
+
+[[node]]
+id = "observe"
+kind = "service"
+status = "partial"
+x = 403
+y = 1766
+h = 140
+w = 345
+title = "Quan sát"
+tech = "Prometheus · Grafana"
+bullets = [
+  "Độ trễ, lỗi, lượt tra quy định, guard bật",
+  "Dashboard JSON trong repo; chưa có trace",
+]
+code = ["ops/prometheus.yml", "ops/grafana/dashboards/spending.json"]
+
+[[node]]
+id = "database"
+kind = "service"
+x = 766
+y = 1766
+h = 140
+w = 345
+title = "Cơ sở dữ liệu"
+tech = "Alembic · pg_dump"
+bullets = [
+  "Migration 0001 chi tiêu, 0002 kho quy định",
+  "restore-check vào DB riêng",
+]
+code = ["migrations/versions", "ops/manage.py"]
+
+[[node]]
+id = "secrets"
+kind = "service"
+x = 1129
+y = 1766
+h = 140
+w = 345
+title = "Bí mật"
+tech = ".env cục bộ · gitleaks"
+bullets = [
+  "manage.py init sinh mật khẩu ngẫu nhiên",
+  "Không commit .env, data/, models/",
+]
+code = [".gitignore", "ops/manage.py"]
+
+[[node]]
+id = "ci"
+kind = "service"
+x = 1492
+y = 1766
+h = 140
+w = 345
+title = "CI"
+tech = "GitHub Actions"
+bullets = [
+  "gitleaks, ruff, pytest, helm lint, smoke",
+  "Image: Trivy, SBOM, ký cosign, GHCR",
+]
+code = [".github/workflows/ci.yml", ".github/workflows/image.yml"]
+
+[[node]]
+id = "drill"
+kind = "service"
+x = 1855
+y = 1766
+h = 140
+w = 345
+title = "Diễn tập"
+tech = "python ops/manage.py corpus-drill"
+bullets = [
+  "Chặn release lỗi, rollback, ghi kết quả",
+]
+code = ["results/phase2-corpus-drill/result.json"]
+
+[[node]]
+id = "demo"
+kind = "service"
+status = "planned"
+phase = "Gđ 8"
+x = 2218
+y = 1766
+h = 140
+w = 345
+title = "Demo công khai"
+tech = "Hugging Face Spaces · CPU"
+bullets = [
+  "Kết quả tính sẵn, ghi rõ trên trang",
+  "Video chạy thật trên GPU",
+]
+
+[flows_panel]
+x = 20
+y = 1936
+w = 2560
+h = 116
+columns = 4
+
+
+# ---------------------------------------------------------------- edges, layer 1
+# Ports are side[:fraction]: l, r, t, b. `via` lists corners; `mid` moves the bend of a two-bend route.
+# Lanes between layer 1 and layers 2–3: y 948 (receipt images), y 972 (agent prompts); x 1530 between panels.
+
+[[edge]]
+from = "scheduler.b:0.1916"
+to = "fetch.t"
+flow = "ctl"
+label = "hằng đêm"
+lt = 0.22
+
+[[edge]]
+from = "gazette.r:0.437"
+to = "fetch.l"
+flow = "f5"
+label = "4 file PDF"
+loff = [0, -13]
+
+[[edge]]
+from = "fetch.b"
+to = "parse.t"
+flow = "f5"
+
+[[edge]]
+from = "parse.b"
+to = "amend.t"
+flow = "f5"
+
+[[edge]]
+from = "amend.b"
+to = "chunk.t"
+flow = "f5"
+
+[[edge]]
+from = "chunk.b"
+to = "write.t"
+flow = "f5"
+
+[[edge]]
+from = "write.b"
+to = "audit.t"
+flow = "f5"
+
+[[edge]]
+from = "audit.b:0.25"
+to = "blocked.t"
+flow = "f5"
+label = "không"
+
+[[edge]]
+from = "audit.b:0.75"
+to = "publish.t"
+flow = "f5"
+label = "đạt"
+
+[[edge]]
+from = "legal.b:0.3"
+to = "chunk.r"
+flow = "ctl"
+status = "planned"
+
+[[edge]]
+from = "write.r"
+to = "corpus.l:0.62"
+flow = "f5"
+label = "release staged"
+mid = 1050
+lseg = 0
+lt = 0.55
+
+[[edge]]
+from = "publish.r"
+to = "corpus.l:0.88"
+flow = "f5"
+label = "đổi con trỏ"
+mid = 1070
+lseg = 0
+lt = 0.5
+
+[[edge]]
+from = "seed.r:0.5"
+to = "ledger.l:0.3"
+flow = "f5"
+label = "hồ sơ, giao dịch mẫu"
+via = [[380, 932], [1078, 932]]
+
+[[edge]]
+from = "corpus.r:0.3"
+to = "qdrant.l:0.336"
+flow = "ops"
+status = "planned"
+label = "chỉ mục"
+loff = [0, -13]
+
+[[edge]]
+from = "ledger.r:0.4"
+to = "backups.l:0.52"
+flow = "ops"
+label = "pg_dump"
+loff = [0, -13]
+
+[[edge]]
+from = "queue.r:0.5"
+to = "drafts.l:0.433"
+flow = "f1"
+status = "planned"
+
+[[edge]]
+from = "corpus.r:0.9"
+to = "search.r:0.15"
+flow = "f3"
+label = "release\ntheo con trỏ"
+mid = 1530
+lseg = 1
+lt = 0.5
+
+# ---------------------------------------------------------------- edges, layer 2
+
+[[edge]]
+from = "user.r:0.35"
+to = "nginx.l:0.3"
+flow = "f2"
+
+[[edge]]
+from = "nginx.r:0.25"
+to = "app.l:0.178"
+flow = "f2"
+label = "proxy"
+loff = [0, -13]
+
+[[edge]]
+from = "app.r:0.18"
+to = "spending.l:0.25"
+flow = "f2"
+label = "hồ sơ từ phiên"
+loff = [0, -13]
+
+[[edge]]
+from = "spending.t:0.35"
+to = "ledger.b:0.229"
+flow = "f2"
+label = "SQL có tham số"
+both = true
+lt = 0.8
+
+[[edge]]
+from = "app.r:0.6"
+to = "search.l:0.2"
+flow = "f3"
+label = "as_of"
+mid = 990
+lseg = 1
+lt = 0.28
+
+[[edge]]
+from = "search.b"
+to = "citations.t"
+flow = "f3"
+label = "đoạn trích có trích dẫn"
+
+[[edge]]
+from = "search.r:0.25"
+to = "model.l:0.85"
+flow = "f3"
+label = "đoạn + câu hỏi"
+both = true
+lt = 0.5
+
+[[edge]]
+from = "citations.l:0.5"
+to = "app.b:0.95"
+flow = "f3"
+label = "đạt hoặc từ chối"
+via = [[980, 1240], [938.5, 1240]]
+lseg = 1
+lt = 0.3
+
+[[edge]]
+from = "app.b:0.25"
+to = "agent.t:0.85"
+flow = "f4"
+status = "planned"
+label = "câu hỏi tự do"
+
+[[edge]]
+from = "agent.r:0.3"
+to = "mcp.l:0.3"
+flow = "f4"
+status = "planned"
+label = "tool calls"
+loff = [0, -13]
+
+[[edge]]
+from = "mcp.r:0.2"
+to = "spending.b:0.2"
+flow = "f4"
+status = "planned"
+label = "query_transactions"
+via = [[970, 1220], [1114, 1220]]
+lseg = 2
+lt = 0.62
+
+[[edge]]
+from = "mcp.r:0.55"
+to = "search.l:0.7"
+flow = "f4"
+status = "planned"
+mid = 1000
+
+[[edge]]
+from = "agent.b"
+to = "numeric.t"
+flow = "f4"
+status = "planned"
+label = "câu trả lời có số"
+
+[[edge]]
+from = "hybrid.r:0.5"
+to = "search.l:0.9"
+flow = "f3"
+status = "planned"
+label = "RRF"
+mid = 1010
+lseg = 1
+lt = 0.4
+
+[[edge]]
+from = "app.t:0.9"
+to = "queue.l:0.3"
+flow = "f1"
+status = "planned"
+label = "ảnh hóa đơn"
+via = [[917, 948], [1895, 948]]
+lseg = 1
+lt = 0.16
+
+# ---------------------------------------------------------------- edges, layer 3
+
+[[edge]]
+from = "queue.b:0.4267"
+to = "vlm.r"
+flow = "f1"
+status = "planned"
+label = "job"
+lt = 0.5
+
+[[edge]]
+from = "vlm.l"
+to = "model.l:0.5"
+flow = "f1"
+status = "planned"
+label = "ảnh, JSON"
+via = [[1556, 1341], [1556, 1104]]
+lseg = 1
+lt = 0.51
+
+[[edge]]
+from = "propose.b"
+to = "drafts.r:0.7"
+flow = "f1"
+status = "planned"
+label = "bản nháp, revision"
+via = [[1917.5, 1620], [2568, 1620]]
+lseg = 1
+lt = 0.3
+
+[[edge]]
+from = "agent.l:0.5"
+to = "model.t:0.3"
+flow = "f4"
+status = "planned"
+label = "prompt"
+via = [[140, 972], [1711, 972]]
+lseg = 2
+lt = 0.72
+
+[[edge]]
+from = "receipts.b:0.27"
+to = "questions.t:0.5356"
+flow = "f6"
+status = "planned"
+label = "ảnh val, test"
+lt = 0.3
+
+[[edge]]
+from = "finetune.t:0.15"
+to = "model.r:0.85"
+flow = "f6"
+status = "planned"
+label = "adapter"
+via = [[2143.5, 1424], [2062, 1424]]
+lseg = 2
+lt = 0.3

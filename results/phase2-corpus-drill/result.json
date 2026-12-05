@@ -1,0 +1,70 @@
+{
+  "experiment": "phase2-corpus-drill",
+  "at_utc": "2026-12-05T04:48:14.046745+00:00",
+  "git_commit": "fa392eab8407a7e5cbbf694069c08a44ac6a62c8-dirty",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "database": "postgresql",
+  "steps": {
+    "good_release": {
+      "release_id": "hoa-don-20261205T044814-1a3fbe-45b8",
+      "passed": true,
+      "counts": {
+        "documents": 3,
+        "provisions": 1018,
+        "amendments": 57,
+        "chunks": 354
+      },
+      "publish": {
+        "corpus": "hoa-don",
+        "active": "hoa-don-20261205T044814-1a3fbe-45b8",
+        "previous": "hoa-don-20261205T043850-1a3fbe-9e88",
+        "changed": true
+      }
+    },
+    "faulty_release": {
+      "release_id": "hoa-don-20261205T044815-bb6011-e1c0",
+      "fault": "drop-tail",
+      "passed": false,
+      "failed_checks": [
+        {
+          "name": "structure",
+          "passed": false,
+          "detail": "254/2026/NĐ-CP: parsed 31 articles, expected 45"
+        },
+        {
+          "name": "case:paper-receipts-transition",
+          "passed": false,
+          "detail": "refused with low_support (support 0.118); 254/2026/NĐ-CP:D44 not in results"
+        }
+      ],
+      "publish": {
+        "blocked": "Release hoa-don-20261205T044815-bb6011-e1c0 is failed; only passed releases are published."
+      },
+      "active_before": "hoa-don-20261205T044814-1a3fbe-45b8",
+      "active_after": "hoa-don-20261205T044814-1a3fbe-45b8",
+      "pointer_unchanged": true
+    },
+    "second_release": {
+      "release_id": "hoa-don-20261205T044816-1a3fbe-c04f",
+      "passed": true,
+      "publish": {
+        "corpus": "hoa-don",
+        "active": "hoa-don-20261205T044816-1a3fbe-c04f",
+        "previous": "hoa-don-20261205T044814-1a3fbe-45b8",
+        "changed": true
+      }
+    },
+    "rollback": {
+      "corpus": "hoa-don",
+      "active": "hoa-don-20261205T044814-1a3fbe-45b8",
+      "previous": "hoa-don-20261205T044816-1a3fbe-c04f"
+    },
+    "probe_after_rollback": {
+      "release_id": "hoa-don-20261205T044814-1a3fbe-45b8",
+      "status": "answered",
+      "first_citation": "[Điều 9, Khoản 2, 254/2026/NĐ-CP]"
+    }
+  },
+  "passed": true
+}

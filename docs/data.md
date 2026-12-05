@@ -1,5 +1,7 @@
 # Thiết kế dữ liệu và cách khóa tập đánh giá
 
+**Giai đoạn 1.** Seed PostgreSQL tạo hai hồ sơ giả An và Bình, với giao dịch từ tháng 7 đến tháng 12 năm 2026. Dữ liệu chi tiêu tháng 11 có giao dịch vào ngày 30/11 và 01/12 để kiểm ranh giới kỳ. Số tiền ăn uống trên fixture là 579.000 ₫ cho An và 360.000 ₫ cho Bình. Những giá trị này dùng làm kỳ vọng kiểm thử F2, không phải dữ liệu đánh giá model. [Runbook Giai đoạn 1](phase1.md)
+
 Chưa nhập dữ liệu ở Giai đoạn 0. Dữ liệu thí nghiệm, ảnh, trọng số và tài liệu gốc đi vào vùng cục bộ được Git bỏ qua. Manifest, script tải được phép, revision, hash và nhãn do chủ repo duyệt là phần phục vụ tái lập. Demo công khai chỉ dùng ảnh và giao dịch tổng hợp.
 
 ## Hóa đơn tiếng Việt

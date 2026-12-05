@@ -1,0 +1,6 @@
+apiVersion: v2
+name: vifin
+description: ViFin API, edge proxy, schema migration and the nightly regulation corpus release.
+type: application
+version: 0.1.0
+appVersion: "0.2.0"

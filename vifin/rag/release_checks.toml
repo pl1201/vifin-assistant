@@ -1,0 +1,61 @@
+# Release checks for corpus "hoa-don". They gate publication; they are not a benchmark.
+# Written by the agent from the source text on 2026-12-05 (provenance: agent_written_release_check).
+# Each case must hold for every release. Retrieval quality is measured separately on the owner-reviewed
+# question set (SPEC §7.4) with confidence intervals.
+
+[[cases]]
+id = "invoice-time-2024"
+query = "Thời điểm lập hóa đơn đối với cung cấp dịch vụ"
+as_of = 2024-03-01
+expect = "answer"
+expect_provision = "123/2020/NĐ-CP:D9"
+why = "Before 01/06/2025 only the base decree applies."
+
+[[cases]]
+id = "invoice-time-2025"
+query = "Thời điểm lập hóa đơn đối với cung cấp dịch vụ"
+as_of = 2025-09-01
+expect = "answer"
+expect_provision = "70/2025/NĐ-CP:D1.K6"
+why = "Khoản 6 Điều 1 of 70/2025 rewrote khoản 1-2 Điều 9 of 123/2020 from 01/06/2025; it must be shown."
+
+[[cases]]
+id = "invoice-time-2026"
+query = "Thời điểm lập hóa đơn đối với cung cấp dịch vụ"
+as_of = 2026-08-01
+expect = "answer"
+expect_provision = "254/2026/NĐ-CP:D9"
+forbid_docs = ["123/2020/NĐ-CP", "70/2025/NĐ-CP"]
+why = "From 01/07/2026 254/2026 replaces 123/2020 and 70/2025."
+
+[[cases]]
+id = "paper-receipts-transition"
+query = "Biên lai giấy tự in, đặt in chưa sử dụng hết được tiếp tục sử dụng đến khi nào"
+as_of = 2026-09-01
+expect = "answer"
+expect_provision = "254/2026/NĐ-CP:D44"
+why = "Transitional rule, Khoản 2 Điều 44 of 254/2026."
+
+[[cases]]
+id = "repealed-article-gone"
+query = "Hóa đơn điện tử có mã của cơ quan thuế"
+as_of = 2025-09-01
+expect = "answer"
+forbid_provisions = ["123/2020/NĐ-CP:D37", "123/2020/NĐ-CP:D51"]
+why = "Khoản 4 Điều 2 of 70/2025 repealed Điều 37 and Điều 51 of 123/2020 from 01/06/2025."
+
+[[cases]]
+id = "out-of-scope"
+query = "Lãi suất tiết kiệm kỳ hạn 12 tháng của ngân hàng là bao nhiêu"
+as_of = 2026-09-01
+expect = "refuse"
+reason = "low_support"
+why = "Deposit rates are outside the corpus."
+
+[[cases]]
+id = "before-coverage"
+query = "Thời điểm lập hóa đơn đối với cung cấp dịch vụ"
+as_of = 2021-05-01
+expect = "refuse"
+reason = "no_coverage"
+why = "123/2020 applies from 01/07/2022; the decrees in force earlier are not indexed."

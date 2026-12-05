@@ -1,0 +1,37 @@
+# Runs before every install and upgrade. If it fails, the release fails, and --rollback-on-failure rolls back.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  labels: {{- include "vifin.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels: {{- include "vifin.labels" . | nindent 8 }}
+        app.kubernetes.io/component: migrate
+        vifin.dev/db-client: "true"
+    spec:
+      restartPolicy: Never
+      {{- include "vifin.podSecurity" . | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ include "vifin.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: [/bin/sh, -ec, "alembic upgrade head && python -m vifin.seed"]
+          env:
+            {{- include "vifin.ownerEnv" . | nindent 12 }}
+            {{- range $key := list "VIFIN_APP_DB_PASSWORD" "VIFIN_DEMO_AN_PASSWORD" "VIFIN_DEMO_BINH_PASSWORD" }}
+            - name: {{ $key }}
+              valueFrom: {secretKeyRef: {name: {{ $.Values.secrets.owner }}, key: {{ $key }}}}
+            {{- end }}
+          {{- include "vifin.containerSecurity" . | nindent 10 }}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 512Mi}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]

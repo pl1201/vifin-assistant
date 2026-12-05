@@ -1,0 +1,43 @@
+# The scheduler box of the architecture map: every night, fetch the gazette files (SHA-256 checked),
+# write a release, audit it and publish it only if every check passes. A failed audit leaves the
+# current release serving.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: corpus
+  labels: {{- include "vifin.labels" . | nindent 4 }}
+    app.kubernetes.io/component: corpus
+spec:
+  schedule: {{ .Values.corpus.schedule | quote }}
+  timeZone: {{ .Values.corpus.timeZone | quote }}
+  suspend: {{ .Values.corpus.suspend }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels: {{- include "vifin.labels" . | nindent 12 }}
+            app.kubernetes.io/component: corpus
+            vifin.dev/db-client: "true"
+        spec:
+          restartPolicy: Never
+          {{- include "vifin.podSecurity" . | nindent 10 }}
+          containers:
+            - name: corpus
+              image: {{ include "vifin.image" . }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              command:
+                - /bin/sh
+                - -ec
+                - python -m vifin.rag --raw-dir /work/legal fetch && python -m vifin.rag --raw-dir /work/legal release --publish
+              env:
+                {{- include "vifin.ownerEnv" . | nindent 16 }}
+                - {name: VIFIN_GIT_COMMIT, value: {{ .Values.gitCommit | quote }}}
+              resources: {{- toYaml .Values.corpus.resources | nindent 16 }}
+              {{- include "vifin.containerSecurity" . | nindent 14 }}
+              volumeMounts: [{name: work, mountPath: /work}, {name: tmp, mountPath: /tmp}]
+          volumes: [{name: work, emptyDir: {}}, {name: tmp, emptyDir: {}}]
