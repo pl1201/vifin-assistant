@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ViFin · Tra quy định hóa đơn theo ngày áp dụng</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>ViFin <span>bản demo trên trình duyệt</span></h1>
+    <p>Trợ lý chi tiêu và tra cứu quy định hóa đơn, chứng từ bằng tiếng Việt. Trang này chạy <b>chính code Python của repo</b>
+      (tra cứu theo ngày, BM25, guard trích dẫn, luật từ chối, bộ phân tích câu hỏi chi tiêu) ngay trong trình duyệt bằng
+      Pyodide. Không có máy chủ, không gửi câu hỏi đi đâu.</p>
+    <p class="links"><a href="https://github.com/pl1201/vifin-assistant" target="_blank" rel="noopener">Mã nguồn trên GitHub</a>
+      · <a href="https://github.com/pl1201/vifin-assistant/blob/main/docs/rag-releases.md" target="_blank" rel="noopener">Kho quy định có phiên bản</a>
+      · <a href="https://github.com/pl1201/vifin-assistant/blob/main/docs/eval.md" target="_blank" rel="noopener">Đánh giá</a></p>
+  </header>
+
+  <div id="status" class="status" role="status">Đang tải Python và kho văn bản (lần đầu khoảng 10–30 giây)…</div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="reg">Tra quy định</button>
+    <button role="tab" aria-selected="false" data-tab="spend">Hỏi chi tiêu</button>
+  </nav>
+
+  <section id="tab-reg" class="panel">
+    <form id="reg-form">
+      <label>Câu hỏi
+        <textarea id="reg-query" rows="2" maxlength="300">Thời điểm lập hóa đơn đối với cung cấp dịch vụ</textarea>
+      </label>
+      <label class="date">Ngày áp dụng
+        <input id="reg-date" type="date" value="2025-09-01">
+      </label>
+      <button type="submit" disabled>Tra cứu</button>
+    </form>
+    <div class="samples" aria-label="Câu hỏi mẫu">
+      <span>Thử:</span>
+      <button data-q="Thời điểm lập hóa đơn đối với cung cấp dịch vụ" data-d="2024-03-01">cùng câu hỏi · 01/03/2024</button>
+      <button data-q="Thời điểm lập hóa đơn đối với cung cấp dịch vụ" data-d="2025-09-01">· 01/09/2025</button>
+      <button data-q="Thời điểm lập hóa đơn đối với cung cấp dịch vụ" data-d="2026-08-01">· 01/08/2026</button>
+      <button data-q="Thời điểm lập hóa đơn đối với cung cấp dịch vụ" data-d="2021-05-01">· 01/05/2021</button>
+      <button data-q="Biên lai giấy tự in, đặt in chưa sử dụng hết được tiếp tục sử dụng đến khi nào" data-d="2026-09-01">biên lai giấy chuyển tiếp</button>
+      <button data-q="Lãi suất tiết kiệm kỳ hạn 12 tháng là bao nhiêu" data-d="2026-09-01">câu ngoài phạm vi</button>
+    </div>
+    <div id="reg-result" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-spend" class="panel" hidden>
+    <form id="spend-form">
+      <label class="date">Hồ sơ giả lập
+        <select id="spend-profile">
+          <option value="an-demo">An</option>
+          <option value="binh-demo">Bình</option>
+        </select>
+      </label>
+      <label>Câu hỏi
+        <input id="spend-query" maxlength="240" value="Tháng 11/2026 tôi tiêu bao nhiêu cho ăn uống?">
+      </label>
+      <button type="submit" disabled>Hỏi</button>
+    </form>
+    <div class="samples">
+      <span>Thử:</span>
+      <button data-s="Tháng 11/2026 tôi tiêu bao nhiêu cho ăn uống?">ăn uống tháng 11/2026</button>
+      <button data-s="Tháng 10/2026 tôi chi bao nhiêu?">tổng tháng 10/2026</button>
+      <button data-s="Tháng 11/2026 tôi tiêu bao nhiêu cho đi lại và ăn uống?">hai danh mục (hỏi lại)</button>
+    </div>
+    <div id="spend-result" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <p><b>Khác với bản đầy đủ:</b> kho văn bản được dựng sẵn và nạp từ JSON thay vì PostgreSQL; tổng chi tiêu cộng bằng Python
+      trên cùng dữ liệu giả thay vì SQL; không có model ngôn ngữ, nên câu trả lời luôn là đoạn trích nguyên văn. Mọi dữ liệu chi
+      tiêu là giả lập.</p>
+    <p>Văn bản lấy từ Công báo (congbao.chinhphu.vn), đã kiểm SHA-256. Trích dẫn để tham khảo, không phải tư vấn pháp lý.</p>
+    <p id="provenance"></p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

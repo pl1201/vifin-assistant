@@ -26,3 +26,6 @@ __pycache__/
 /uploads/
 /backups/
 /results/**/raw/
+
+# Static Space build output (python space/build.py)
+/space/dist/

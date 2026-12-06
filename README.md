@@ -101,6 +101,17 @@ Bật câu trả lời do model viết (cần GPU khoảng 8 GB và model đặt
 
 Grafana ở [http://127.0.0.1:3008](http://127.0.0.1:3008) khi bật profile `ops`, với dashboard về sẵn sàng của API, mã trạng thái và độ trễ. Mọi cổng chỉ mở trên localhost.
 
+### Bản demo tĩnh trên trình duyệt
+
+`space/` là trang tĩnh chạy chính các module tra cứu của repo (lọc hiệu lực, BM25, guard trích dẫn, bộ phân tích câu hỏi chi tiêu) bằng Pyodide, không cần máy chủ. Bản dựng chạy audit phiên bản kho trước khi xuất JSON; dữ liệu chi tiêu là giả lập và không có model ngôn ngữ.
+
+```powershell
+uv run --locked python space/build.py           # sinh space/dist (có manifest.json ghi commit và kết quả audit)
+python -m http.server 8765 -b 127.0.0.1 -d space/dist
+```
+
+Thư mục `space/dist` có thể tải nguyên lên một Hugging Face Space loại `static`.
+
 ## Kiểm tra và vận hành
 
 ```powershell
